@@ -9,6 +9,7 @@ import { getDb } from "@/lib/db";
 import { scripts, assets } from "@/lib/db/schema";
 import { and, eq } from "drizzle-orm";
 import { createProvider } from "@/lib/providers";
+import { generateFirstImage } from "@/lib/providers/image-output";
 import { toRemoteUsableImage } from "@/lib/remote-image";
 import { buildStoryboardGridPrompt, computeGridCells, GRID_MAX_SHOTS } from "@/lib/storyboard-grid";
 import { ffmpegBin } from "@/lib/ffmpeg-path";
@@ -120,15 +121,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     });
     const provider = createProvider({ name: providerName, apiKey, baseUrl: baseUrl ?? "" });
     for (const shot of shots) writableShot(id, scriptId, shot.shotId);
-    const result = await provider.generateImage({
+    const gridUrl = await generateFirstImage(provider, {
       ...(options ?? {}),
       modelId: model,
       mode: referenceImageUrls.length > 0 ? "image-to-image" : "text-to-image",
       ...(referenceImageUrls.length > 0 && { referenceImageUrls }),
       prompt,
     });
-    const gridUrl = result.imageUrls?.[0];
-    if (!gridUrl) throw new Error("生图未返回图片");
 
     // 2) persist the grid, then crop each cell into that shot's keyframe
     const { absPath, publicPath } = await persistGridImage(id, gridUrl);

@@ -327,7 +327,7 @@ export class AtlasCloudProvider extends BaseProvider {
    * and return its public download URL. Required for reference VIDEOS: the video APIs
    * take URLs/asset refs only (images may be Base64, videos may not).
    */
-  async uploadLocalMedia(filePath: string): Promise<string> {
+  async uploadLocalMedia(filePath: string, signal?: AbortSignal): Promise<string> {
     const { readFile } = await import('fs/promises')
     const { basename } = await import('path')
     const buf = await readFile(filePath)
@@ -337,6 +337,7 @@ export class AtlasCloudProvider extends BaseProvider {
       method: 'POST',
       headers: { Authorization: `Bearer ${this.config.apiKey}` },
       body: form,
+      signal,
     })
     if (!res.ok) {
       const text = await res.text().catch(() => '')

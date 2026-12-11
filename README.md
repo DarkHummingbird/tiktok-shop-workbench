@@ -1,3 +1,5 @@
+> 本地 TikTok Shop 多账号扩展的启动与使用说明见 [TikTok Shop 视频工作台](SHOP-WORKBENCH.md)。
+
 <p align="center"><img src="docs/banner.en.png" alt="ClipForge — open-source AI e-commerce short-video generator: turn one product photo into a TikTok Shop / Reels / Shorts / Douyin ad that sells" width="820"/></p>
 
 <div align="center">

@@ -5,3 +5,7 @@ Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
 See the LICENSE file for the full text. <https://www.gnu.org/licenses/agpl-3.0.txt>
 
 修改或再发布（含以网络服务形式提供）须公开源码、继续以 AGPL-3.0 发布，并保留本版权署名。
+
+Shop workbench includes selected MIT-licensed source from AtlasCloudAI/atlas-marketing-studio
+(commit 18ec178) and china-luo/ImageStudioRemasteredVersion (commit d3622ac).
+See docs/third-party/Atlas-Marketing-Studio-MIT.txt and docs/third-party/ImageStudio-MIT.txt.

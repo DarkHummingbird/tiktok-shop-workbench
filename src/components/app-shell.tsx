@@ -31,6 +31,7 @@ const NAV_SECTIONS: { labelKey: string; items: NavItem[] }[] = [
   {
     labelKey: "navSectionCreate",
     items: [
+      { key: "navShop", href: "/shop", icon: "film" },
       { key: "navHome", href: "/start", icon: "home" },
       { key: "navNew", href: "/project/new", icon: "plus", proOnly: true },
       { key: "navClone", href: "/project/clone", icon: "film" },
@@ -100,6 +101,7 @@ function NavIcon({ name }: { name: string }) {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useT("common");
   const pathname = usePathname();
+  const isShop = pathname === "/shop" || pathname?.startsWith("/shop/");
   const router = useRouter();
   const uiMode = useSettingsStore((s) => s.uiMode);
   const setUiMode = useSettingsStore((s) => s.setUiMode);
@@ -185,7 +187,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className={`space-y-1 border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-3"}`}>
           {/* UI mode: beginner ⇄ director (hidden when collapsed — expand to switch) */}
-          {!collapsed && (
+          {!collapsed && !isShop && (
             <div className="mb-1 flex rounded-lg border border-border/50 p-0.5" title={t("uiModeTip")}>
               {(["simple", "pro"] as const).map((m) => (
                 <button
@@ -265,9 +267,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {t(item.key)}
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuItem onClick={() => setUiMode(uiMode === "simple" ? "pro" : "simple")}>
+                {!isShop && <DropdownMenuItem onClick={() => setUiMode(uiMode === "simple" ? "pro" : "simple")}>
                   {t(uiMode === "simple" ? "switchToDirector" : "switchToBasic")}
-                </DropdownMenuItem>
+                </DropdownMenuItem>}
                 <DropdownMenuItem onClick={() => router.push("/settings")}>
                   {t("settings")}
                 </DropdownMenuItem>
