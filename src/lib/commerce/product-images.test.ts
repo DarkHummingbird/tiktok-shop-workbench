@@ -52,7 +52,8 @@ it("renders isolated versions, gates library publishing, and makes retries idemp
   reviewProductImage(edited.id, "approved", "");
   expect(saveProductImage(edited.id)).toEqual(saveProductImage(edited.id));
   const published = workspace().assets.filter(asset => asset.id === edited.id);
-  expect(published).toEqual([expect.objectContaining({ skuId: "sku", role: "product", tag: "front" })]);
+  expect(published).toEqual([expect.objectContaining({ skuId: "sku", role: "product", tag: "front", imageKind: "main" })]);
+  expect(workspace().assets.find(asset => asset.id === source.id)?.imageKind).toBeNull();
   expect(readFileSync(assetPath(published[0]))).toEqual(readFileSync(imageDraftPath(edited.id)));
   expect(() => reviewProductImage(edited.id, "rejected", "不再需要")).toThrow("已入库");
 });

@@ -49,9 +49,20 @@ it("stores eight independent keys, reads account catalogs, and adapts text forma
     expect(JSON.stringify(await aiConnections())).not.toContain("test-key-");
     expect((await stat(join(temporary, "shop-ai-connections", "gemini.json"))).mode & 0o777).toBe(0o600);
     expect(await listAIModels("gemini")).toEqual({ source: "account", models: ["gemini-a", "gemini-b"] });
+    expect(await listAIModels("deepseek")).toEqual({ source: "account", models: ["verified-model"] });
     expect(await listAIModels("openai")).toEqual({ source: "account", models: ["verified-model"] });
     expect(await listAIModels("qwen")).toEqual({ source: "account", models: ["qwen-test"] });
-    expect(await listAIModels("doubao")).toMatchObject({ source: "presets" });
+    expect(await listAIModels("doubao")).toEqual({ source: "account", models: ["verified-model"] });
+    expect(mock.mock.calls.at(-1)?.[0]).toBe("https://ark.cn-beijing.volces.com/api/v3/models");
+    expect(await listAIModels("minimax")).toEqual({ source: "account", models: ["verified-model"] });
+    expect(mock.mock.calls.at(-1)?.[0]).toBe("https://api.minimax.cn/v1/models");
+    mock.mockResolvedValueOnce(Response.json({data:[
+      {id:"doubao-seedream-4-0-20260415",domain:"ImageGeneration"},
+      {id:"doubao-seedream-4-0-260415",domain:"ImageGeneration"},
+      {id:"doubao-seedance-2-6-future",domain:"VideoGeneration"}, {id:"bad id"}
+    ]}));
+    expect(await listAIModels("doubao")).toEqual({source:"account",models:["doubao-seedance-2-6-future","doubao-seedream-4-0-260415"],
+      domains:{"doubao-seedream-4-0-260415":"ImageGeneration","doubao-seedance-2-6-future":"VideoGeneration"}});
     await saveAIConnection("gemini", "", "gemini-new");
     expect((await generateShopAIText("gemini", "new prompt")).model).toBe("gemini-new");
     await removeAIConnection("gemini");

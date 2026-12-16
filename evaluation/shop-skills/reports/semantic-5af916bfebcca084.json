@@ -1,0 +1,394 @@
+{
+  "source": "5af916bfebcca084",
+  "mode": "archived-text",
+  "results": [
+    {
+      "scenario": "ugc30",
+      "skill": "AI 分镜导演",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "ugc60",
+      "skill": "AI 分镜导演",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "ugc90",
+      "skill": "AI 分镜导演",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake30",
+      "skill": "AI 分镜导演",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake60",
+      "skill": "AI 分镜导演",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake90",
+      "skill": "AI 分镜导演",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "drama30",
+      "skill": "AI 分镜导演",
+      "shots": 6,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        },
+        {
+          "place": "分镜",
+          "index": 2,
+          "field": "画面",
+          "phrase": "撕开包装",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "稳住瓶身"
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        },
+        {
+          "place": "分镜",
+          "index": 2,
+          "before": "特写镜头展示冷萃浓缩液瓶身，白色标签清晰可见，主人撕开包装准备倒出。",
+          "after": "特写镜头展示冷萃浓缩液瓶身，白色标签清晰可见，主人稳住瓶身准备倒出。"
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "scenario": "drama60",
+      "skill": "AI 分镜导演",
+      "shots": 8,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        },
+        {
+          "place": "分镜",
+          "index": 3,
+          "field": "画面",
+          "phrase": "撕开包装",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "稳住瓶身"
+        },
+        {
+          "place": "分镜",
+          "index": 4,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        },
+        {
+          "place": "分镜",
+          "index": 3,
+          "before": "主人撕开包装，将冷萃液缓缓倒入盛满冰块的水杯中。",
+          "after": "主人稳住瓶身，将冷萃液缓缓倒入盛满冰块的水杯中。"
+        },
+        {
+          "place": "分镜",
+          "index": 4,
+          "before": "特写深棕瓶、白色标签、黑色旋盖，展示真实包装与开袋实物。",
+          "after": "特写深棕瓶、白色标签、黑色旋盖，展示真实包装与商品实物。"
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "scenario": "drama90",
+      "skill": "AI 分镜导演",
+      "shots": 12,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        },
+        {
+          "place": "分镜",
+          "index": 10,
+          "field": "画面",
+          "phrase": "旋盖紧闭",
+          "reason": "第 3 镜已开盖，当前描述又显示关闭，请核对是否漏拍盖回过程",
+          "blocking": false
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        }
+      ],
+      "remaining": [
+        {
+          "place": "分镜",
+          "index": 10,
+          "field": "画面",
+          "phrase": "旋盖紧闭",
+          "reason": "第 3 镜已开盖，当前描述又显示关闭，请核对是否漏拍盖回过程",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "scenario": "skit30",
+      "skill": "AI 分镜导演",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "skit60",
+      "skill": "AI 分镜导演",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "skit90",
+      "skill": "AI 分镜导演",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "ugc30",
+      "skill": "卖点分镜",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "ugc60",
+      "skill": "卖点分镜",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "ugc90",
+      "skill": "卖点分镜",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake30",
+      "skill": "卖点分镜",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake60",
+      "skill": "卖点分镜",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "remake90",
+      "skill": "卖点分镜",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "drama30",
+      "skill": "卖点分镜",
+      "shots": 6,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "scenario": "drama60",
+      "skill": "卖点分镜",
+      "shots": 8,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        },
+        {
+          "place": "分镜",
+          "index": 6,
+          "field": "画面",
+          "phrase": "主人将冷萃倒入冰杯，液体清晰可见。",
+          "reason": "与上一镜的动作描述完全相同，请核对是延续、回放还是误写",
+          "blocking": false
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        }
+      ],
+      "remaining": [
+        {
+          "place": "分镜",
+          "index": 6,
+          "field": "画面",
+          "phrase": "主人将冷萃倒入冰杯，液体清晰可见。",
+          "reason": "与上一镜的动作描述完全相同，请核对是延续、回放还是误写",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "scenario": "drama90",
+      "skill": "卖点分镜",
+      "shots": 12,
+      "issues": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "field": "画面",
+          "phrase": "开袋",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "商品"
+        },
+        {
+          "place": "分镜",
+          "index": 5,
+          "field": "画面",
+          "phrase": "撕开包装",
+          "reason": "档案为瓶装，未核实袋装或撕口",
+          "blocking": true,
+          "replacement": "稳住瓶身"
+        }
+      ],
+      "edits": [
+        {
+          "place": "脚本",
+          "index": 2,
+          "before": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、开袋实物和食用动作。",
+          "after": "主人拧开瓶盖放在杯右侧，再把冷萃倒入冰杯。插入 冷萃浓缩液 实物特写，展示真实包装、商品实物和食用动作。"
+        },
+        {
+          "place": "分镜",
+          "index": 5,
+          "before": "主人撕开包装，展示冷萃浓缩液实物。",
+          "after": "主人稳住瓶身，展示冷萃浓缩液实物。"
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "scenario": "skit30",
+      "skill": "卖点分镜",
+      "shots": 6,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "skit60",
+      "skill": "卖点分镜",
+      "shots": 8,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    },
+    {
+      "scenario": "skit90",
+      "skill": "卖点分镜",
+      "shots": 12,
+      "issues": [],
+      "edits": [],
+      "remaining": []
+    }
+  ]
+}

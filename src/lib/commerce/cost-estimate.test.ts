@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { costAmount, costSources, imageEstimate, textEstimate, videoEstimate } from "./cost-estimate";
+import { summarizeGenerationCosts, costAmount, costSources, imageEstimate, textEstimate, videoEstimate } from "./cost-estimate";
 
 it("uses input and output token rates, quotes USD in CNY and labels unknown models", () => {
   const text = "商品实拍展示：桌面收纳盒。".repeat(40);
@@ -39,4 +39,27 @@ it("counts image references and quotes each video model by duration and resoluti
   expect(magi.upper).toBeCloseTo(.08 * 5 * costSources.usdCny);
   expect(magi.usd).toBe(true);
   expect(() => videoEstimate({ provider: "sand", model: "magi-2", mode: "fixture" }, { seconds: 5, resolution: "720p" })).toThrow("不支持");
+});
+
+it("never quotes simulated frames as spend or includes simulated video in a live frame total", () => {
+  const frame = { provider: "qwen", model: "qwen-image-3.0", mode: "live" } as const;
+  const video = { provider: "qwen", model: "wan3.0-video", mode: "fixture" } as const;
+  const shot = { choice: video, estimate: videoEstimate(video, { seconds: 5, resolution: "720p" }) };
+  const image = { choice: frame, estimate: imageEstimate(frame, 1, 1, 1080, 1920) };
+  expect(summarizeGenerationCosts([shot])?.simulation).toBe(true);
+  expect(summarizeGenerationCosts([shot, image])).toMatchObject({ simulation: false, estimate: { upper: image.estimate.upper } });
+  expect(summarizeGenerationCosts([{ ...shot, choice: { ...video, mode: "live" } },
+    { ...image, choice: { ...frame, mode: "fixture" } }])?.estimate.upper).toBe(3);
+  expect(summarizeGenerationCosts([])).toBeUndefined();
+});
+
+it("quotes current DeepSeek names and the two official Flash aliases without guessing future prices", () => {
+  const quote = (id: string) => textEstimate("deepseek", id, "商品", 1000);
+  const flash = quote("deepseek-flash")!;
+  expect(flash.lower).toBeCloseTo((22 * 1 + 400 * 4) / 1e6, 8);
+  expect(flash.upper).toBeCloseTo((34 * 2 + 1000 * 8) / 1e6, 8);
+  expect(quote("deepseek-v4-flash")).toEqual(flash);
+  expect(quote("deepseek-v4-flash-vision-exp")).toEqual(flash);
+  expect(quote("deepseek-v4-pro")!.upper).toBeCloseTo((34 * 9 + 1000 * 27) / 1e6, 8);
+  expect(quote("deepseek-future")).toBeUndefined();
 });

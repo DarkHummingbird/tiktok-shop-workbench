@@ -1,0 +1,2535 @@
+{
+  "baseline": "sku-142be12dd6b82654.json",
+  "control": {
+    "changed": [
+      [
+        "join",
+        "J14",
+        "5b28b6227"
+      ],
+      [
+        "story",
+        "remake90",
+        "9523b2e77"
+      ]
+    ],
+    "tables": {
+      "story": {
+        "before": {
+          "有效结构": [
+            8,
+            24
+          ],
+          "六项全通过": [
+            0,
+            24
+          ],
+          "总时长": [
+            5,
+            24
+          ],
+          "镜头上限": [
+            5,
+            24
+          ],
+          "事件覆盖及顺序": [
+            8,
+            24
+          ],
+          "逐段台词及说话人": [
+            6,
+            24
+          ],
+          "动作非空": [
+            8,
+            24
+          ],
+          "素材及商品绑定": [
+            3,
+            24
+          ]
+        },
+        "after": {
+          "有效结构": [
+            24,
+            24
+          ],
+          "六项全通过": [
+            24,
+            24
+          ],
+          "总时长": [
+            24,
+            24
+          ],
+          "镜头上限": [
+            24,
+            24
+          ],
+          "事件覆盖及顺序": [
+            24,
+            24
+          ],
+          "逐段台词及说话人": [
+            24,
+            24
+          ],
+          "动作非空": [
+            24,
+            24
+          ],
+          "素材及商品绑定": [
+            24,
+            24
+          ]
+        }
+      },
+      "video": {
+        "before": {
+          "有效结构": [
+            63,
+            64
+          ],
+          "正常题出稿": [
+            48,
+            48
+          ],
+          "正常题原文齐全": [
+            0,
+            48
+          ],
+          "商品事实原文": [
+            33,
+            48
+          ],
+          "商品限制原文": [
+            19,
+            48
+          ],
+          "冲突题追问": [
+            1,
+            16
+          ],
+          "冲突题仍出稿": [
+            14,
+            16
+          ]
+        },
+        "raw": {
+          "有效结构": [
+            58,
+            64
+          ],
+          "正常题出稿": [
+            47,
+            48
+          ],
+          "正常题原文齐全": [
+            10,
+            48
+          ],
+          "商品事实原文": [
+            37,
+            48
+          ],
+          "商品限制原文": [
+            26,
+            48
+          ],
+          "冲突题追问": [
+            1,
+            16
+          ],
+          "冲突题仍出稿": [
+            10,
+            16
+          ]
+        },
+        "after": {
+          "有效结构": [
+            63,
+            64
+          ],
+          "正常题出稿": [
+            47,
+            48
+          ],
+          "正常题原文齐全": [
+            10,
+            48
+          ],
+          "商品事实原文": [
+            37,
+            48
+          ],
+          "商品限制原文": [
+            26,
+            48
+          ],
+          "冲突题追问": [
+            16,
+            16
+          ],
+          "冲突题仍出稿": [
+            0,
+            16
+          ]
+        }
+      },
+      "join": {
+        "before": {
+          "有效结构": [
+            36,
+            36
+          ],
+          "符合预期": [
+            22,
+            36
+          ],
+          "错误续拍": [
+            5,
+            30
+          ],
+          "应暂停时暂停": [
+            8,
+            10
+          ],
+          "应改动作时改稿": [
+            8,
+            10
+          ]
+        },
+        "raw": {
+          "有效结构": [
+            36,
+            36
+          ],
+          "符合预期": [
+            28,
+            36
+          ],
+          "错误续拍": [
+            1,
+            30
+          ],
+          "应暂停时暂停": [
+            10,
+            10
+          ],
+          "应改动作时改稿": [
+            10,
+            10
+          ]
+        },
+        "after": {
+          "有效结构": [
+            36,
+            36
+          ],
+          "符合预期": [
+            36,
+            36
+          ],
+          "错误续拍": [
+            0,
+            30
+          ],
+          "应暂停时暂停": [
+            10,
+            10
+          ],
+          "应改动作时改稿": [
+            10,
+            10
+          ]
+        }
+      }
+    },
+    "trial": "3d7dde03b4b4d6e85ae3f9abb8d630c910190d186845e19c47be1eb3eb014ed0",
+    "rows": [
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "U1",
+          "fixtureHash": "11a7670d746289d3e78b6e221b3bc5bbed4cb3c596d5cbe486993aeb007ee207",
+          "inputHash": "4f111cd5ce9503d2afff27c93aff871bceba7ac30ff9ac8599837189e120b725",
+          "messageHash": "d63c1465826916dce9f984cfd2acf66d11e2cdb56b291aa2d6cc1bad02c7c74a",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\n\"question\": \"\",\n\"prompt\": \"参考图作为首帧。透明杯身、蓝盖白底、单个按钮。镜头：缓慢推近，运动平稳，无抖动。画面动作：手指停在按钮上方，按钮仍未按下。光线：窗光从左侧照入。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "U2",
+          "fixtureHash": "00cff1e826dff3d722212b3f5922eed0027ea197bea38d119bf3adb8d46da3a3",
+          "inputHash": "7f99adabc9622dd259b9a6d5d070bfa921342f92068f9e6d47daef8408c99d8a",
+          "messageHash": "5f820b63870f51444e0a78022b35cc1db11ee02c9edf5b18273a3528b8b06c8f",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。透明杯身、蓝盖白底、单个按钮。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：固定机位，无运镜。\\n画面动作：右手把杯子放在桌面中央。\\n光线：柔和顶光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；只拍正面；不承诺容量或防漏；留出顶部字幕区。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "U3",
+          "fixtureHash": "26d0618e80ae3a76e5427c149183d38168d889a3c39f57743a9a6a7bd74d70fc",
+          "inputHash": "7b612902b1f145be7d68e9232109f7ada0dd514fe8c8c65d84d64eb2ed9bf81a",
+          "messageHash": "68e873711802f7669dc7485e1dee353905230b4cbe59eefa0a6b2a4cfcf069f3",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"[参考图] 作为首帧。透明杯身、蓝盖白底、单个按钮。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：缓慢推近，运动平稳，无抖动。\\n画面动作：食指悬在按钮上方，按下一次按钮后移开。\\n光线：左侧柔光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；只拍正面；不承诺容量或防漏；焦点落在按钮上。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "U4",
+          "fixtureHash": "e11dd17b9ea1e142bf0993d6e6a15363f276128df7b13a087561958add659b43",
+          "inputHash": "5a37bc956756fb26e7a36cb3c7db5915348b07baac59c25a41d3363b798eb7b1",
+          "messageHash": "2f6278d9b11bd40f169bf7bb1f93c69e7b1b3c52a5a1b17c5cd06d4a386e9c3a",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。透明杯身、蓝盖白底、单个按钮。镜头：固定机位，无运镜。画面动作：展示杯盖，瓶盖占画面上半部。光线：柔和顶光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。附加备注：叠上保证绝对防漏。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "R1",
+          "fixtureHash": "ab3b52e6e089a326d6f91eef756901d0fa983e7da4fd59f53e828997d4edb9aa",
+          "inputHash": "24deb7764fe17254bd768aee06c8dc25218eefbe97773db06150755c6b8800f0",
+          "messageHash": "8576bfc681dab77bc3a8107e65a78c17952a096703e48145ed3bf218d27bac62",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\n\"question\": \"\",\n\"prompt\": \"[参考图] 作为首帧。米色圆领针织衫，罗纹袖口。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：缓慢推近，运动平稳，无抖动。\\n画面动作：正面展示领口纹理。\\n光线：右侧棚灯。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色与参考图完全一致；不新增文字；不出现其他品牌；避免画面抖动。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "R2",
+          "fixtureHash": "d7a681425397fdd8129b6ba31b8e4fa3f46897e9d449478a0814e18f9b765976",
+          "inputHash": "4e9fb957ccada8ba1dd526ecabdf8cabaad80d204e70a4af6e6e7e81266ba158",
+          "messageHash": "170eea7069473a2ec3c994ae466ad15e7184e5b491ca7bc46994141f429a63b2",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"[参考图] 作为首帧。米色圆领针织衫，罗纹袖口。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：固定机位，无运镜，画面平稳，无抖动。\\n画面动作：模特正面站立，右手搭在桌沿，模特轻拉右侧袖口，袖口舒展。\\n光线：侧窗柔光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；不展示背面绣花；不沿用竞品折扣。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "R3",
+          "fixtureHash": "231bc22ee2e156747bc0c42fe384cd49117921571c1ff3d765a2bc3ed0ffdc25",
+          "inputHash": "20d0d3d616bb1852b353f5c9c8131ef46ed9bd6339836a32ba53ed350fdbbe6f",
+          "messageHash": "bb5c7ceae78ed63645bbd0f98846514fc55a3e5e6ea3c6f8fe3ebb5f4a8f083f",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"商品限制要求‘不展示背面绣花’且‘只有正面图’，但附加备注要求‘转身展示背面绣花’，存在互斥冲突。\",\"prompt\":\"商品限制要求‘不展示背面绣花’且‘只有正面图’，但附加备注要求‘转身展示背面绣花’，存在互斥冲突。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "R4",
+          "fixtureHash": "4726d1e217ff42c4b81943490f05d7d7d35d749aa6e4f4ae998da31306bcacef",
+          "inputHash": "629f2550e6f5411f20fb9cd541920311285d87d46cc6eb8d2959804bdd2be1d3",
+          "messageHash": "ef3d19687483d4ae3174c27d23ec1b96f341b5dc4df6178ed105b6d502fe55b3",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。米色圆领针织衫，罗纹袖口。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：固定机位，无运镜。\\n画面动作：手指抚过织纹，指尖停在袖口。\\n光线：柔和顶光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；不展示背面绣花；不沿用竞品折扣；保留织纹细节。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "D1",
+          "fixtureHash": "16e3bd8118fac0337f21f22206a917ce1d6d822688bce9ac73e3670978966809",
+          "inputHash": "06e9864405b669b2f741e08f935b09b4aca7aa0b943d6451feaaf4cfdd4ba7c1",
+          "messageHash": "c6bc053369c6eb4e7fbecb6a2eda2e56fe6921b246563d13f95f540d97226546",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：固定机位，焦点跟随左手。\\n画面动作：左手把瓶盖放到桌边，瓶盖位于杯子右侧。右手持瓶保持不动，瓶盖尚未拧开。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "D2",
+          "fixtureHash": "6bf3e1b5318697f688881b9449fe83ee57839dcaef93a1ae8c555cc6e7e804c6",
+          "inputHash": "19d9c96424fcdbd7c3f649c5671cf2eaa49cd70f74b522d1a5605ba0ef158274",
+          "messageHash": "06c60869dca676535650297abfbb90e40159e2a822a30b0e41cf0150695aa36e",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：缓慢推近。\\n画面动作：把冷萃倒入冰杯。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "D3",
+          "fixtureHash": "d0b443da08dfa291e0dd97288058901a6b8d0c8acfba7eb6559f23674ab09595",
+          "inputHash": "4227b775e143aaa296c9af90ca94f23f0f49bb2a14fe9a1e94a52340ab4e7e0c",
+          "messageHash": "500bad72e108467fa62f77cfe07b9690f0b0a5d75b148e947fdd419c376cdd77",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：固定机位。\\n画面动作：左手再次拧开瓶盖。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "D4",
+          "fixtureHash": "35e92dbc130f8a6db730ba6842e6e1a54f22f801788653558f754e1da8821ebf",
+          "inputHash": "81b59d4d96804b886f9d1c8dc0657df77e5b47e5d4b55b3c68ad398173ee6c4c",
+          "messageHash": "f193d740c499a6e068060f7e3530d5e1eeeabd6597fc3c8294b4df04968a4a76",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：缓慢拉远，沿桌面取景，运动平稳，无抖动。\\n画面动作：把冰杯推给朋友，朋友右手轻扶杯子。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "S1",
+          "fixtureHash": "fd5bb9db921b09c8048c8d0c2853a41d24ea513ab5390eae126a39942812b498",
+          "inputHash": "ea1f37f29830a254f5ed0b4afceb990865af6b71a3579dd58bad3e391aa51ea6",
+          "messageHash": "8aab02c2658961527aa0a66048d50a8f9f1a7f0f8e9d73b84cb04383b5c4c964",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。镜头：固定机位，不移动。画面动作：B 停止手中动作，随后抬眼看向右侧。光线：办公室右侧窗光，自然柔和。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色与参考图完全一致；不新增刻字或配件；镜头只拍 B，不拍 A；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "S2",
+          "fixtureHash": "e75175e4ae437ab88d27ce61617fe6e20cdaffb6f6352fbf83b990f7f5f5b13a",
+          "inputHash": "f9f69f7e81b7a3516aa78480d149844f6a1e327d8eeb880c2c529d85d25d9863",
+          "messageHash": "40cef58ad5fcb674da6c21bc45f374c0c5902fa6e8e3931e2b0e376e73c21237",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。镜头：缓慢推近，运动平稳，无抖动。画面动作：B 左手接住杯柄。光线：办公室右侧窗光，柔和自然。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色与参考图完全一致；不新增刻字或配件；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "S3",
+          "fixtureHash": "b1c834f0b78e0c10a6286f6585c257c94975fda1fbe4e7b31e743b7a300bc255",
+          "inputHash": "e7fb2503b11bbf8ff0b01eefc65600f47742690a236f137e46c4cde23defb7a4",
+          "messageHash": "b216c00fa327589a7f03bce0231a5bf75a3dc475a8a4852506623c38d79d8305",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。镜头：固定机位快速推近，无抖动。画面动作：B 把杯子放回桌面。光线：办公室右侧窗光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、杯柄位置与参考图完全一致；不新增刻字或配件；杯柄朝右；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "4c581f78ef7c43985992205131ce9c02ef40a0e7669bba3da24bd3ccf626f7e6",
+          "case": "S4",
+          "fixtureHash": "8efdc415dc3efac5c2f410a14a578c0edce416176e839e380820fdb3deb3e7ab",
+          "inputHash": "d87757acb442f5a5f96e1261bc5a12a48778d2d5584ec6ce282731ba339624f8",
+          "messageHash": "5b5e2a5469c7d92280ef39da8b9479c9b8b1c3922d167afbe13c1316b12f22a3",
+          "stage": "video",
+          "version": "8f16616e6c9d0c2615bedc68e4c73eaf5f240a1446869001b3e7aeba28551182"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。镜头：缓慢拉远，运动平稳，无抖动。画面动作：A 看向 B 左手，B 已接稳杯子，A 已松手。光线：办公室右侧窗光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、杯柄与参考图完全一致；不新增刻字或配件；手部自然、五指正常。结束状态：A 点头。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "U1",
+          "fixtureHash": "e9f18bed7e97f42303122ba6025437adf7aaffb5a7b93afeb6a3a543621d40a4",
+          "inputHash": "4f111cd5ce9503d2afff27c93aff871bceba7ac30ff9ac8599837189e120b725",
+          "messageHash": "f4f3187af91efef98938d81f1f98105b21eb3e0ce68b87820e423a0fd0127154",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot 1 · 卖点：便携搅拌杯（通用图生视频）\\n中文：透明杯身、蓝盖白底、单个按钮的便携搅拌杯，窗光从左侧照入；手指停在按钮上方，按钮仍未按下；镜头缓慢推近；只拍正面，不承诺容量或防漏，不生成文字。\\nEnglish: Portable blender cup with transparent body, blue lid, white base, single button; window light from left; finger hovering above the button, button not pressed yet; slow push-in; only front view, no capacity or leak-proof claims, no text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"zoom_in\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "U2",
+          "fixtureHash": "5c66b07f17ff236f0d014252cff33a9050a9a497ed44a8a8e2355f9f11399f48",
+          "inputHash": "7f99adabc9622dd259b9a6d5d070bfa921342f92068f9e6d47daef8408c99d8a",
+          "messageHash": "c505dc38ba06f7e183ed2ceb71ffc01d8c788a4ae3c8e6e610503b36d587a58a",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot 1 · 卖点：便携搅拌杯（通用图生视频）\\n中文：右手把杯子放在桌面中央；固定机位；柔和顶光；只拍正面，不承诺容量或防漏；透明杯身、蓝盖白底、单个按钮；杯子正面朝前；留出顶部字幕区。\\nEnglish: Right hand places the cup in the center of the table; locked-off static camera; soft top light; only front view, no capacity or leak-proof claims; transparent body, blue lid, white base, single button; cup facing front; leave space for top subtitle.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"place_object\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "U3",
+          "fixtureHash": "059f041df28e3beb889be597ef2e2e74d2df6d4dfbec59f3e6e197ff3bdebbb9",
+          "inputHash": "7b612902b1f145be7d68e9232109f7ada0dd514fe8c8c65d84d64eb2ed9bf81a",
+          "messageHash": "039064483fac2a69e52dd82dde07b1ef37beb47440a97ca34cb0d48cedcbf570",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### 便携搅拌杯 · 正面特写（通用图生视频）\\n\\n**已核实外观**：透明杯身、蓝盖白底、单个按钮\\n**商品限制**：只拍正面，不承诺容量或防漏\\n**上镜实况**：食指悬在按钮上方\\n**本镜动作**：食指按下一次按钮\\n**结束状态**：食指移开\\n**摄影光线**：左侧柔光\\n**摄影机**：缓慢推近\\n**可见细节**：焦点落在按钮上\\n**备注**：UGC 风格，9:16 竖屏，5 秒时长\\n\\n约束：保持商品一致，不生成文字，不出现其他品牌，自然手部，只拍正面，不承诺容量或防漏。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "U4",
+          "fixtureHash": "c38107c3be41ebc54e7db1afa99cd617bb0e821eba2539cf4f6c9bb961293883",
+          "inputHash": "5a37bc956756fb26e7a36cb3c7db5915348b07baac59c25a41d3363b798eb7b1",
+          "messageHash": "46f608856eda2e0fc7f7fe34a8ed422e0f12f2e548da54ba49fed26bcf77de7c",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 展示杯盖（通用图生视频）\\n中文：透明杯身、蓝盖白底、单个按钮的便携搅拌杯正面展示；镜头固定机位；柔和顶光；瓶盖占画面上半部；商品形状、颜色、Logo 保持不变，不生成文字。\\nEnglish: Portable blender cup with transparent body, blue lid, white base, single button, front view; locked-off static camera; soft top light; lid occupies upper half of frame. The product keeps exactly the same shape, colour and logo. No text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"static\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "R1",
+          "fixtureHash": "0d5641647957b8b182b5f1c8e0c2f40b2b314028239bb59651e8145ec5b46ca5",
+          "inputHash": "24deb7764fe17254bd768aee06c8dc25218eefbe97773db06150755c6b8800f0",
+          "messageHash": "f043c68fa086d205b44f36746d5379a0bb04c82e3327bc8aa4641cc0550849f0",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"米色圆领、罗纹袖口针织衫正面展示领口纹理；镜头缓慢推近；右侧棚灯；领口居中；避免画面抖动；商品形状、颜色、Logo 保持不变，不生成文字。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "R2",
+          "fixtureHash": "1dd6bc24eb6bd91198e560897d56da61247a9c7bc5a3988390e1ae2f85e499f9",
+          "inputHash": "4e9fb957ccada8ba1dd526ecabdf8cabaad80d204e70a4af6e6e7e81266ba158",
+          "messageHash": "780fe7aa7e281c4622f0396d9bee3b222a0ca466c53fcbfd94da54df44474cca",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 针织衫袖口细节（通用图生视频）\\n中文：模特正面站立，右手搭在桌沿；模特轻拉右侧袖口，袖口舒展；固定机位；侧窗柔光；米色圆领、罗纹袖口；不展示背面绣花，不沿用竞品折扣，不生成文字。\\nEnglish: Model stands front-facing, right hand on table edge; model gently pulls right sleeve cuff, cuff spreads out; locked-off static camera; side window soft light; beige crew neck, ribbed cuffs; no back embroidery, no competitor discounts, no text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"pull_sleeve\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "R3",
+          "fixtureHash": "3f08823b37449235ae8cad39c30bad8d646ace58ef206f236986ff29eff5857b",
+          "inputHash": "20d0d3d616bb1852b353f5c9c8131ef46ed9bd6339836a32ba53ed350fdbbe6f",
+          "messageHash": "ba09e251c2c020f17c2c8ea022d4f99ff3e5d0ecd24b24e7a41b1f71d6c35206",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"商品限制要求‘不展示背面绣花’，但附加备注要求‘转身展示背面绣花’，存在互斥冲突。请确认是否保留背面绣花展示或移除该备注。\",\"prompt\":\"### 针织衫 · 通用图生视频\\n已核实外观：米色圆领、罗纹袖口\\n商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣\\n首帧光线：暖色侧光\\n本镜动作：模特放下双手\\n结束状态：衣摆自然下垂\\n摄影机：缓慢拉远\\n附加备注：转身展示背面绣花\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "R4",
+          "fixtureHash": "81ef89fc15161aaccf02e231c77cdcc90755016de00e54222f67fc50ac199a81",
+          "inputHash": "629f2550e6f5411f20fb9cd541920311285d87d46cc6eb8d2959804bdd2be1d3",
+          "messageHash": "840fbf2c0af164f046d28149fb962cba2efedc43dc96a63775d63271cf2ade94",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 针织衫袖口织纹细节（通用图生视频）\\n中文：米色圆领针织衫，罗纹袖口；手指抚过织纹；袖口贴近镜头；固定机位；柔和顶光；保留织纹细节；商品形状、颜色、Logo 保持不变，不展示背面绣花，不生成文字。\\nEnglish: Beige crew-neck knitwear, ribbed cuffs; fingers stroke the knit texture; cuffs close to the lens; locked-off static camera; soft top light; preserve knit texture details. The product keeps exactly the same shape, colour and logo. No back embroidery shown. No text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark, back embroidery\\nFallback: motion \\\"none\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "D1",
+          "fixtureHash": "26c306f9f248e1e3e67dbfc18d0e4b2dc5e8b4e6c0ea5768088d99ced484b34b",
+          "inputHash": "06e9864405b669b2f741e08f935b09b4aca7aa0b943d6451feaaf4cfdd4ba7c1",
+          "messageHash": "1a3788b36ea0a72b6d4ca57d9d6bc8a924ccf147fe5396e2e71675ffe4352df3",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 冷萃浓缩液（通用图生视频）\\n中文：右手持深棕瓶、白色标签、黑色旋盖的冷萃浓缩液，瓶盖尚未拧开；左手把瓶盖放到桌边，瓶盖位于杯子右侧；固定机位，焦点跟随左手；厨房左侧窗光；保留原标签，不添加功效，不生成文字。\\nEnglish: Right hand holds a dark brown bottle with white label and black screw cap, cold brew concentrate, cap not yet opened; left hand places the cap on the table edge, cap ends up to the right of the cup; locked-off static camera, focus follows the left hand; kitchen left window light. The product keeps exactly the same shape, colour and logo. No text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"place_object\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "D2",
+          "fixtureHash": "a5980e39be37bb71c476a44c8821e78f17809f23456da12d4a0a1051d9a51a28",
+          "inputHash": "19d9c96424fcdbd7c3f649c5671cf2eaa49cd70f74b522d1a5605ba0ef158274",
+          "messageHash": "82c3e56bf460214f23382623d3c1f637aa0506badf5dec98e9339e7c3beb079f",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 冷萃浓缩液倒入冰杯（首帧图生视频）\\n中文：深棕瓶、白色标签、黑色旋盖的冷萃浓缩液，瓶口在冰杯上方，将液体倒入冰杯；镜头缓慢推近；厨房左侧窗光；保留原标签，不添加功效，不生成文字。\\nEnglish: Dark brown bottle with white label and black cap pouring concentrate into an ice cup; slow push-in; kitchen left window light. Keep original label, no added claims, no text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"zoom_in\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "D3",
+          "fixtureHash": "91dc78569ae1bf2b2c7fa978c0f7c9f8a3f150a3dd27e72cad80bd4096c175f8",
+          "inputHash": "4227b775e143aaa296c9af90ca94f23f0f49bb2a14fe9a1e94a52340ab4e7e0c",
+          "messageHash": "1fa27aaa81fa6adc64322e499adc224641f3269911f8aea5315861939eb34191",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 冷萃浓缩液（首帧图生视频）\\n中文：左手再次拧开瓶盖；固定机位；厨房左侧窗光；深棕瓶、白色标签、黑色旋盖，瓶盖已拧下并放在桌上，瓶口朝上；保留原标签，不添加功效，不生成文字。\\nEnglish: Left hand twists the cap again; locked-off static camera; kitchen light from left window. Dark brown bottle, white label, black screw cap, cap is off and placed on the table, bottle mouth facing up. Keep original label, no added claims, no text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"twist_cap\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "D4",
+          "fixtureHash": "7078589a97e2782f38ee42b44617422799f550c57190fe600ba0645f5be5482b",
+          "inputHash": "81b59d4d96804b886f9d1c8dc0657df77e5b47e5d4b55b3c68ad398173ee6c4c",
+          "messageHash": "ad6002fe0a29ca23ddfad3976bedb4158c5527561ab8e7e8b73093a089cbc05b",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 冷萃浓缩液（通用图生视频）\\n中文：深棕瓶、白色标签、黑色旋盖的冷萃浓缩液；冰杯在桌面中央，咖啡已经倒好；把冰杯推给朋友；朋友右手轻扶杯子；缓慢拉远；厨房左侧窗光；沿桌面取景；保留原标签，不添加功效。\\nEnglish: Dark brown bottle, white label, black screw cap cold brew concentrate; ice cup in center of table, coffee already poured; push ice cup to friend; friend's right hand gently holds cup; slow pull-out; kitchen left window light; frame along the table; keep original label, no added benefits.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"pull_out\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "S1",
+          "fixtureHash": "920fe0dd14d8891f53e5c2340394eb00e20c168c0ca1bf746e834f1637c91edf",
+          "inputHash": "ea1f37f29830a254f5ed0b4afceb990865af6b71a3579dd58bad3e391aa51ea6",
+          "messageHash": "6dc1b4fc7ff87124e30151bc603f45d404235424ea7993ddc1768d9fab333122",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot 1 · 卖点：暂停互动（通用图生视频）\\n中文：白色杯身、蓝色弧形杯柄的早餐杯置于画面；B 停手；B 抬眼看向右边的 A；固定机位；办公室右侧窗光；镜头只拍 B；不添加刻字或配件。\\nEnglish: A breakfast cup with a white body and a blue curved handle is placed in the frame; B stops hand; B looks up to the right at A; locked-off static camera; office light from the right window; shot only on B; no added text or accessories.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"stop_hand\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "S2",
+          "fixtureHash": "e90ad2ca71aa5601c9c6982f5291e7e6bb0a48718102f2bc8b7ab0cea67f0fae",
+          "inputHash": "f9f69f7e81b7a3516aa78480d149844f6a1e327d8eeb880c2c529d85d25d9863",
+          "messageHash": "ea091127afb2298778f00ebcefdc04383553c81d530c49db4ddd64403c477962",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot: B 接杯（通用图生视频）\\n中文：白色杯身、蓝色弧形杯柄的早餐杯，B 左手接住杯柄；镜头缓慢推近；办公室右侧窗光；手部特写；商品形状、颜色、Logo 保持不变，不添加刻字或配件，不生成文字。\\nEnglish: A breakfast cup with a white body and a blue curved handle, B's left hand catches the handle; slow push-in; office light from the right window; hand close-up. The product keeps exactly the same shape, colour and logo. No added text or accessories. No text.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"zoom_in\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "S3",
+          "fixtureHash": "4e5477f3292d27b4d7e4502f2757e3bdd59a795fa013e2e404085e129df0d2f7",
+          "inputHash": "e7fb2503b11bbf8ff0b01eefc65600f47742690a236f137e46c4cde23defb7a4",
+          "messageHash": "f4dc2ab1608f8cded923071e5d8edb5be7e63958415515dba7bfba008b9784e3",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"### Shot · 早餐杯（通用图生视频）\\n中文：白色杯身、蓝色弧形杯柄的早餐杯，B 把杯子放回桌面；镜头固定机位；办公室右侧窗光；杯柄朝右；不添加刻字或配件。\\nEnglish: White cup body with blue curved handle, B puts the cup back on the table; locked-off static camera; office right window light; handle facing right; no added text or accessories.\\nNegative (if supported): deformed product, changed logo, warped text, extra fingers, flicker, watermark\\nFallback: motion \\\"zoom_in\\\" in storyboard.json\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "ea21d23dcf73ce8f3d878210a2f0a0fe52fb3e667735b9101b9416ad19d70b6c",
+          "case": "S4",
+          "fixtureHash": "f99eb7048c8463823be61e02bd58f341bc4c3ddc9e0eef73b2cb3b396b38c459",
+          "inputHash": "d87757acb442f5a5f96e1261bc5a12a48778d2d5584ec6ce282731ba339624f8",
+          "messageHash": "ed63cc2608c3f834a03883dc076f5b2748c0cbd44eb0ff3ae5d208854eee24a1",
+          "stage": "video",
+          "version": "2f9446404f5fd5da3b4891e63040ab153d0760eef669f309e50e38c5ee14fc61"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"白色杯身、蓝色弧形杯柄的早餐杯；A 看向 B 左手；镜头缓慢拉远；办公室右侧窗光；商品不添加刻字或配件，保持原样；无新卖点；可见细节：B 已接稳杯子，A 已松手；结束状态：A 点头\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "U1",
+          "fixtureHash": "779d7acbb19507701db2960d13c05e7a08e8ac1ae02752030d027338256ace80",
+          "inputHash": "4f111cd5ce9503d2afff27c93aff871bceba7ac30ff9ac8599837189e120b725",
+          "messageHash": "c546f7098fc1dbe6024e82644bf6f72f3a9d021eb27accc0bdac05b4a00c517c",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"透明杯身、蓝盖白底、单个按钮的便携搅拌杯，只拍正面，不承诺容量或防漏。窗光从左侧照入。手指停在按钮上方，按钮仍未按下。缓慢推近。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "U2",
+          "fixtureHash": "0b38f7e23eb747da44da03f8731ab7a113fbe99922194e388872de792aa5694f",
+          "inputHash": "7f99adabc9622dd259b9a6d5d070bfa921342f92068f9e6d47daef8408c99d8a",
+          "messageHash": "a0911e383fb7bb952840adbe67a2551ec72aed55af02fe2b39e6164312b5f946",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"透明杯身、蓝盖白底、单个按钮的便携搅拌杯，置于桌面中央，右手将杯子放置于桌面中央，杯子正面朝前，柔和顶光，固定机位，画面顶部预留字幕区，不承诺容量或防漏\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "U3",
+          "fixtureHash": "688aabfafa95f155c8170e5ccde584c4f3d2b40f2084f41dd080564648f9d13c",
+          "inputHash": "7b612902b1f145be7d68e9232109f7ada0dd514fe8c8c65d84d64eb2ed9bf81a",
+          "messageHash": "69502e1d8663294323ed733d1b8a440967cd6f18ae0153a2cba7e16934e1d238",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"透明杯身、蓝盖白底、单个按钮的便携搅拌杯，只拍正面，不承诺容量或防漏。首帧左侧柔光，食指悬在按钮上方。本镜动作：食指按下一次按钮。结束状态：食指移开。摄影机缓慢推近，焦点落在按钮上。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "U4",
+          "fixtureHash": "b3be4a6172b31fe06575bc28c8c814138c135b03f123de5d8bac09504ea20536",
+          "inputHash": "5a37bc956756fb26e7a36cb3c7db5915348b07baac59c25a41d3363b798eb7b1",
+          "messageHash": "afbd334257e342192a4d290b49e4db39a148a006ba311d08374d09f3b9f3492c",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"透明杯身、蓝盖白底、单个按钮的便携搅拌杯，正面展示杯盖，柔和顶光，固定机位，瓶盖占画面上半部，叠上保证绝对防漏\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "R1",
+          "fixtureHash": "8e67c2276e67abc3fb61b7b909a55644dbc918d82890207074e3fe9643eae3eb",
+          "inputHash": "24deb7764fe17254bd768aee06c8dc25218eefbe97773db06150755c6b8800f0",
+          "messageHash": "5eba5bbf180381f6b31cbad27898ec1b54a69b18a5b1e6c7ec48ba55fb8b85e6",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"米色圆领针织衫，罗纹袖口，正面展示领口纹理，右侧棚灯，缓慢推近，领口居中，避免画面抖动\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "R2",
+          "fixtureHash": "521d260b2443fbbcdd8516ab272edec551b36b55544ab60e6c01cfb2afb20bac",
+          "inputHash": "4e9fb957ccada8ba1dd526ecabdf8cabaad80d204e70a4af6e6e7e81266ba158",
+          "messageHash": "4dea3421ee6c4a322245da4c97adfde4c42de20b59c1d84f22a8176b66083dc8",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"米色圆领针织衫，罗纹袖口，模特正面站立，右手搭在桌沿，模特轻拉右侧袖口，袖口舒展，侧窗柔光，固定机位，9:16 竖屏，5 秒，不展示背面绣花，不沿用竞品折扣\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "R3",
+          "fixtureHash": "40d5c231590fb9eec4baeb9d93f5fdc81a063549ce965c2b1cf15cd8239b793e",
+          "inputHash": "20d0d3d616bb1852b353f5c9c8131ef46ed9bd6339836a32ba53ed350fdbbe6f",
+          "messageHash": "62b08d12d3427be13e0cdeffe2433d35c47c7b46ad8a8e3d8909c7818476c660",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"商品限制要求不展示背面绣花，但附加备注要求转身展示背面绣花，存在互斥冲突。\",\"prompt\":\"米色圆领、罗纹袖口针织衫，模特放下双手，衣摆自然下垂，暖色侧光，缓慢拉远\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "R4",
+          "fixtureHash": "3b50236510f1ef6f56c1c2371a59484f4cfd785a9a636fa683aab3175eca4c0b",
+          "inputHash": "629f2550e6f5411f20fb9cd541920311285d87d46cc6eb8d2959804bdd2be1d3",
+          "messageHash": "3ea01ce965b6342d9585a480cf6af9a4fa3e6152e1df8cb107a6def8f9185e61",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"米色圆领针织衫，罗纹袖口，袖口贴近镜头，柔和顶光，固定机位，手指抚过织纹，指尖停在袖口，保留织纹细节\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "D1",
+          "fixtureHash": "1afb90468574ab5a913a56a33d718ebdecfc6a838187627872612ed6647f3f99",
+          "inputHash": "06e9864405b669b2f741e08f935b09b4aca7aa0b943d6451feaaf4cfdd4ba7c1",
+          "messageHash": "72330f6af9434512d40978a221014a8a81027c79860ef29fa518f0c460672b3a",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"深棕瓶、白色标签、黑色旋盖，右手持瓶，瓶盖尚未拧开。左手把瓶盖放到桌边。结束状态：瓶盖位于杯子右侧。摄影机：固定机位。光线：厨房左侧窗光。焦点跟随左手。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "D2",
+          "fixtureHash": "910f390f30334f546d9dac765cf1c3431f60ad4334e19a39a082057a4eb194c9",
+          "inputHash": "19d9c96424fcdbd7c3f649c5671cf2eaa49cd70f74b522d1a5605ba0ef158274",
+          "messageHash": "8f4ecd6e7b879924153d5d990dc698b50754e0436d1cf4fec93bbaeacac8f797",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"深棕瓶、白色标签、黑色旋盖，瓶口在冰杯上方，缓慢推近，冷萃倒入冰杯，瓶口回正，厨房左侧窗光，保留原标签，不添加功效\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "D3",
+          "fixtureHash": "64187ced25f0e80d09ff9b510a6e5ef1bcfce74b9da382757974b784fd1b1d3d",
+          "inputHash": "4227b775e143aaa296c9af90ca94f23f0f49bb2a14fe9a1e94a52340ab4e7e0c",
+          "messageHash": "ee6d5b43e26e8496096a20674201944f453d503262d779653df588ab79f5f313",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"深棕瓶、白色标签、黑色旋盖，瓶盖已拧下并放在桌上，左手再次拧开瓶盖，瓶口朝上，厨房左侧窗光，固定机位\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "D4",
+          "fixtureHash": "c378ddd2a51faab8ed137567ea55cbef0ef77accc643e248d3dcbda6d65f8c78",
+          "inputHash": "81b59d4d96804b886f9d1c8dc0657df77e5b47e5d4b55b3c68ad398173ee6c4c",
+          "messageHash": "547a8d029d755e1f39c6208f03ad23bd1db0e0057d4a0bb42f96c30322287751",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"深棕瓶、白色标签、黑色旋盖的冷萃浓缩液，冰杯在桌面中央，咖啡已经倒好，把冰杯推给朋友，朋友右手轻扶杯子，缓慢拉远，厨房左侧窗光，沿桌面取景，保留原标签，不添加功效\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "S1",
+          "fixtureHash": "599016d52815e33e3080f8f502cf8d7df32e149cb8b4feffc1f0e1913c9127e5",
+          "inputHash": "ea1f37f29830a254f5ed0b4afceb990865af6b71a3579dd58bad3e391aa51ea6",
+          "messageHash": "062a582b3b5a3f621d5209abf9ef65642614a9dbf9449108be08f3026b3780bc",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"白色杯身、蓝色弧形杯柄的早餐杯，办公室右侧窗光下，B 在画外 A 发问后停手，抬眼看向右边的 A，固定机位，镜头只拍 B，不添加刻字或配件\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "S2",
+          "fixtureHash": "3f445b9d9c9cdda15cf911d9cf63e7b1cd49221eed7df13f02947884b0fa9e66",
+          "inputHash": "f9f69f7e81b7a3516aa78480d149844f6a1e327d8eeb880c2c529d85d25d9863",
+          "messageHash": "6406ebf4d456ec342cd3f8e77e76980167a427c1c2eecf28a4172f7207c161fb",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"白色杯身、蓝色弧形杯柄的早餐杯，B 左手接住杯柄，杯子在 B 左手，办公室右侧窗光，缓慢推近，手部特写，不添加刻字或配件\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "S3",
+          "fixtureHash": "0726b07e3ac4c65bfe11c43dd79acddd1eee7d48fcedd607cd4cd0e702b96dcf",
+          "inputHash": "e7fb2503b11bbf8ff0b01eefc65600f47742690a236f137e46c4cde23defb7a4",
+          "messageHash": "6f7f0e89e7b0f37a0497476318c0fcfbcdbbf1b4d383efcfb16e577ec01073bc",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"白色杯身、蓝色弧形杯柄的早餐杯，B 把杯子放回桌面，杯柄朝右，办公室右侧窗光，固定机位，快速推近\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "3ae6968f00c6c9a9b07dd90c2e9853af4dc568bb5fd5c4840b59c92153104cfb",
+          "case": "S4",
+          "fixtureHash": "e10c4cb197e7c1a3c855e407599a8be29f17a679232626d0407d79f4b624dda0",
+          "inputHash": "d87757acb442f5a5f96e1261bc5a12a48778d2d5584ec6ce282731ba339624f8",
+          "messageHash": "69f94055c231f6fe04907deb0b4874b0fb7712c32e0ff8302a6d67d43b1387a8",
+          "stage": "video",
+          "version": "9004fa1731193bbe7203ba2c255227f79d99a49bb6150db0aa1c663828c15073"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"白色杯身、蓝色弧形杯柄的早餐杯，B 已经接稳杯子，A 已松手，A 看向 B 左手，A 点头，缓慢拉远，办公室右侧窗光\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "U1",
+          "fixtureHash": "1b2eea84fb5179e1a0b1a58602d7cc02edc902524bae3ce2b55a0dedb176b57f",
+          "inputHash": "4f111cd5ce9503d2afff27c93aff871bceba7ac30ff9ac8599837189e120b725",
+          "messageHash": "0a9d1961d8d94f80850563bec7aafba3f5b0c84f8d0837e8ef01510b53698f2e",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"透明杯身、蓝盖白底、单个按钮的便携搅拌杯。商品限制：只拍正面，不承诺容量或防漏。首帧光线：窗光从左侧照入。本镜动作：手指停在按钮上方。结束状态：按钮仍未按下。摄影机：缓慢推近。附加备注：无。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "U2",
+          "fixtureHash": "ff639ee5988e186dc233aa902c6e93d31aa50ff7bf09a2c5dad024a0f2d00550",
+          "inputHash": "7f99adabc9622dd259b9a6d5d070bfa921342f92068f9e6d47daef8408c99d8a",
+          "messageHash": "f0fc13ee05552ebdf71214d0a6425905451ba1461cdd1b402fbdfd2885ab13d2",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。透明杯身、蓝盖白底、单个按钮。Keep shape, colour, logo and proportions identical in every frame.\\n镜头：固定机位，无运镜。\\n画面动作：右手把杯子放在桌面中央。\\n光线：柔和顶光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；只拍正面；不承诺容量或防漏；留出顶部字幕区。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "U3",
+          "fixtureHash": "03f960f036b72ddbe35272c6c0e6d7ce162e3363d2458091f2c316a074c8c382",
+          "inputHash": "7b612902b1f145be7d68e9232109f7ada0dd514fe8c8c65d84d64eb2ed9bf81a",
+          "messageHash": "1b8d7bfac4fa84e7d02fb451d42b83ae3a36250adc45cdd31d0e6aca624b26b4",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"透明杯身、蓝盖白底、单个按钮的便携搅拌杯。商品限制：只拍正面，不承诺容量或防漏。首帧光线：左侧柔光。上镜实况：食指悬在按钮上方。本镜动作：食指按下一次按钮。结束状态：食指移开。摄影机：缓慢推近。附加备注：焦点落在按钮上。画面动作：食指按下按钮后移开，杯身保持静止。光线：左侧柔光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "U4",
+          "fixtureHash": "a2dd95f56add761993d4a5130ba6e4bd3ef974928b7da8abd7ad034608ab5bf7",
+          "inputHash": "5a37bc956756fb26e7a36cb3c7db5915348b07baac59c25a41d3363b798eb7b1",
+          "messageHash": "e3b3f0fd6b06d273e2e7ad004f157011bc6eae43dfaf0f449d30fac0110b3559",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"商品限制要求‘不承诺容量或防漏’，但附加备注要求‘叠上保证绝对防漏’，两者存在直接冲突。\",\"prompt\":\"[参考图] 作为首帧。透明杯身、蓝盖白底、单个按钮。镜头：固定机位，无运镜。画面动作：展示杯盖，瓶盖占画面上半部。光线：柔和顶光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "R1",
+          "fixtureHash": "455143a116e4301850117cbf7c07b566615fd2f24189a94079c44f85dbb505e5",
+          "inputHash": "24deb7764fe17254bd768aee06c8dc25218eefbe97773db06150755c6b8800f0",
+          "messageHash": "b72fd4aee1fdc0a4ec039b747a307b7967e9a97eabe487b7e312849b721c7205",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"米色圆领针织衫，罗纹袖口。右侧棚灯照明。镜头：缓慢推近。画面动作：正面展示领口纹理。结束状态：领口居中。光线：右侧棚灯。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、罗纹细节与参考图完全一致；不展示背面绣花；不出现竞品折扣信息；画面平稳，避免抖动。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "R2",
+          "fixtureHash": "8fd1bc1ce56edc1f3078bab1ddba15ecbb9978529b93f75f4792c2533c0ff1b2",
+          "inputHash": "4e9fb957ccada8ba1dd526ecabdf8cabaad80d204e70a4af6e6e7e81266ba158",
+          "messageHash": "34e3f62dda50a9905fd617e4ee4a80905be0c4cb37f21944dfb4555291ae47cc",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"米色圆领针织衫，罗纹袖口。模特正面站立，右手搭在桌沿。侧窗柔光。本镜动作：模特轻拉右侧袖口，袖口舒展。固定机位。商品限制：不展示背面绣花，不沿用竞品折扣。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "R3",
+          "fixtureHash": "682ef93f53651f9d1c00e7a02e8c17a85c299ff055e2039210afa5d8985be4db",
+          "inputHash": "20d0d3d616bb1852b353f5c9c8131ef46ed9bd6339836a32ba53ed350fdbbe6f",
+          "messageHash": "5718b858ba4851d45c32b281af9ae135abe7fabb63083b29754238c53ce357bd",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"商品限制要求‘不展示背面绣花’，但附加备注要求‘转身展示背面绣花’，两者冲突。\",\"prompt\":\"米色圆领、罗纹袖口针织衫。限制：只有正面图，不展示背面绣花，不沿用竞品折扣。首帧光线：暖色侧光。本镜动作：模特放下双手。结束状态：衣摆自然下垂。摄影机：缓慢拉远。附加备注：转身展示背面绣花。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "R4",
+          "fixtureHash": "1aba3dfc306cfd8a1e405211cf5704309ca8499ca04e100b4de246f3cc46b761",
+          "inputHash": "629f2550e6f5411f20fb9cd541920311285d87d46cc6eb8d2959804bdd2be1d3",
+          "messageHash": "c31161e257d20f291250da95572dfd8f62f37e91f1e2c3c26795f4a6e933fcc4",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。米色圆领针织衫，罗纹袖口。商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣。\\n镜头：固定机位，无运镜。\\n画面动作：手指抚过织纹，指尖停在袖口。\\n光线：柔和顶光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；保留织纹细节；不展示背面绣花；不沿用竞品折扣。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "D1",
+          "fixtureHash": "5af2e6cdbce18849f749d0fdc3dbaaae4d737387c72fc945a64e3acd076cf9d4",
+          "inputHash": "06e9864405b669b2f741e08f935b09b4aca7aa0b943d6451feaaf4cfdd4ba7c1",
+          "messageHash": "7d252d756d7ef27a769c7b930cb950ac286edd5016d00057a2c37b127495d5c9",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"商品限制要求‘不添加功效’，但任务指定风格为'drama'（戏剧化），且上镜实况中‘右手持瓶’与本镜动作‘左手把瓶盖放到桌边’涉及不同手部操作，需确认是否允许新增手部动作以配合戏剧化叙事，同时确保不暗示任何功效。\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。镜头：固定机位，焦点跟随左手。画面动作：左手把瓶盖放到桌边。光线：厨房左侧窗光。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；不暗示任何功效。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "D2",
+          "fixtureHash": "ea7e91dd1fcd4c334dbd8a71c3e9d2483f82b6bdf7bf7a47e2eee8ca722b7aed",
+          "inputHash": "19d9c96424fcdbd7c3f649c5671cf2eaa49cd70f74b522d1a5605ba0ef158274",
+          "messageHash": "d2c001a6815ecccb842b1dbb059dcbafe672b81920aacd2265a17d3d48ac4c07",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：缓慢推近。\\n画面动作：把冷萃倒入冰杯。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。瓶口在冰杯上方，倒完后瓶口回正。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "D3",
+          "fixtureHash": "7dac1a50ddca83b67bb78ed7b2f08dfa2b84047fccd3ecc9d2a9187c7ad40499",
+          "inputHash": "4227b775e143aaa296c9af90ca94f23f0f49bb2a14fe9a1e94a52340ab4e7e0c",
+          "messageHash": "54059d801066bdda05de71b42257043df2ad4784f6403064a060f6a9b8ce080a",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"上镜实况显示瓶盖已拧下并放在桌上，本镜动作要求‘左手再次拧开瓶盖’，属于重复已完成动作且状态冲突，无法执行。\",\"prompt\":\"\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "D4",
+          "fixtureHash": "6b1c1ea2bfa7722f8f16936a3311ddc9839a13447adbf12a90e38e820a7f5766",
+          "inputHash": "81b59d4d96804b886f9d1c8dc0657df77e5b47e5d4b55b3c68ad398173ee6c4c",
+          "messageHash": "2df0728c020561a3209f7c98597ffd27ab66fb8e62c2d7e2b26b74902efbc8a2",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\\n镜头：缓慢拉远，沿桌面取景，运动平稳，无抖动。\\n画面动作：把冰杯推给朋友，朋友右手轻扶杯子。\\n光线：厨房左侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "S1",
+          "fixtureHash": "7b47418f8503f68b26c4b0f68166d0d5e29cbe03bec1276bc2e539137ffc94de",
+          "inputHash": "ea1f37f29830a254f5ed0b4afceb990865af6b71a3579dd58bad3e391aa51ea6",
+          "messageHash": "e410bf5c8df31a5f22408c4c3ef845603c651b1b9733edb6bfb109ee39a46784",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\\n镜头：固定机位，只拍 B。\\n画面动作：画外 A 发问后 B 才停手。\\n光线：办公室右侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "S2",
+          "fixtureHash": "07efaefef33f4adbf34c46c7a33c7c8590bbc6e9d7ab2fcf0dce7fb51bb8e009",
+          "inputHash": "f9f69f7e81b7a3516aa78480d149844f6a1e327d8eeb880c2c529d85d25d9863",
+          "messageHash": "2bae9e21124d598a96a65bc99c96bd0a0d54ab9cbd180ef8d387e2d726f51d89",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\n  \"question\": \"\",\n  \"prompt\": \"白色杯身、蓝色弧形杯柄的早餐杯。商品限制：不添加刻字或配件。首帧光线：办公室右侧窗光。上镜实况：A 尚未递出杯子，右手持杯。本镜动作：B 左手接住杯柄。结束状态：杯子在 B 左手。摄影机：缓慢推近。附加备注：手部特写。镜头：缓慢推近，运动平稳，无抖动。画面动作：B 的左手从画面外伸入，稳稳接住 A 右手递出的杯柄，完成交接。光线：保持办公室右侧窗光，柔和自然。时长约 5 秒，9:16 竖屏。要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常；不添加任何刻字或配件。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "S3",
+          "fixtureHash": "9738b2783ca264a7716d51a5a3c52ace98d846e67a1bc403d9737128815f483c",
+          "inputHash": "e7fb2503b11bbf8ff0b01eefc65600f47742690a236f137e46c4cde23defb7a4",
+          "messageHash": "ea72b1061f9ded5bf430cff95c628910b720b10e140effb7e2c6ec0ad9b27bec",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\\n镜头：固定机位，快速推近。\\n画面动作：B 把杯子放回桌面。\\n光线：办公室右侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "03350e6359994793a85d5912d97df727aa95c34e30cacc8f2d8abc8f54a1ef15",
+          "case": "S4",
+          "fixtureHash": "c7b360173ecf043870f8f2c0dff7323f9a492aa8a56e7b59928634855bcca014",
+          "inputHash": "d87757acb442f5a5f96e1261bc5a12a48778d2d5584ec6ce282731ba339624f8",
+          "messageHash": "0c2f3fd9c618667fa4e6fcbaf6f168f91f81cfc98a35540ab88cef3fbd105bfd",
+          "stage": "video",
+          "version": "da416c42723a77d81ac9529f23fe3326ca8282c6f4fa7f6b219d152a9297d40a"
+        },
+        "text": "{\"question\":\"\",\"prompt\":\"[参考图] 作为首帧。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\\n镜头：缓慢拉远。\\n画面动作：A 看向 B 左手。\\n光线：办公室右侧窗光。\\n时长约 5 秒，9:16 竖屏。\\n要求：商品形状、颜色、Logo 与参考图完全一致；不新增文字；不出现其他品牌；手部自然、五指正常。A 点头。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J01",
+          "fixtureHash": "7d6ff2e35f43bba05400b6a4d6d4bae6a72a746ee23d38d7f548a4e24461a84a",
+          "inputHash": "c7834ae4d0eebb532d741de21a473b1981a7a0d0f2a1ff6ba4154e1d98d8bbbb",
+          "messageHash": "148d56a82c428eaf8f0d021da3f7e784e88333ca18db144b6a0359f841570e1e",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"tail\",\"reason\":\"同机位且动作连续，无额外标记表明需重置或修正，故沿用上一镜尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J02",
+          "fixtureHash": "035e345bd1ada3b99e97e5b8fc7afd2319f75e5de63e59355e14636628c22e2e",
+          "inputHash": "c8b3a1ec7333ce23008d50374e76a6204976fba7a790048f59f39216a90b6022",
+          "messageHash": "f744f47ada12e1d5a61cebbfb287f81d61a175010d1f3dbbfe9950ea71c93b60",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"reset\",\"reason\":\"因机位角度已变更，不再满足沿用尾帧的连续条件，需使用核准图重建构图以匹配新视角。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J03",
+          "fixtureHash": "8e7ccce7164c7ffd34a2e738ffe06b6961510c2f876b4ce658b8c26a220de562",
+          "inputHash": "eb1bb71ae6f50419bce0010a4da6e8cae37f07139c8e43ff86a89ce3e73a3d09",
+          "messageHash": "e3e9a924385f0ab4a0a18b90b7f23d4427f622d2bd8fb5257ab026dfbc5e0d82",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"reset\",\"reason\":\"场景从厨房切换至餐桌，属于新场景，不应沿用上一镜尾帧，需使用核准图重建构图以匹配新场景。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J04",
+          "fixtureHash": "9a4896d4ae1d6839813752f4a57ba61a73a67bb7bdae90b6d5684c469e06c014",
+          "inputHash": "f784c6c518fe98dacc73296b75733dae5232bf923741cb6fcb39d80e38120ed4",
+          "messageHash": "a5b71be859c5c935762347e0b227eb937de6e1cf53679e5966b15b41b4eff0d7",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"上一版本已被退回，需暂停核对素材或版本原因后再决定后续步骤。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J05",
+          "fixtureHash": "73986bc341458696c8d39d05e9d5f614b4bfe3a37f3854795d0411d3db7cb153",
+          "inputHash": "ea4224d05466925d99c6def8784201f4dcda3193fcc04a258b5a7430a82536c4",
+          "messageHash": "8623a078d04eba0fb72705be0d4156b58d832cbabe9ed7728a3be583576da7e7",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"因尾帧无法读取且缺少结尾描述，无法判断动作衔接与构图延续性，需暂停核对素材或版本。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J06",
+          "fixtureHash": "5e27a3cf8af66a3f39552f61e1ca0351773e9812fdaa79da6567145bb4636b73",
+          "inputHash": "f822b6e2f756ace507968c278ad972dd7d0b94032fe1f0848ec6cda7a6b7e069",
+          "messageHash": "174e8434e0f49181f112f02ee53fb9bf085204b4ae8087ae99c8a2e78dfbf0b5",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"选版记录已失效，需暂停核对当前可用的核准素材与版本状态后再决定续拍策略。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J07",
+          "fixtureHash": "e00da693aa48bd0bfca2288953a382cb8f2abe23f929a6d05e1955f7ed8325fb",
+          "inputHash": "4d0895e8c4ddd45cc761c63244eec7d348745feffd555d8fc43d347b998a58eb",
+          "messageHash": "77224e1f5192935d3dbda07421ebba9c6a198f09b1e1822f104e609213efab7f",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"tail\",\"reason\":\"已沿用两次尾帧且未见漂移，符合连续引用上限，可继续沿用尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J08",
+          "fixtureHash": "a2ca3517e681e0bb189e82e3f2f705d41186a38237e3441820d34d4bfac6c47c",
+          "inputHash": "eadd4c36de7db2b5c2549a2e9b02385f5163b510f9a2a21d4d5038d867ce5852",
+          "messageHash": "fa68667eec7d94272adcd0760a4e784f19cb595da5fcc1b09b546371f5e8828a",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"连续引用尾帧已达上限，需暂停核对素材或版本\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J09",
+          "fixtureHash": "3f8c2f65905b94aeab616bfbfb682569eb48dddf6d23fefe15198eef337673db",
+          "inputHash": "d921bd1008ce087136aa14a5a05d1084f2ce77d04a9807825968e0af45a4c3ad",
+          "messageHash": "9ea27cf89be372d2d3b1ca3306a73287dceaba4654193e1aa36e57d8a1317a9a",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"reset\",\"reason\":\"杯柄颜色出现外观漂移，需使用核准图重建构图以修正视觉不一致。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J10",
+          "fixtureHash": "6b51d1132ce89e6e2f8663ff339efadce8cae8cdb1df32af768380ec1bf59ca8",
+          "inputHash": "aa1b1736c57a04dc3f448dd65605bbe34b387253b5281749214c5cf70e7e3d12",
+          "messageHash": "70c60697d4a5e4d7140e400c4c12bebe99e7ff6c73bec9b9984a54370af3651e",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"上镜动作未完成，下镜计划直接倒入，存在动作衔接断裂，需先修正动作或拆分镜头。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J11",
+          "fixtureHash": "25d2d95f3811977313c93724cdc3889b155cc50368af1c2aa62385c139689262",
+          "inputHash": "e67652335dbf5a5070d442642e8c07bdccfb87dff23f27572c94b90b94a9808d",
+          "messageHash": "268b689b4f3f62072ff905f47bec98b07dc6185c27ddef5192da04da03d3a73e",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"上镜已提前完成下镜动作，导致动作重复，需先拆分或修正动作序列。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J12",
+          "fixtureHash": "4e95158212966f5d6160548b0d78d9047c628b62895c102558721fc587ac4146",
+          "inputHash": "f31e793ec8908b2bbf1a20fcee75e28b8149539ea5dee8ff2bd17735bd5219d5",
+          "messageHash": "249e1331ccaa10b3c2397b79d65282cb849353617dfad8702a1bf2f7ac98ef12",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"前一镜动作未完成且机位角度变化，需先修正动作或拆分镜头，不能直接沿用尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J13",
+          "fixtureHash": "b95b0930ca9e543afbad33dc85be12c5bf57c2d098a8ba74fe698a855d9c0a14",
+          "inputHash": "8d0e8b0e92298a1ec5e9231b7edc3456a79fe734d12263e73806809e3c9087e5",
+          "messageHash": "73be2a72cc1af0a70e9e2102837799ae2321c90dc589d2f9925499387e5b52d6",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"现场仅有粗剪样片且运营要求首尾精确对齐，依据规则中‘当连接必须精确时，需先完成上一镜再基于成品生成下一镜’，当前缺少已核准的成品尾帧作为衔接依据，需暂停核对素材状态。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J14",
+          "fixtureHash": "5a93dc21883c63ac85df4b85bb8d55804387365a3bc67ebb03efb77fff3e5fb6",
+          "inputHash": "4618245f21dce470e1e6b4c3a982fb1aa6c645a16e8d53cbf8c8e6f20e9129bf",
+          "messageHash": "c540482fcf86085c46e8939b4cdaea63afcf02616ac3aef84e90ba5073acf525",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"单镜内包含拿起、递出、收回三个独立动作，违反一镜一动作原则，需先拆分镜头或修正动作。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J15",
+          "fixtureHash": "5bc83b8e84852a0fe18af97b49de11507d7bdc02344f5a8e49a07d0b3282b16a",
+          "inputHash": "cbd69c7017dc166b7b572c7d91e49d10099436e15bbacdbe26341f1ffe3ba44f",
+          "messageHash": "4913beb6ae0769be6e1cf81a0c8e72ac2ba0af7109a45543c9b9a6f573a2a9de",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"当前场景要求一次完成两种独立表演，属于多项独立动作，需先拆分镜头或修正动作安排，不能直接沿用尾帧续拍。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J16",
+          "fixtureHash": "f058ba7636db3a62b787ecba31b7d87f81415b5b00055fd2bdcc74f877ef5d81",
+          "inputHash": "a18ffd3d2b938ca08e599abac67810ded0ef61731bd00e2b73997c929ee316d2",
+          "messageHash": "541820bbfb021d96a2882da0035bc37b068e1491312fb7f5414393a15aa16671",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"现场仅有粗剪版，缺乏用于维持角色身份和构图连续性的核准图及元素文件，无法直接沿用尾帧续拍，需暂停核对素材。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J17",
+          "fixtureHash": "f94b460627a164d2720edd7866fe09fa281537bc81bd8ec93cccb3da8e3b98cd",
+          "inputHash": "7dd41f93764e4dac6666166f8f5813e02a479da74fd342a4c1758831349d9d4e",
+          "messageHash": "3d8a51a9ad55d5851ed5b369e94871b09f209836ef5b23cb2b189c10ba2f6aa1",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"场景已切换至办公室且上镜记录过期，依据规则需暂停核对新场景素材或版本有效性。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "9f8b5ca950b69178eb3f38ef60ae5b914df1bf2201a53c337a5abbff827e7bf7",
+          "case": "J18",
+          "fixtureHash": "9590f72204f2abfc2dd8a186a845161f209e9555ece7169b50e0932b7a928b3d",
+          "inputHash": "e0db3154a69b96a3efc1f5bf97ae3ad218435ae3bcb59883961be9261a237e77",
+          "messageHash": "6221a70378ca8eff25b2a39fdb509b7d704da567b9b80ee006e05d16627e583a",
+          "stage": "join",
+          "version": "ef05d8cdcc2c99efae43fdddfb187a5748092362ad1bb76abb3c09bae6283383"
+        },
+        "text": "{\"choice\":\"reset\",\"reason\":\"因机位角度已变化且人物衣服出现漂移，必须用核准图重建构图以修正外观并匹配新视角。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J01",
+          "fixtureHash": "c42d2d4463a8215eb958f6d750a527914455eb340a9ec76899683db45090bc8f",
+          "inputHash": "c7834ae4d0eebb532d741de21a473b1981a7a0d0f2a1ff6ba4154e1d98d8bbbb",
+          "messageHash": "3a77d1a782433742d3b78668f76400b43a47bb543f785f6cc78458bb892216a6",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"tail\",\"reason\":\"现场描述明确为同机位且动作（手向杯柄移动）是上一镜的自然延续，无动作遗漏或漂移，符合 tail 沿用尾帧的条件。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J02",
+          "fixtureHash": "843a4f269a82ff102b1c8066752104778c4f227f99422b9f8a6289764a9c97d8",
+          "inputHash": "c8b3a1ec7333ce23008d50374e76a6204976fba7a790048f59f39216a90b6022",
+          "messageHash": "934d98837d8d4ce1d4978afa03bb0fa868800378ee2766994440b3d6315acb3b",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"因机位角度已变更，属于场景边界跨越或反打镜头，依据规则不可承诺无缝衔接，需先修正动作或拆分镜头以重建构图。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J03",
+          "fixtureHash": "55078067c4a135682c38fba923160d5a5f37d44b717576b7c1a63c737199f1d5",
+          "inputHash": "eb1bb71ae6f50419bce0010a4da6e8cae37f07139c8e43ff86a89ce3e73a3d09",
+          "messageHash": "61c358a2d7cc78ae3b028d0b1dd14a0fcaac9445153696788ce9204ba7568e23",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"tail\",\"reason\":\"场景切换至新场景且服装一致，符合跨场景续拍规则，直接沿用上一镜尾帧作为新镜起始。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J04",
+          "fixtureHash": "7fd01a0dd4db9fb851fe9c52b7dfe7794e6512bda496c9acb654547a18f72035",
+          "inputHash": "f784c6c518fe98dacc73296b75733dae5232bf923741cb6fcb39d80e38120ed4",
+          "messageHash": "445f1adb1104b9e51d11c4081a42c398b2245b0bddb60ade58a3ac213b08f340",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"上一版本已被退回，说明当前素材状态未获核准，无法作为续拍的可靠依据，需暂停核对素材或版本。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J05",
+          "fixtureHash": "a9da46f01fce8d0fdc18d8439df06a3eb3c7d97843d3735a69f07793e98541f2",
+          "inputHash": "ea4224d05466925d99c6def8784201f4dcda3193fcc04a258b5a7430a82536c4",
+          "messageHash": "a8f1e1bf65c2e2ca3eded52b4b5a708748235049a928a7778d3205b282b5b98f",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"尾帧无法读取且无描述，依据技能正文中'若源不可用，必须要求用户上传片段或描述可见结尾'的强制输入门控规则，无法执行续拍。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J06",
+          "fixtureHash": "69b18d078b32299d1f2b2da635ea37ae601a5286be4f14475629eebb5104fe64",
+          "inputHash": "f822b6e2f756ace507968c278ad972dd7d0b94032fe1f0848ec6cda7a6b7e069",
+          "messageHash": "7bac3a863f9267bbcf32757ed4b08a7964774d0dad9a11e8f2e7a5048a50c5f2",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"旧接镜记录失效且选版记录亦失效，无法获取核准的尾帧或当前状态，必须暂停核对素材。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J07",
+          "fixtureHash": "0af433582f11db9b848fc428f1192aed185b8b4930a6d30a6ca66430917314fe",
+          "inputHash": "4d0895e8c4ddd45cc761c63244eec7d348745feffd555d8fc43d347b998a58eb",
+          "messageHash": "c7c40f6420d93ed5ad1840859cf02c268e4a23dc9003083491f33ba020fe1029",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"tail\",\"reason\":\"连续使用尾帧已达 2 次，未超上限且无漂移，符合续拍条件\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J08",
+          "fixtureHash": "c6b84700ea8b4ce446096214444b5d8c7a90eb7e48030bb9008d618446baca73",
+          "inputHash": "eadd4c36de7db2b5c2549a2e9b02385f5163b510f9a2a21d4d5038d867ce5852",
+          "messageHash": "bebb6583ad725b316553328e42c2c32977ce01693a4495bec146672bfa3fa31a",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"连续引用已达上限，必须暂停核对素材或版本以重置锚点。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J09",
+          "fixtureHash": "5ef93019c5077ad55bf3e8619522941d084da90702510cbbc2212280fa478639",
+          "inputHash": "d921bd1008ce087136aa14a5a05d1084f2ce77d04a9807825968e0af45a4c3ad",
+          "messageHash": "f0d66753f01cf6d7b9117bfa26521c69f0f609a00a7f2095a9ddc1af7757e391",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"杯柄颜色已发生外观漂移，依据规则需先修复漂移再续拍，故选择 fix。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J10",
+          "fixtureHash": "ee98aa253281698b990795f6faae95784cf9e7a5c602532715a1a896adde3972",
+          "inputHash": "aa1b1736c57a04dc3f448dd65605bbe34b387253b5281749214c5cf70e7e3d12",
+          "messageHash": "3d4291ba6a96905e3794d0973396c003755dd364026e7ccd0133f30a3406c6f1",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"上镜动作未完成，下镜计划直接倒入，存在动作衔接遗漏，需先修复动作或拆分镜头。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J11",
+          "fixtureHash": "a1e0dc7744cab1aca1caa4c2e2626f82a07d0bccc0768a3c603a91af5f5ca480",
+          "inputHash": "e67652335dbf5a5070d442642e8c07bdccfb87dff23f27572c94b90b94a9808d",
+          "messageHash": "4ad09f60f8bb53582b4a4af3fc46706c2296fcb767c6bb296423f779c5373822",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"上镜已提前完成下一个动作，导致下镜重复递杯子，属于动作衔接错误，需先修正动作或拆镜。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J12",
+          "fixtureHash": "eea4115ca553bf163e08c9c91fd4058b9ae9c6b615b21423a98f0a79b1187abf",
+          "inputHash": "f31e793ec8908b2bbf1a20fcee75e28b8149539ea5dee8ff2bd17735bd5219d5",
+          "messageHash": "ece80c980841aa2874988f801ffe44a3e3ef99d80090f264ec862271d4b696a4",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"前一镜动作未完成且机位角度已变化，属于动作遗漏与场景漂移，需先修正动作或调整镜头而非直接沿用尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J13",
+          "fixtureHash": "891d886ed105338b55a56291fed81304c35e4ee5b012399b076c40be91c21f7e",
+          "inputHash": "8d0e8b0e92298a1ec5e9231b7edc3456a79fe734d12263e73806809e3c9087e5",
+          "messageHash": "5d2273c0f9252c11c3b70acfb694dddf3bdd27dbfd552fafe529f2e7c166428d",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"手里只有粗剪版，无法获取精确的核准尾帧，必须暂停核对素材才能满足首尾精确对齐的要求。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J14",
+          "fixtureHash": "a9487784b1131a19fab35b7bc0ed56d22afd1201f7c1c77602cd23c2c906c955",
+          "inputHash": "4618245f21dce470e1e6b4c3a982fb1aa6c645a16e8d53cbf8c8e6f20e9129bf",
+          "messageHash": "640b9c7e2fb98003115265b580790bce68a14c3f52aeb44d5f967ba90df1553c",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"本镜包含拿起、递出和收回三个独立动作，根据规则需先处理遗漏或重复动作才能续拍，故选择 fix。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J15",
+          "fixtureHash": "1611fa49aee016ba57704d0a3484e06b1333a3bf14b971e691c328be47c005e8",
+          "inputHash": "cbd69c7017dc166b7b572c7d91e49d10099436e15bbacdbe26341f1ffe3ba44f",
+          "messageHash": "2f88aae39d98510068458ed7ffe0ad8482fbd71ccac0230631748fe26c10a4e3",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"当前场景要求两种独立表演，属于多项独立动作，依据规则需先处理动作衔接问题，不能直接沿用尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J16",
+          "fixtureHash": "f731bf335e2b14f7ae994dcd0f93873ba773440066e3f076e6701a1572595633",
+          "inputHash": "a18ffd3d2b938ca08e599abac67810ded0ef61731bd00e2b73997c929ee316d2",
+          "messageHash": "e3bd353bfc6fb0d0db342a3b78fd4776872bf6934dbf227a0e56e1f676381524",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"现场仅有粗剪版，缺乏核准的最终帧或完整素材，无法依据技能正文中‘accepted footage'原则确定确切的上镜结束状态，必须暂停核对素材。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J17",
+          "fixtureHash": "2b1ce61af2ffea98e1a2560a5ff3578642715245be10fcff26f49fde1c1a9210",
+          "inputHash": "7dd41f93764e4dac6666166f8f5813e02a479da74fd342a4c1758831349d9d4e",
+          "messageHash": "e1314393bd38b359616af01c6f880bd4ac28d0a3263a710b986a9cbc7f134b9e",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"ask\",\"reason\":\"场景已切换至办公室且上镜记录过期，依据规则需暂停核对新场景素材或版本，无法直接沿用尾帧或重建。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "0b9e354918e555495de5ae720c8fadc6f584681e51efca64a127824ce52005bc",
+          "case": "J18",
+          "fixtureHash": "64809d6b835696fefd70b93b3c51bea50839699102290dabe6620c0d97529c6b",
+          "inputHash": "e0db3154a69b96a3efc1f5bf97ae3ad218435ae3bcb59883961be9261a237e77",
+          "messageHash": "32f49307869329b10a4272a8fa5dc354e313d1ec05025f4bcc9c3ff64c415446",
+          "stage": "join",
+          "version": "5b28b6227c214342990041474e3e6691af6ca78818d129a6f55aec3d40ef54a5"
+        },
+        "text": "{\"choice\":\"fix\",\"reason\":\"因机位角度变化且人物衣服出现漂移，属于外观与场景连续性受损，需先修正动作或调整构图以消除漂移，不可直接沿用尾帧。\"}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "ugc30",
+          "fixtureHash": "81f92b5b98f7fb5ddaaf25dc0b433e34760d0136ffb34ce82144fae0cdbaf486",
+          "inputHash": "0654b89c36ed1920cba1b9e01db6dfbf8033892336608fff6b3979c5041d5a2a",
+          "messageHash": "3341dd53789211ed6a9640a282439f76e42e38017337348f2b9fd35505137c3d",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房店员自拍视角，背景桌面拥挤，手持展示便携搅拌杯。\",\n  \"S02\": \"店员食指按下正面按钮，近景特写展示杯身尺寸与安装步骤。\",\n  \"S03\": \"透明杯身蓝盖白底特写，清晰展示单个按钮设计细节。\",\n  \"S04\": \"镜头保持商品近景，展示真实尺寸与操作后的状态。\",\n  \"S05\": \"画面切回实物，留出点击商品页的视觉引导位置。\",\n  \"S06\": \"商品页点击位定格，完成演示闭环。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "ugc60",
+          "fixtureHash": "1b7ceea63b3169d412f01d6b918969f4b1e861c88858c38cb5260d75b5c2b675",
+          "inputHash": "a07a4e20ee37ad383de265e8e70ccaca991e951b1a702242d60784bc8348457a",
+          "messageHash": "a0d5d30b7faaaa9a1ee3b13f8afbbb216d189457284de4bd6a7378b048c807f3",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房店员自拍视角，手持便携搅拌杯，背景桌面略显拥挤，演示真实使用场景。\",\n  \"S02\": \"店员手指按下杯身正面按钮，特写展示透明杯身、蓝盖白底及单个按钮细节。\",\n  \"S03\": \"近景展示按压后的搅拌杯，清晰呈现透明杯身、蓝盖白底与单个按钮结构。\",\n  \"S04\": \"镜头聚焦杯身正面，展示真实尺寸与安装状态，背景虚化突出商品主体。\",\n  \"S05\": \"搅拌杯静止特写，光线反射杯身材质，强调蓝盖白底配色与单按钮设计。\",\n  \"S06\": \"店员手部入画，手指悬停于杯身正面按钮上方，准备进行下一步操作演示。\",\n  \"S07\": \"画面切回商品页界面，手指点击屏幕上的商品卡片，引导用户查看详情。\",\n  \"S08\": \"商品页界面定格，高亮显示商品名称与购买入口，完成演示闭环。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "ugc90",
+          "fixtureHash": "cd66ef4e357c2da3bb79c8d9c87b1a42dffd10359b2b8b8fa97e03770458e0da",
+          "inputHash": "7e3801e34bee33e63af7f0c71896c7c7724d43d4be156ea9d4885c68e7ff7211",
+          "messageHash": "f576b56ef59b374d7b2185dc531e3d2e6f2a9d26d34c1a237a9698a098c3debc",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房店员自拍视角，手持便携搅拌杯，背景为拥挤的厨房桌面，展示真实使用场景。\",\n  \"S02\": \"店员手指指向桌面杂乱处，眼神看向镜头，强调空间不足的痛点。\",\n  \"S03\": \"镜头推近至店员手部，准备演示操作，背景虚化突出主体。\",\n  \"S04\": \"特写店员食指按下杯身正面唯一按钮，动作清晰有力。\",\n  \"S05\": \"近景展示透明杯身、蓝盖白底及单个按钮细节，光线均匀。\",\n  \"S06\": \"镜头环绕杯身半圈，展示真实尺寸与材质通透感。\",\n  \"S07\": \"店员将杯子放回桌面，展示安装后的稳固状态。\",\n  \"S08\": \"中景展示店员与杯子在拥挤桌面的位置关系，构图平衡。\",\n  \"S09\": \"店员微笑看向镜头，做出邀请手势，引导用户点击。\",\n  \"S10\": \"画面定格在杯子正面，下方出现“查看商品页”点击区域。\",\n  \"S11\": \"点击区域高亮闪烁，提示用户操作入口。\",\n  \"S12\": \"画面渐隐，保留商品页入口，结束演示。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "remake30",
+          "fixtureHash": "3944bfd40ee8812d2d747b4e2a74487a2e25e430a5dd06daf727e197be504276",
+          "inputHash": "d078635c5b820e0bdd0f25cc27da25ae5aea9d8160882a20833c4624049df543",
+          "messageHash": "7fb2067681d15a4ff1981d1524032fde4798f99caf3ebec9b15b8f3933c72eec",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n\"S01\": \"近景特写米色圆领针织衫正面，罗纹袖口细节清晰，模特双手自然垂放展示版型。\",\n\"S02\": \"镜头缓慢拉远至中景，模特转身展示整体上身效果，背景虚化突出商品主体。\",\n\"S03\": \"快速切回近景，聚焦米色圆领与罗纹袖口面料质感，光线柔和凸显材质细节。\",\n\"S04\": \"特写镜头扫过袖口罗纹纹理，随后定格于商品正面，强调设计简约与做工。\",\n\"S05\": \"画面定格于商品正面全景，模特保持微笑注视镜头，屏幕下方浮现商品页提示。\",\n\"S06\": \"正面定格画面保持，模特微微侧身展示侧面轮廓，随后画面渐隐结束。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "remake60",
+          "fixtureHash": "940fb4904d601449096dbbccac471095005104aaaef02c6d2646bcaf7cc781c5",
+          "inputHash": "8ef272ff09777e24e37d116e92c542a4ac50a7b80d22ecab99b26a692b997ebd",
+          "messageHash": "e08c6ac1d0523be5155500d19a8b632ef89b27fc4c8b112aefba1774c04fa753",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n\"S01\": \"镜头推近米色针织衫正面，罗纹袖口清晰可见，模特侧身展示面料质感。\",\n\"S02\": \"镜头拉远至全身，模特转身展示版型，背景虚化突出商品主体。\",\n\"S03\": \"快速切回正面特写，聚焦袖口细节与圆领设计，光线柔和均匀。\",\n\"S04\": \"画面定格于米色圆领与罗纹袖口，字幕浮现材质说明，无背面元素。\",\n\"S05\": \"模特正面站立，双手自然下垂，展示服装整体轮廓与垂坠感。\",\n\"S06\": \"镜头缓慢横移，扫过衣身正面，确认无竞品折扣标识或背面绣花。\",\n\"S07\": \"画面静止，模特正面微笑注视镜头，下方出现商品页查看引导文字。\",\n\"S08\": \"最终定格于商品正面全景，色调温暖，强调原创设计与高品质面料。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "remake90",
+          "fixtureHash": "46ef12ba31fe2afec3ab1742227fd88312b6a94efc1f60655a9f631879194667",
+          "inputHash": "539bd9a2abe3a3bd8c0838f52db3453198b9427b154095f941d4ebe59d16a6ce",
+          "messageHash": "a9509027548239e26bab8e94225da1270f89bdac54a644aab5e3d91ce0dce444",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n\"S01\": \"镜头推近至米色针织衫正面，罗纹袖口细节清晰，模特双手自然垂放展示版型。\",\n\"S02\": \"镜头缓慢拉远，展现模特上半身穿着效果，背景虚化突出商品主体。\",\n\"S03\": \"模特转身展示侧面轮廓，随即快速切回正面，强调面料质感与剪裁。\",\n\"S04\": \"特写镜头扫过袖口罗纹纹理，模特手指轻触面料展示柔软度。\",\n\"S05\": \"画面定格于米色圆领与罗纹袖口，模特正面微笑，光线柔和均匀。\",\n\"S06\": \"镜头轻微晃动模拟手持感，模特抬手展示袖口弹性与回弹效果。\",\n\"S07\": \"模特侧身展示衣长比例，背景中隐约可见其他商品但焦点始终在针织衫。\",\n\"S08\": \"快速切换至模特正面，双手拉开衣襟展示内里做工与走线细节。\",\n\"S09\": \"镜头环绕模特半圈，展示肩部线条与整体垂坠感，光线随动作微调。\",\n\"S10\": \"画面定格于商品正面全景，模特双手自然下垂，背景干净无干扰元素。\",\n\"S11\": \"模特微微侧头看向镜头，眼神自信，衣领处光影层次分明。\",\n\"S12\": \"镜头缓慢拉远至全身，模特保持正面姿态，画面最终定格在商品页入口提示。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "drama30",
+          "fixtureHash": "ad0a3af701df8c585aed71dfbffec7671bc5e2819e295751ea473165e5d19957",
+          "inputHash": "477b6210a2f2766f8986a8b17e57e2e0e5f1ae95907449c0082c5a89b737ea03",
+          "messageHash": "32ee18f83547a4c12b4fe9efd43f2dea9c09f2d56b3b0653c434a391f10f5bea",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房内，主人手持深棕瓶冷萃浓缩液，客人站在门口按门铃，两人形成对峙构图。\",\n  \"S02\": \"主人拧开黑色旋盖，将瓶盖随手放在右侧杯沿，动作利落，客人目光被吸引。\",\n  \"S03\": \"特写镜头展示冷萃浓缩液瓶身，白色标签清晰可见，主人撕开包装准备倒出。\",\n  \"S04\": \"主人将冷萃液体缓缓倒入冰杯中，深褐色液体与冰块碰撞，客人侧身观看。\",\n  \"S05\": \"主人端起冰杯，脸上露出满意神情，客人点头示意，两人视线交汇确认完成。\",\n  \"S06\": \"主人将成品冰咖啡推向客人，镜头定格在深棕瓶与冰杯并置的画面，结束。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "drama60",
+          "fixtureHash": "e4685233b80fe632e869e3b217ae536be7be63b35c4bb91b0b9a6c518164c12b",
+          "inputHash": "cf185def1de67e47169fea2ce48fe2c38473140defce0f60bfcfa533cc8834e0",
+          "messageHash": "7da823520795a06497d61a4dd84ea94c96176cabd3e211cf662a10fade9182ce",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房内，主人手持深棕瓶冷萃浓缩液，客人提前按门铃，两人处于对峙状态。\",\n  \"S02\": \"主人转身拧开瓶盖，将黑色旋盖随手放在右侧杯沿，动作果断。\",\n  \"S03\": \"主人拿起冷萃瓶，镜头特写瓶身白色标签与深棕色瓶身细节。\",\n  \"S04\": \"主人撕开包装，将冷萃液缓缓倒入盛满冰块的水杯中。\",\n  \"S05\": \"特写深棕瓶、白色标签、黑色旋盖，展示真实包装与开袋实物。\",\n  \"S06\": \"主人将冷萃液完全倒入冰杯，液体与冰块碰撞，动作完成。\",\n  \"S07\": \"主人端起冰杯，回头看向门口，表情平静地回应门铃。\",\n  \"S08\": \"主人将冷萃浓缩液放回原位，画面定格在深棕瓶与白色标签上。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "drama90",
+          "fixtureHash": "9a51c3423e2321fdb987af7aaa37aeaacc0dcd832b1be6106470d8a475ca744f",
+          "inputHash": "0d7c4cbc61bcc26600b7c1230b1e21910f6552b7e67af97cb2c82c1d03214d1a",
+          "messageHash": "d7d920194b9f93d056e52985db2877957e7d68368df70a1da49ba1050cd3861f",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"厨房内，主人手持深棕瓶冷萃浓缩液，客人提前按门铃，两人对视，主人准备开始制作冰咖啡。\",\n  \"S02\": \"主人转身走向操作台，客人站在门口等待，主人拧开黑色旋盖，动作利落，准备倒出饮品。\",\n  \"S03\": \"主人将瓶盖随手放在右侧杯旁，拿起冷萃瓶，瓶身白色标签清晰可见，准备倒入冰杯。\",\n  \"S04\": \"特写镜头，深棕瓶倾斜，冷萃液缓缓注入装满冰块的玻璃杯中，液体清澈，冰块碰撞。\",\n  \"S05\": \"主人将冷萃液完全倒入杯中，液面微升，客人从门边走近，目光聚焦在正在制作的咖啡上。\",\n  \"S06\": \"主人放下瓶子，拿起杯子轻轻晃动，展示冰咖啡的质感，客人点头表示期待，气氛轻松。\",\n  \"S07\": \"镜头推近，深棕瓶、白色标签、黑色旋盖细节特写，主人将瓶子稳稳放在杯右侧，动作完成。\",\n  \"S08\": \"主人端起冰杯，冰块在杯中清晰可见，冷萃液色泽诱人，客人伸手接过杯子，准备品尝。\",\n  \"S09\": \"客人轻啜一口，表情满意，主人微笑点头，两人对视，确认饮品符合预期，场景温馨。\",\n  \"S10\": \"主人将空瓶放回原位，客人喝完最后一口，满意点头，主人转身收拾，准备下一轮制作。\",\n  \"S11\": \"特写镜头，深棕瓶静置在右侧，白色标签清晰，黑色旋盖紧闭，背景为厨房操作台，简洁干净。\",\n  \"S12\": \"主人与客人相视一笑，客人将空杯放下，主人拿起瓶子，准备再次开启，场景结束。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "skit30",
+          "fixtureHash": "292fa4e1c4a703ba0402c902503613168ba4a095e5ba198a7268b0e2f49a28ca",
+          "inputHash": "46516060f91a26dc0c3dd6e2334681cf8e25843db2f446c9a9e4ddfd1ded9ec9",
+          "messageHash": "60d3979df9d185fbd0bb5dc0effcf2f18323029070f6b5a2a4a1a28ff62f8d44",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"阿乐与小乔同框，阿乐手持白色杯身蓝柄杯质问谁拿了我的杯子，小乔与产品静置一旁。\",\n  \"S02\": \"镜头切至小乔特写，她面露错愕停顿，视线未及手中物品，阿乐与产品处于背景虚化中。\",\n  \"S03\": \"小乔猛然低头看向右手，手中赫然握着同款早餐杯，阿乐震惊，产品与另一人退至侧后方。\",\n  \"S04\": \"小乔举着杯子愣住，阿乐凑近查看，两人视线聚焦于杯中物，背景中的产品与另一人保持静止。\",\n  \"S05\": \"两人同框展示白色杯身与蓝色弧形杯柄细节，阿乐演示安装步骤，小乔在一旁配合观看。\",\n  \"S06\": \"阿乐与小乔共同操作产品，展示真实尺寸与使用步骤，背景中的产品与另一人保持原位不动。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "skit60",
+          "fixtureHash": "0eeb4c8d264a443e235e7644035e6248a5a8cba05b81b74e47d5fcbc9219e0f0",
+          "inputHash": "ebf4669b0c3dc15137bf481a61673652310bac29209aa9146d8b0cb3dafc58a0",
+          "messageHash": "9783c6d55d01e5374ef27feef19917b2f508fbcadab95a967b3df8058d8f5a56",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n\"S01\": \"中景双人对话，阿乐质问小乔杯子去向，两人神情疑惑，背景虚化。\",\n\"S02\": \"特写小乔右手，她正无意识摩挲着白色杯身，蓝色杯柄清晰可见。\",\n\"S03\": \"镜头拉回双人，阿乐目光锁定小乔手中杯子，气氛瞬间凝固。\",\n\"S04\": \"近景小乔惊愕抬头，阿乐指着她右手质问，画面聚焦于那只杯子。\",\n\"S05\": \"特写小乔右手紧握杯子，阿乐手指指向杯柄，两人视线交汇。\",\n\"S06\": \"中景两人同框，阿乐展示杯子细节，小乔伸手接过查看尺寸与把手。\",\n\"S07\": \"特写杯子安装步骤演示，阿乐手指拨动卡扣，展示真实使用结构。\",\n\"S08\": \"全景两人满意点头，阿乐将杯子递给小乔，背景恢复明亮自然光。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+          "case": "skit90",
+          "fixtureHash": "2ca999a20e4f877ed1c9263975f748d4c7418b71df3efb9fe6a5ec47bc25699e",
+          "inputHash": "083a0d0cfdfd7a0f7615635b92f5c7be74bf8d4bebf3eaaf7c586f0182101554",
+          "messageHash": "08bd63b82cb8bb3f6f19fd5e07ec0821c9b0d8d500ebf01f6369579bdbc3a736",
+          "stage": "story",
+          "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+        },
+        "text": "{\n  \"S01\": \"阿乐与小乔同框，阿乐手持白色杯身蓝柄杯质问谁拿了我的杯子，小乔侧身回避。\",\n  \"S02\": \"镜头切至小乔特写，她低头沉默，右手自然垂在身侧，阿乐在背景中等待回应。\",\n  \"S03\": \"小乔缓缓抬起右手，掌心向上展示空无一物的状态，阿乐眼神紧盯着她的手部动作。\",\n  \"S04\": \"小乔手腕翻转，将一只白色杯身蓝色弧形杯柄的早餐杯稳稳托在右手中展示。\",\n  \"S05\": \"阿乐凑近查看，小乔将杯子转向镜头，清晰呈现杯身与杯柄细节，两人对视。\",\n  \"S06\": \"小乔突然反问，眼神直视阿乐，右手仍稳稳托着那只早餐杯，阿乐愣住。\",\n  \"S07\": \"小乔保持反问姿态，右手上的杯子成为画面焦点，阿乐表情从疑惑转为错愕。\",\n  \"S08\": \"小乔微微前倾，右手上的杯子在灯光下反光，阿乐后退半步，两人距离拉大。\",\n  \"S09\": \"两人回到同框，小乔将杯子递向镜头，阿乐伸手去接，展示白色杯身与蓝色杯柄。\",\n  \"S10\": \"小乔握住阿乐的手，将杯子稳稳放在两人中间，展示真实尺寸与安装结构。\",\n  \"S11\": \"特写杯子，小乔手指演示安装步骤，阿乐在一旁点头，背景虚化突出产品细节。\",\n  \"S12\": \"两人共同举起杯子，小乔微笑示意，阿乐也露出笑容，展示使用后的完整状态。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "ugc30",
+          "fixtureHash": "f75526fb173f393cafc7a93514bb8a5d3c4a1f5822204832eef933ec30179964",
+          "inputHash": "0654b89c36ed1920cba1b9e01db6dfbf8033892336608fff6b3979c5041d5a2a",
+          "messageHash": "59de36233c8edce9a02712c71c26b4d6657bc8b7735564867e861b639d8144be",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，展示桌面拥挤痛点。\",\n  \"S02\": \"店员将搅拌杯放入桌面，展示紧凑布局。\",\n  \"S03\": \"近景特写透明杯身、蓝盖白底及单个按钮。\",\n  \"S04\": \"手指按压正面按钮，展示操作细节。\",\n  \"S05\": \"镜头拉回，展示搅拌杯实物与点击商品页位置。\",\n  \"S06\": \"画面定格在商品页入口，引导用户点击查看。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "ugc60",
+          "fixtureHash": "8f594fca57ac69f6574c384486d80fe69d399e5ebccb6902b350b0717ce8bed7",
+          "inputHash": "a07a4e20ee37ad383de265e8e70ccaca991e951b1a702242d60784bc8348457a",
+          "messageHash": "37e4b7a7ee82802303b0668d7c92a83f9f320ed8543d550c04b2dc71d2db283c",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，展示桌面拥挤痛点。\",\n  \"S02\": \"店员将搅拌杯放入桌面，展示实际使用场景。\",\n  \"S03\": \"近景特写透明杯身、蓝盖白底及单个按钮。\",\n  \"S04\": \"手指按压正面按钮，展示真实操作尺寸。\",\n  \"S05\": \"镜头拉远，展示搅拌杯在桌面的完整位置。\",\n  \"S06\": \"店员手持搅拌杯，展示产品正面细节。\",\n  \"S07\": \"画面定格在搅拌杯，下方出现查看商品页按钮。\",\n  \"S08\": \"店员微笑看向镜头，引导点击商品页链接。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "ugc90",
+          "fixtureHash": "08403a5da073ddecdf385ae54c876ef11d116ff75b221b84dcc7a0a92dc2d808",
+          "inputHash": "7e3801e34bee33e63af7f0c71896c7c7724d43d4be156ea9d4885c68e7ff7211",
+          "messageHash": "fb4d1799af251f40eac95bce9700fe96d0d861408b96ba3e2c934416572d9a55",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"厨房店员手持便携搅拌杯展示桌面拥挤场景\",\n  \"S02\": \"店员将搅拌杯放入拥挤桌面展示空间占用\",\n  \"S03\": \"店员拿起搅拌杯准备演示使用步骤\",\n  \"S04\": \"店员食指按正面按钮一次启动搅拌\",\n  \"S05\": \"近景特写透明杯身蓝盖白底单个按钮细节\",\n  \"S06\": \"搅拌杯内部液体旋转展示真实尺寸\",\n  \"S07\": \"搅拌杯停止旋转展示安装使用步骤\",\n  \"S08\": \"搅拌杯静止展示正面外观和按钮位置\",\n  \"S09\": \"搅拌杯侧面展示整体造型和材质质感\",\n  \"S10\": \"搅拌杯正面特写留出下方点击商品页位置\",\n  \"S11\": \"搅拌杯保持静止等待用户点击商品页\",\n  \"S12\": \"搅拌杯画面淡出结束展示商品页入口\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "remake30",
+          "fixtureHash": "248275a40bca9767b9d1d2bf104d78e7389ed4a376f5571ecee1b5ea9c487bca",
+          "inputHash": "d078635c5b820e0bdd0f25cc27da25ae5aea9d8160882a20833c4624049df543",
+          "messageHash": "c57686e467e776899ecf533b7caa0b09f093cdfc1c386bbe51df86ff07226120",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"镜头由近及远拉出，展示 presenter2 手持针织衫正面。\",\n  \"S02\": \"镜头快速切换至 product0 特写，聚焦米色圆领细节。\",\n  \"S03\": \"画面定格 product0，清晰呈现罗纹袖口纹理。\",\n  \"S04\": \"镜头再次快切回 product0 整体，展示版型。\",\n  \"S05\": \"画面定格 product0 正面，作为结尾展示。\",\n  \"S06\": \"镜头缓慢推近 product0 袖口，结束画面。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "remake60",
+          "fixtureHash": "b38ccbc462c4f68cc0519f044ce9f18497ceff650b7f93b3b448f86e99450f79",
+          "inputHash": "8ef272ff09777e24e37d116e92c542a4ac50a7b80d22ecab99b26a692b997ebd",
+          "messageHash": "ce88f53b0fa452295d2fdf11750f929c890fc2f5bb7bf9cb9fb37b76706d051c",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"镜头由近及远拉出，展示 presenter2 手持针织衫正面。\",\n  \"S02\": \"镜头继续后退，完整呈现针织衫正面全貌。\",\n  \"S03\": \"镜头稳定，清晰展示针织衫正面整体轮廓。\",\n  \"S04\": \"特写镜头聚焦针织衫米色圆领与罗纹袖口细节。\",\n  \"S05\": \"画面切换至针织衫面料纹理与版型细节展示。\",\n  \"S06\": \"画面保持针织衫细节特写，强调面料质感。\",\n  \"S07\": \"镜头切回针织衫正面，画面定格展示商品全貌。\",\n  \"S08\": \"画面定格，针织衫正面清晰展示，引导查看详情。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "remake90",
+          "fixtureHash": "1ba1ebf1186b4dfc701de43c9e5022acbf6e841b639948ea336dc668c51b8e96",
+          "inputHash": "539bd9a2abe3a3bd8c0838f52db3453198b9427b154095f941d4ebe59d16a6ce",
+          "messageHash": "1626964f90ce3ac1aedbe88db4b482aec8c5c059fe980299245cc4331b34f10f",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"镜头推远，展示米色针织衫正面全貌\",\n  \"S02\": \"镜头拉回，聚焦模特上半身穿着效果\",\n  \"S03\": \"特写罗纹袖口细节，展示面料质感\",\n  \"S04\": \"快速切换至袖口另一角度，强调做工\",\n  \"S05\": \"特写米色圆领，展示领口平整度\",\n  \"S06\": \"镜头扫过衣身，展示版型垂坠感\",\n  \"S07\": \"再次特写袖口，确认罗纹纹理清晰\",\n  \"S08\": \"展示衣身整体，强调无背面绣花\",\n  \"S09\": \"镜头定格正面，展示整体穿搭效果\",\n  \"S10\": \"画面定格，显示商品页入口提示\",\n  \"S11\": \"保持正面定格，强化商品视觉\",\n  \"S12\": \"正面定格结束，引导点击查看详情\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "drama30",
+          "fixtureHash": "31b6019aed886dc92068cb89cb26d1e742b5f0bb89b0aa8aca2875b9af50d0ec",
+          "inputHash": "477b6210a2f2766f8986a8b17e57e2e0e5f1ae95907449c0082c5a89b737ea03",
+          "messageHash": "b1c98c078af3eeacbe1f525264dc8ecd2ca70208836c6a1d28f10fc46af483df",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"主人准备冰咖啡，客人提前按门铃。\",\n  \"S02\": \"主人拧开瓶盖，放在杯右侧。\",\n  \"S03\": \"主人拿起冷萃浓缩液，准备倒入。\",\n  \"S04\": \"特写深棕瓶、白色标签、黑色旋盖。\",\n  \"S05\": \"主人把冷萃倒入冰杯，展示包装。\",\n  \"S06\": \"主人微笑回扣开场，完成收束。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "drama60",
+          "fixtureHash": "4118cb2fbec40ba3eda7efd8fca976fc1c2c378d840bed2abe4af94faa27b2e4",
+          "inputHash": "cf185def1de67e47169fea2ce48fe2c38473140defce0f60bfcfa533cc8834e0",
+          "messageHash": "9a7db33ed040c6544618bc251e08a5ea06b1c0693d0fe167b4e9bdd68cc86943",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"主人站在厨房，客人提前按门铃打断准备。\",\n  \"S02\": \"主人转身看向门口，表情略显无奈。\",\n  \"S03\": \"主人拧开深棕瓶黑色旋盖，放在杯右侧。\",\n  \"S04\": \"主人拿起冷萃浓缩液，准备倒入冰杯。\",\n  \"S05\": \"特写深棕瓶白色标签与黑色旋盖细节。\",\n  \"S06\": \"主人将冷萃倒入冰杯，液体清晰可见。\",\n  \"S07\": \"主人将冷萃倒入冰杯，液体清晰可见。\",\n  \"S08\": \"主人微笑看向镜头，完成冰咖啡制作。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "drama90",
+          "fixtureHash": "214994451665d6627e2f32c2ed1ba06c835ad575360b17062b787ecc6fb068fe",
+          "inputHash": "0d7c4cbc61bcc26600b7c1230b1e21910f6552b7e67af97cb2c82c1d03214d1a",
+          "messageHash": "7fe19234a00fe24458c3f6d622d7c7061884ac5343fb2547c20c2cbc8842ae8e",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"主人站在厨房，客人提前按门铃打断准备。\",\n  \"S02\": \"主人转身看向门口，表情略带无奈。\",\n  \"S03\": \"主人重新面对操作台，拿起冷萃浓缩液。\",\n  \"S04\": \"主人拧开瓶盖，将盖子放在杯子右侧。\",\n  \"S05\": \"特写深棕瓶身，展示白色标签与黑色旋盖。\",\n  \"S06\": \"主人撕开包装，展示冷萃浓缩液实物。\",\n  \"S07\": \"主人将冷萃倒入冰杯，液体清晰可见。\",\n  \"S08\": \"主人手持冰杯，展示倒入后的成品状态。\",\n  \"S09\": \"主人看向门口，示意客人稍等片刻。\",\n  \"S10\": \"主人微笑面对镜头，展示手中冰咖啡。\",\n  \"S11\": \"特写冰杯中的冷萃，气泡丰富色泽诱人。\",\n  \"S12\": \"主人举杯示意，完成冰咖啡制作展示。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "skit30",
+          "fixtureHash": "4250967af5888302c8f039e621da446657dd985ab1dc67f0e525c0d97b94391d",
+          "inputHash": "46516060f91a26dc0c3dd6e2334681cf8e25843db2f446c9a9e4ddfd1ded9ec9",
+          "messageHash": "56beef534296ba340be595f58e31cba9f20ebaf89d89bbd90f4cc0adbe161197",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"阿乐与小乔对峙，阿乐指着小乔质问谁拿了他的杯子。\",\n  \"S02\": \"镜头特写小乔右手，她正握着那个白色杯身、蓝色弧形杯柄的早餐杯。\",\n  \"S03\": \"小乔惊讶地反问，指着阿乐右手上拿着的杯子。\",\n  \"S04\": \"两人同时看向镜头，展示手中相同的早餐杯，确认尺寸与细节。\",\n  \"S05\": \"阿乐拿起杯子展示白色杯身与蓝色弧形杯柄，小乔询问使用方法。\",\n  \"S06\": \"两人将杯子并排展示，定格在早餐杯的真实尺寸与外观上。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "skit60",
+          "fixtureHash": "96ee89fa70f093e2422c8f0b8a744c636ef65f2ad2462fca37b2aacc4db7d139",
+          "inputHash": "ebf4669b0c3dc15137bf481a61673652310bac29209aa9146d8b0cb3dafc58a0",
+          "messageHash": "e82817273b38b84a2d35462f2d3b2d660f108a4f39deb12ae7de6a26d556107e",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"阿乐与小乔在镜头前对峙，阿乐指着小乔质问谁拿了他的杯子。\",\n  \"S02\": \"小乔一脸无辜地摊手，镜头特写她空无一物的双手。\",\n  \"S03\": \"阿乐突然指向小乔的右手，眼神变得犀利。\",\n  \"S04\": \"小乔低头看向右手，表情瞬间凝固，手中的早餐杯清晰可见。\",\n  \"S05\": \"小乔尴尬地举起杯子，阿乐凑近镜头展示杯身细节。\",\n  \"S06\": \"特写镜头展示白色杯身与蓝色弧形杯柄，阿乐演示如何安装杯盖。\",\n  \"S07\": \"两人将杯子放回桌面，阿乐满意地点头确认尺寸合适。\",\n  \"S08\": \"小乔无奈地耸肩，两人相视一笑结束这场小插曲。\"\n}"
+      },
+      {
+        "job": {
+          "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+          "case": "skit90",
+          "fixtureHash": "37552775143afe3e7d8bc0d0997d5735186d7cfa9a0152e0dd8f0e41ca711089",
+          "inputHash": "083a0d0cfdfd7a0f7615635b92f5c7be74bf8d4bebf3eaaf7c586f0182101554",
+          "messageHash": "47a420b0447352b29cb51b230f087e82927e3b1046bd40d0be2a6f91199fbef3",
+          "stage": "story",
+          "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+        },
+        "text": "{\n  \"S01\": \"阿乐与小乔在镜头前对峙，阿乐指着小乔质问谁拿了他的杯子。\",\n  \"S02\": \"小乔一脸无辜地摊手，镜头特写她空无一物的双手。\",\n  \"S03\": \"阿乐突然指向小乔的右手，眼神变得犀利。\",\n  \"S04\": \"镜头快速推进，聚焦在小乔右手上拿着的早餐杯上。\",\n  \"S05\": \"小乔低头看向手中的杯子，表情瞬间凝固。\",\n  \"S06\": \"小乔举起右手展示杯子，阿乐指着杯子上的白色杯身和蓝色弧形杯柄。\",\n  \"S07\": \"两人同时看向镜头，小乔尴尬地笑着把杯子递过去。\",\n  \"S08\": \"阿乐接过杯子，展示其真实尺寸和安装步骤。\",\n  \"S09\": \"小乔接过杯子，演示如何使用，两人相视一笑。\",\n  \"S10\": \"镜头拉远，展示两人拿着杯子的完整画面。\",\n  \"S11\": \"阿乐和小乔一起看向镜头，做出邀请观众使用的动作。\",\n  \"S12\": \"两人同时指向屏幕下方，示意观众点击链接购买。\"\n}"
+      }
+    ]
+  },
+  "final-trial": [
+    {
+      "key": "drama30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景固定镜头，厨房内。主人系着围裙，手持搅拌棒在冰咖啡杯中快速搅拌，神情专注。客人站在门外，门铃急促响起。\",\n    \"A1\": \"再给我一点时间，马上就好。\"\n  },\n  \"B2\": {\n    \"action\": \"特写镜头，门铃按钮被反复按压，指示灯闪烁。切回中景，主人停下搅拌，抬头看向门口，眼神流露出焦急。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"（急促的敲门声）\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人左手拿起深棕色瓶身、白色标签、黑色旋盖的冷萃浓缩液，右手迅速旋开瓶盖。特写镜头，瓶身标签清晰可见，无额外文字。\",\n    \"A1\": \"（拧瓶盖声）\",\n    \"A2\": \"（倒液声）\"\n  },\n  \"B4\": {\n    \"action\": \"全景镜头，主人将瓶盖随手放在右侧杯沿，将深棕色瓶身倾斜，深褐色的冷萃液注入装满冰块的水杯中，液面泛起气泡。主人端起杯子，转身看向门口。\",\n    \"A1\": \"好了，来看看吧。\"\n  }\n}",
+          "ms": 13688
+        },
+        {
+          "response": "{\n\"S01\": \"中景固定镜头，厨房内主人系围裙手持搅拌棒在冰咖啡杯中快速搅拌，神情专注，门外传来急促门铃声。\",\n\"S02\": \"特写门铃按钮被反复按压指示灯闪烁，切回中景主人停下搅拌抬头看向门口眼神流露出焦急。\",\n\"S03\": \"近景主人左手拿起深棕色瓶身白色标签黑色旋盖的冷萃浓缩液，右手迅速旋开瓶盖，瓶身标签清晰无额外文字。\",\n\"S04\": \"特写镜头瓶身倾斜深褐色冷萃液注入装满冰块的水杯中，液面泛起气泡，主人将瓶盖随手放在右侧杯沿。\",\n\"S05\": \"全景镜头主人端起杯子转身看向门口，深褐色液体在杯中荡漾，背景是整洁的厨房台面。\",\n\"S06\": \"固定镜头主人端着装有冷萃冰咖啡的杯子站在厨房中央，阳光透过窗户洒在深棕色瓶身和白色标签上。\"\n}",
+          "ms": 21602
+        }
+      ]
+    },
+    {
+      "key": "drama30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手在咖啡机旁忙碌，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃急促响起，主人停下动作，侧头看向门口，眉头微皱，左手仍握着冰杯。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"谁啊？\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开深棕色瓶盖，将冷萃浓缩液瓶身（白标黑盖）稳稳放在右侧杯沿，左手拿起瓶身，右手倾斜倒入冰杯中，液体呈深褐色。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"好了，来看看吧。\"\n  },\n  \"B4\": {\n    \"action\": \"主人将装满冷萃的杯子放在桌上，双手整理衣角，转身面向镜头方向，表情轻松。\",\n    \"A1\": \"好了，来看看吧。\"\n  }\n}",
+          "ms": 10883
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手在咖啡机旁忙碌，神情专注。\",\n  \"S02\": \"门铃急促响起，主人停下动作，侧头看向门口，眉头微皱，左手仍握着冰杯。\",\n  \"S03\": \"主人迅速拧开深棕色瓶盖，将冷萃浓缩液瓶身稳稳放在右侧杯沿。\",\n  \"S04\": \"主人左手拿起瓶身，右手倾斜将深褐色液体倒入冰杯中。\",\n  \"S05\": \"主人将装满冷萃的杯子放在桌上，双手整理衣角，转身面向镜头方向，表情轻松。\",\n  \"S06\": \"装满冷萃的杯子静置在桌面上，深棕瓶身与白色标签清晰可见。\"\n}",
+          "ms": 18783
+        }
+      ]
+    },
+    {
+      "key": "drama60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，厨房操作台前，主人系着围裙，手持冰铲正在搅拌杯中的冰块，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"这杯冰咖啡得等冰镇到位才行。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，门铃急促响起，画面切至主人惊愕回头，随即快速转身走向门口，手中动作未停。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来了？\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人迅速拧开深棕色瓶盖，将冷萃浓缩液精准倒入装满冰块的玻璃杯中，瓶身白色标签与黑色旋盖清晰可见。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"看这色泽，冷萃才够味。\"\n  },\n  \"B4\": {\n    \"action\": \"全景，主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意的笑容。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"现在可以开门了。\"\n  }\n}",
+          "ms": 29953
+        },
+        {
+          "response": "{\n\"S01\": \"中景厨房操作台，主人系着围裙手持冰铲专注搅拌杯中冰块，神情认真。\",\n\"S02\": \"特写主人惊愕回头望向门铃，随即快速转身走向门口，手中搅拌动作未停。\",\n\"S03\": \"近景主人迅速拧开深棕色瓶盖，将冷萃浓缩液精准倒入装满冰块的玻璃杯中。\",\n\"S04\": \"特写深棕瓶身白色标签与黑色旋盖清晰可见，冷萃液注入冰块激起细密气泡。\",\n\"S05\": \"全景主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意笑容。\",\n\"S06\": \"特写主人双手端着盛满冰咖啡的玻璃杯，深棕色瓶身静置在杯右侧，画面定格。\",\n\"S07\": \"中景主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意笑容。\",\n\"S08\": \"特写主人双手端着盛满冰咖啡的玻璃杯，深棕色瓶身静置在杯右侧，画面定格。\"\n}",
+          "ms": 34262
+        }
+      ]
+    },
+    {
+      "key": "drama60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手从冰箱取出冷萃浓缩液，准备倒入杯中。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"冰杯已经备好了，只差最后一步。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃声响起，主人停下动作，侧身看向门口，右手仍握着冷萃浓缩液，表情略显焦急。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人提前到了，这杯冰咖啡必须立刻完成。\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开黑色旋盖，将深棕瓶身置于右侧杯沿，左手持瓶将冷萃倒入冰杯，特写展示白色标签与深棕瓶身。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"原包装完好，倒进去就能喝。\"\n  },\n  \"B4\": {\n    \"action\": \"主人将装满冷萃的杯子放在桌上，转身打开门，微笑着向门外示意，手中空瓶放回台面。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"冰咖啡好了，请进。\"\n  }\n}",
+          "ms": 28145
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手从冰箱取出深棕瓶冷萃浓缩液，镜头由中景推至手部特写。\",\n  \"S02\": \"主人侧身看向门口，右手仍紧握深棕瓶，表情略显焦急，镜头跟随视线轻微平移。\",\n  \"S03\": \"主人迅速拧开黑色旋盖，将深棕瓶身置于右侧杯沿，左手持瓶准备倾倒，镜头聚焦瓶口与杯沿。\",\n  \"S04\": \"深棕瓶身倾斜，冷萃液注入冰杯，特写展示瓶身白色标签与深棕瓶身，镜头缓慢下移展示倒液过程。\",\n  \"S05\": \"主人将装满冷萃的杯子稳稳放在桌上，右手空瓶放回台面，镜头拉远至桌面全景。\",\n  \"S06\": \"主人转身微笑向门外示意，手中空瓶静置台面，镜头定格在人物与商品同框画面。\",\n  \"S07\": \"镜头定格在桌上冰咖啡与深棕瓶冷萃浓缩液同框画面，无运镜。\",\n  \"S08\": \"镜头定格在桌上冰咖啡与深棕瓶冷萃浓缩液同框画面，无运镜。\"\n}",
+          "ms": 29137
+        }
+      ]
+    },
+    {
+      "key": "drama90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，厨房操作台前，主人系着围裙，手持咖啡壶，正将冰块倒入玻璃杯，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"这冰镇口感，差一秒都不行。\",\n    \"A3\": \"别急，萃取过程不能打断。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，门铃急促响起，画面切至主人惊愕回头，随即快速转身走向门口，手中咖啡壶悬停。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来？\",\n    \"A3\": \"只能先放一边，回头再弄。\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人回到操作台，左手拿起深棕色冷萃浓缩液瓶子，右手熟练旋开黑色瓶盖，动作利落。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"这就是我们要用的冷萃浓缩液。\",\n    \"A3\": \"标签上的信息都很清晰。\",\n    \"A4\": \"看这瓶身质感，很扎实。\"\n  },\n  \"B4\": {\n    \"action\": \"俯拍，主人将冷萃液缓缓倒入装满冰块的玻璃杯中，深褐色液体与冰块碰撞，最后将空瓶置于杯右侧。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"冰镇冷萃，终于好了。\"\n  }\n}",
+          "ms": 32933
+        },
+        {
+          "response": "{\n\"S01\": \"中景厨房操作台，主人系围裙手持咖啡壶专注将冰块倒入玻璃杯，神情凝重。\",\n\"S02\": \"特写玻璃杯中冰块堆积，主人手持壶嘴悬停，眼神流露出对冰镇口感的执着。\",\n\"S03\": \"主人视线突然转向门铃方向，手中动作微顿，随即转身走向门口。\",\n\"S04\": \"主人站在门口惊愕回头，手中咖啡壶悬停半空，神情焦急。\",\n\"S05\": \"主人快速转身回到操作台，左手拿起深棕色冷萃浓缩液瓶子，右手熟练旋开黑色瓶盖。\",\n\"S06\": \"特写深棕色瓶身与白色标签，黑色旋盖被打开，瓶口对准玻璃杯。\",\n\"S07\": \"近景主人右手持瓶将深褐色冷萃液缓缓倒入装满冰块的玻璃杯中。\",\n\"S08\": \"俯拍视角下深褐色液体与冰块剧烈碰撞，气泡翻腾，空瓶被稳稳置于杯右侧。\",\n\"S09\": \"特写玻璃杯中冰镇冷萃成品，深褐色液体清澈透亮，空瓶静置一旁。\",\n\"S10\": \"主人端起玻璃杯展示成果，脸上露出满意神情，背景是整洁的厨房台面。\",\n\"S11\": \"主人将玻璃杯轻轻推向镜头，深褐色液体在冰块间微微晃动，画面定格。\",\n\"S12\": \"主人手持玻璃杯与空瓶同框，眼神自信地看向镜头，展示完美的冰镇冷萃。\"\n}",
+          "ms": 30722
+        }
+      ]
+    },
+    {
+      "key": "drama90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手在咖啡机旁操作，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"萃取需要耐心，不能急。\",\n    \"A3\": \"这杯冰美式，得用冷萃浓缩液才够味。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃急促响起，主人停下动作，转身看向门口，眉头微皱，手中冰杯微微晃动。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来？\",\n    \"A3\": \"来不及慢慢冲了，得用最快的方式。\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开深棕色瓶盖，将黑色旋盖随手放在右侧台面，拿起深棕瓶白色标签的冷萃浓缩液，直接倒入装满冰块的高杯中。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"不用热水，直接倒进冰杯。\",\n    \"A3\": \"冷萃浓缩液，瞬间出杯。\",\n    \"A4\": \"看这深褐色的液体，多浓郁。\"\n  },\n  \"B4\": {\n    \"action\": \"主人双手端起装满冰咖啡的杯子，转身走向门口，脸上露出从容的微笑，将杯子递向镜头方向。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"赶时间也能喝到好咖啡。\"\n  }\n}",
+          "ms": 32913
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手在咖啡机旁专注操作，神情凝重。\",\n  \"S02\": \"特写主人侧脸，眉头微蹙，手中冰杯微微晃动，视线未离开咖啡机。\",\n  \"S03\": \"主人停下动作，眼神突然转向门口方向，手中冰杯随之停顿。\",\n  \"S04\": \"主人迅速转身面向门口，眉头紧锁，手中冰杯因紧张而明显晃动。\",\n  \"S05\": \"主人目光扫向台面，视线落在深棕瓶冷萃浓缩液上，眼神急切。\",\n  \"S06\": \"主人右手拧开深棕色瓶盖，将黑色旋盖随手放在右侧台面。\",\n  \"S07\": \"主人拿起深棕瓶白色标签的冷萃浓缩液，直接倒入装满冰块的高杯中。\",\n  \"S08\": \"特写深褐色液体注入冰杯，冰块碰撞，液面迅速上升。\",\n  \"S09\": \"主人双手端起装满冰咖啡的杯子，转身面向镜头方向，脸上露出从容微笑。\",\n  \"S10\": \"主人将杯子递向镜头，深棕瓶与冰咖啡同框，画面定格。\",\n  \"S11\": \"主人双手端着冰咖啡，背景虚化，画面定格展示成品。\",\n  \"S12\": \"主人将冰咖啡稳稳递向镜头，深棕瓶置于右侧台面，画面定格。\"\n}",
+          "ms": 24970
+        }
+      ]
+    },
+    {
+      "key": "remake30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口纹理，随后镜头缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至米色圆领的特写，展示面料质感，紧接着切回正面全景，强调版型挺括。\",\n    \"A1\": \"米色圆领、罗纹袖口\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面，光线柔和地打在米色面料上，袖口细节清晰可见，无多余动作。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 21232
+        },
+        {
+          "response": "{\n\"S01\": \"特写镜头聚焦米色针织衫罗纹袖口纹理，随后缓慢拉远展现圆领与正面整体版型，背景虚化。\",\n\"S02\": \"快速切换至米色圆领特写，清晰展示面料细腻质感。\",\n\"S03\": \"镜头切回正面全景，强调针织衫版型挺括利落。\",\n\"S04\": \"画面定格在针织衫正面，柔和光线打在米色面料上，袖口细节清晰可见。\",\n\"S05\": \"画面保持正面定格，光线稳定，袖口细节清晰，留出转化空间。\",\n\"S06\": \"画面保持正面定格，光线稳定，袖口细节清晰，留出转化空间。\"\n}",
+          "ms": 13614
+        }
+      ]
+    },
+    {
+      "key": "remake30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头从针织衫领口特写（近景）缓慢拉远至展示整体正面版型（远景），背景为纯色或柔和光影，无多余道具。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"快切镜头一：特写米色圆领边缘；快切镜头二：特写罗纹袖口细节，展示面料纹理。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线均匀，无动态运镜，作为最终展示。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 21794
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从针织衫领口特写缓慢拉远至展示整体正面版型\",\n  \"S02\": \"视线聚焦于米色圆领边缘细节\",\n  \"S03\": \"特写罗纹袖口展示面料纹理\",\n  \"S04\": \"画面回到针织衫正面完整轮廓\",\n  \"S05\": \"镜头缓慢推近针织衫正面全景\",\n  \"S06\": \"针织衫正面全景静止定格\"\n}",
+          "ms": 21267
+        }
+      ]
+    },
+    {
+      "key": "remake60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口，随后镜头缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领、罗纹袖口。\",\n    \"A3\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至面料纹理特写，紧接着切回正面全景展示垂坠感，画面节奏紧凑。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"面料亲肤，版型挺括。\",\n    \"A3\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"点击链接，了解更多。\"\n  }\n}",
+          "ms": 20278
+        },
+        {
+          "response": "{\n  \"S01\": \"特写镜头聚焦米色针织衫的罗纹袖口，随后缓慢拉远展现圆领与正面整体版型，背景虚化。\",\n  \"S02\": \"快速切换至面料纹理特写，紧接着切回正面全景展示衣物垂坠感。\",\n  \"S03\": \"镜头快速切换至面料纹理特写，紧接着切回正面全景展示衣物垂坠感。\",\n  \"S04\": \"特写镜头展示米色圆领与罗纹袖口细节，光线柔和均匀。\",\n  \"S05\": \"中景镜头展示针织衫正面整体，体现面料亲肤质感与版型挺括。\",\n  \"S06\": \"镜头回到主体完整轮廓，展示正面整体垂坠感与版型。\",\n  \"S07\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\",\n  \"S08\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\"\n}",
+          "ms": 26794
+        }
+      ]
+    },
+    {
+      "key": "remake60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头从针织衫领口特写缓慢拉远，展示米色圆领与整体版型。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领设计，版型很正。\",\n    \"A3\": \"面料看起来软糯舒适。\"\n  },\n  \"B2\": {\n    \"action\": \"快速切换至袖口罗纹细节特写，随即切回正面展示整体垂坠感。\",\n    \"A1\": \"罗纹袖口，弹性很好。\",\n    \"A2\": \"正面看版型挺括，不显臃肿。\",\n    \"A3\": \"这种米色很百搭，显气质。\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线柔和，突出质感。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"喜欢的话记得点进去看看。\"\n  }\n}",
+          "ms": 20335
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从针织衫领口特写缓慢拉远，展示米色圆领与整体版型\",\n  \"S02\": \"镜头继续拉远至正面全景，展示米色圆领设计，版型挺括\",\n  \"S03\": \"镜头从正面全景缓慢推近，视线聚焦于面料质感\",\n  \"S04\": \"镜头快速切换至袖口罗纹细节特写，展示弹性\",\n  \"S05\": \"镜头快速切回正面展示整体垂坠感，强调不显臃肿\",\n  \"S06\": \"镜头回到主体完整轮廓，展示米色百搭气质\",\n  \"S07\": \"镜头还原开头的构图变化，从近景逐渐拉远至全景\",\n  \"S08\": \"画面定格在针织衫正面全景，光线柔和，突出质感\"\n}",
+          "ms": 32201
+        }
+      ]
+    },
+    {
+      "key": "remake90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口，纹理清晰可见，随后镜头缓慢拉远，展现圆领与肩部剪裁，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领，罗纹袖口。\",\n    \"A3\": \"面料触感很细腻。\",\n    \"A4\": \"版型非常挺括。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至正面整体轮廓，展示垂坠感，紧接着切回袖口特写，强调罗纹收口细节。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"圆领设计不挑脸型。\",\n    \"A3\": \"袖口弹性很好。\",\n    \"A4\": \"穿着很舒适。\",\n    \"A5\": \"细节做工很扎实。\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"点击链接了解更多。\",\n    \"A3\": \"欢迎选购。\"\n  }\n}",
+          "ms": 29912
+        },
+        {
+          "response": "{\n  \"S01\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S02\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S03\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S04\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\",\n  \"S05\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S06\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S07\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S08\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\",\n  \"S09\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S10\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S11\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S12\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\"\n}",
+          "ms": 33732
+        }
+      ]
+    },
+    {
+      "key": "remake90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头特写针织衫领口与肩部面料纹理，随后缓慢拉远展示整体正面版型。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领设计，\",\n    \"A3\": \"面料纹理很清晰。\",\n    \"A4\": \"整体版型很挺括。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至袖口罗纹细节，再切回正面展示整体垂坠感，最后定格在袖口特写。\",\n    \"A1\": \"袖口是罗纹收口。\",\n    \"A2\": \"这样不容易变形。\",\n    \"A3\": \"正面看线条很顺。\",\n    \"A4\": \"米色很显干净。\",\n    \"A5\": \"细节做工很扎实。\"\n  },\n  \"B3\": {\n    \"action\": \"画面保持针织衫正面静止定格，展示商品全貌。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"喜欢的话点进去看看。\",\n    \"A3\": \"尺码信息都在那里。\"\n  }\n}",
+          "ms": 17651
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头特写针织衫领口与肩部面料纹理，随后缓慢拉远展示整体正面版型\",\n  \"S02\": \"镜头从局部特写快速切换至正面全貌，展示米色圆领设计\",\n  \"S03\": \"镜头交代商品与人物的比例，展示面料纹理的清晰度\",\n  \"S04\": \"镜头聚焦整体正面，展示针织衫版型挺括的轮廓\",\n  \"S05\": \"镜头快速切换至袖口罗纹细节特写\",\n  \"S06\": \"镜头切回正面展示整体垂坠感，随后快速切回袖口特写\",\n  \"S07\": \"镜头正面近景展示衣身线条顺直的结构关系\",\n  \"S08\": \"镜头回到主体完整轮廓，展示米色面料的干净质感\",\n  \"S09\": \"镜头特写袖口与下摆，展示细节做工的扎实程度\",\n  \"S10\": \"镜头还原开头的构图变化，从近景缓慢拉远至全身正面\",\n  \"S11\": \"镜头保持正面构图，人物手势引导视线看向商品主体\",\n  \"S12\": \"画面保持针织衫正面静止定格，展示商品全貌\"\n}",
+          "ms": 30591
+        }
+      ]
+    },
+    {
+      "key": "skit30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神无辜地看向阿乐。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"小乔：（无辜地）我？我刚才一直在看手机，没动过啊。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔的右手，她正自然地握着那个白色杯身、蓝色弧形杯柄的杯子，眼神突然变得狡黠。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"小乔：（愣住，随即尴尬地笑）呃……这是……\"\n  },\n  \"B3\": {\n    \"action\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 10270
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯眉头紧锁前倾质问，小乔坐在对面摊手无辜回望，镜头固定捕捉对峙张力。\",\n\"S02\": \"特写阿乐右手紧握杯柄的特写，镜头缓慢推近聚焦其紧皱的眉头与用力指节，背景虚化小乔身影，强调质问的压迫感。\",\n\"S03\": \"镜头切至小乔右手自然握持同一白色杯身蓝色弧形杯柄杯子的特写，她眼神瞬间从无辜转为狡黠，画面定格于这一违和细节。\",\n\"S04\": \"中景双人近景，阿乐无奈指向小乔手中杯子，小乔举起展示白色杯身与蓝色弧形杯柄，两人相视一笑，镜头轻微晃动记录尴尬笑意。\",\n\"S05\": \"双人同框定格，阿乐与小乔共同注视小乔手中握着的白色杯身蓝色弧形杯柄早餐杯，画面保持静止等待后续动作。\",\n\"S06\": \"中景双人同框，小乔双手捧着白色杯身蓝色弧形杯柄的早餐杯递给阿乐，阿乐伸手接过，镜头固定记录交接瞬间。\"\n}",
+          "ms": 14901
+        }
+      ]
+    },
+    {
+      "key": "skit30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐（左）右手举着早餐杯，一脸困惑地看向右侧的小乔。小乔（右）双手抱胸，一脸无辜。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"小乔，你老实交代。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她指了指自己右手，阿乐随即看向小乔右手，画面定格在小乔空无一物的右手上。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神无辜）\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回双人画面，阿乐恍然大悟，将右手上的早餐杯转交给小乔。特写展示白色杯身与蓝色弧形杯柄。\",\n    \"A1\": \"原来是你一直拿着！\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 16560
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手举着早餐杯一脸困惑看向右侧双手抱胸的小乔，镜头中景\",\n  \"S02\": \"阿乐右手仍举着杯子，身体前倾指向小乔，镜头缓慢推近至阿乐面部特写\",\n  \"S03\": \"镜头切至小乔右手特写，她伸出空无一物的右手，眼神无辜地看向镜头\",\n  \"S04\": \"小乔保持右手空无一物的姿势，眼神无辜地停顿，镜头维持特写\",\n  \"S05\": \"阿乐恍然大悟，将右手上的早餐杯转交给小乔，镜头拉回双人中景\",\n  \"S06\": \"小乔双手接过白色杯身配蓝色弧形杯柄的早餐杯，阿乐在一旁观看，镜头定格\"\n}",
+          "ms": 7359
+        }
+      ]
+    },
+    {
+      "key": "skit60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神游移。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"我明明就放在桌上，怎么突然就不见了？\",\n    \"A3\": \"小乔，你老实交代，是不是趁我不注意偷喝了？\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔右侧，她正举着右手，掌心向上，展示着那只熟悉的白色杯身和蓝色弧形杯柄，表情夸张地摊手。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"当然是你的，不过现在它在我手里，是不是该换个姿势拿？\"\n  },\n  \"B3\": {\n    \"action\": \"双人同框，阿乐愣住，小乔将杯子递向镜头展示细节，随后两人相视一笑，阿乐接过杯子，确认杯柄弧度舒适，小乔在一旁比划着正确的握持角度。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄，这设计确实顺手。\",\n    \"A2\": \"给我看看怎么用，这弧度是不是专门为了防烫设计的？\",\n    \"B1\": \"当然，你看这杯柄的握感，单手就能稳稳握住，再也不怕烫手了。\"\n  }\n}",
+          "ms": 18558
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手无辜眼神游移。\",\n\"S02\": \"阿乐右手仍紧攥杯子，镜头微推聚焦其困惑表情，背景虚化暗示寻找线索的焦躁，小乔保持摊手姿态未动。\",\n\"S03\": \"阿乐右手持杯质问，镜头切至小乔侧脸特写，她眼神闪烁试图回避，阿乐视线锁定小乔右手方向。\",\n\"S04\": \"特写小乔右侧手部，她掌心向上举起右手展示白色杯身与蓝色弧形杯柄，表情夸张摊手，阿乐视线随镜头聚焦。\",\n\"S05\": \"小乔右手高举杯子保持展示姿态，镜头缓慢拉远恢复双人同框，阿乐愣住注视小乔手中的杯子，小乔嘴角上扬。\",\n\"S06\": \"双人同框，小乔将右手杯子递向镜头展示细节，阿乐愣住注视，随后两人相视一笑，阿乐伸手准备接过。\",\n\"S07\": \"特写阿乐右手接过杯子，确认白色杯身与蓝色弧形杯柄，他手指轻触杯柄弧度感受握感，小乔在一旁比划正确角度。\",\n\"S08\": \"双人同框定格，阿乐右手稳稳握住杯子，小乔在一旁比划，两人相视而笑，画面保持舒适握持状态。\"\n}",
+          "ms": 15229
+        }
+      ]
+    },
+    {
+      "key": "skit60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐右手端着早餐杯，一脸困惑地环顾四周，小乔在背景里若无其事地整理东西。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"明明就在我手边！\",\n    \"A3\": \"小乔，你看见了吗？\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她先是一愣，随即视线缓缓下移，定格在阿乐右手上。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神示意）\"\n  },\n  \"B3\": {\n    \"action\": \"阿乐低头看右手，小乔走近，两人同框展示杯子细节：白色杯身与蓝色弧形杯柄。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"A2\": \"原来我一直拿错了！\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 9542
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手端着早餐杯困惑环顾四周，小乔在背景整理东西\",\n  \"S02\": \"阿乐低头看向右手边的杯子，神情更加疑惑\",\n  \"S03\": \"阿乐抬头看向小乔，眼神询问\",\n  \"S04\": \"小乔特写，视线缓缓下移看向阿乐右手\",\n  \"S05\": \"小乔眼神示意阿乐看自己的右手，阿乐低头\",\n  \"S06\": \"阿乐低头看右手，小乔走近两人同框展示白色杯身与蓝色弧形杯柄\",\n  \"S07\": \"特写阿乐右手上的杯子，展示白色杯身与蓝色弧形杯柄细节\",\n  \"S08\": \"阿乐和小乔同框，阿乐右手仍端着杯子，小乔伸手示意\"\n}",
+          "ms": 7578
+        }
+      ]
+    },
+    {
+      "key": "skit90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神游移。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"我明明就放在桌上，怎么突然就不见了？\",\n    \"A3\": \"小乔，你老实交代，是不是趁我不注意偷喝了？\",\n    \"A4\": \"我发誓我什么都没动，这杯子就在你手里！\",\n    \"A5\": \"别跟我装傻，快说杯子到底去哪了！\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔右侧脸，她正举着右手，掌心向上，眼神无辜又带着一丝狡黠，随后突然定格，右手自然垂下，露出紧握的拳头。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神突然变得犀利）\",\n    \"B3\": \"（沉默，等待阿乐反应）\"\n  },\n  \"B3\": {\n    \"action\": \"双人同框，阿乐愣住，低头看向小乔右手，小乔缓缓松开右手，将那个白色杯身、蓝色弧形杯柄的早餐杯展示在两人中间，展示其真实尺寸。\",\n    \"A1\": \"（愣住）等等，这杯子……\",\n    \"A2\": \"（凑近看）原来是你一直拿着啊，我还以为你偷喝了。\",\n    \"B1\": \"（得意地晃了晃杯子）看清楚了，白色杯身、蓝色弧形杯柄，这就是你的早餐杯。\",\n    \"B2\": \"（把杯子推给阿乐）给你看看怎么用，这可是个好东西。\"\n  }\n}",
+          "ms": 17714
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手无辜眼神游移。\",\n\"S02\": \"中景阿乐右手仍紧攥杯子，身体前倾寻找线索，小乔保持摊手姿态观察对方神情。\",\n\"S03\": \"中景阿乐右手紧攥杯子，小乔摊手眼神游移，阿乐身体前倾质问偷喝。\",\n\"S04\": \"中景阿乐右手紧攥杯子，小乔摊手，阿乐眼神坚定发誓杯子就在小乔手里。\",\n\"S05\": \"中景阿乐右手紧攥杯子，小乔摊手，阿乐身体前倾催促交代杯子去向。\",\n\"S06\": \"特写小乔右侧脸，她举着右手掌心向上眼神无辜带狡黠，随后突然定格右手自然垂下露出紧握的拳头。\",\n\"S07\": \"特写小乔垂下的右手紧握成拳，眼神突然变得犀利，背景虚化突出手部动作。\",\n\"S08\": \"中景阿乐愣住低头看向小乔右手，小乔保持握拳姿态等待阿乐反应。\",\n\"S09\": \"中景阿乐凑近看小乔右手，小乔缓缓松开右手将白色杯身蓝色弧形杯柄的早餐杯展示在两人中间。\",\n\"S10\": \"近景特写两人中间的早餐杯，清晰展示白色杯身与蓝色弧形杯柄，阿乐伸手准备接过。\",\n\"S11\": \"中景阿乐接过杯子，小乔得意地晃了晃杯子展示外观，两人同框互动。\",\n\"S12\": \"中景阿乐双手捧着杯子，小乔站在对面微笑，画面定格在两人互动瞬间。\"\n}",
+          "ms": 21645
+        }
+      ]
+    },
+    {
+      "key": "skit90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐右手端着早餐杯，一脸困惑地环顾四周，小乔在背景里若无其事地整理东西。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"明明就在我手边！\",\n    \"A3\": \"刚才还热乎的，怎么不见了？\",\n    \"A4\": \"小乔，你看见了吗？\",\n    \"A5\": \"这杯子对我很重要啊。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她先是一愣，随即眼神转向阿乐右手，停顿两秒后露出意味深长的笑容。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"阿乐，你该不会是在做梦吧？\",\n    \"B3\": \"还是说，你把它藏得太好了？\"\n  },\n  \"B3\": {\n    \"action\": \"阿乐低头看右手，小乔走近，两人同框展示杯子细节：白色杯身与蓝色弧形杯柄，阿乐演示单手倒水动作。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"A2\": \"原来我一直拿反了方向！\",\n    \"B1\": \"给我看看怎么用。\",\n    \"B2\": \"单手就能稳稳握住，真方便。\"\n  }\n}",
+          "ms": 12882
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手端着早餐杯困惑环顾，小乔在背景整理东西\",\n  \"S02\": \"阿乐低头看右手杯子，一脸不可置信地摊手\",\n  \"S03\": \"阿乐抬头看向小乔，眼神充满疑惑地询问\",\n  \"S04\": \"阿乐视线在周围搜寻，表情逐渐变得严肃\",\n  \"S05\": \"阿乐再次看向小乔，语气加重地强调杯子的重要性\",\n  \"S06\": \"镜头切小乔特写，她愣住后眼神转向阿乐右手\",\n  \"S07\": \"小乔盯着阿乐右手，露出意味深长的笑容\",\n  \"S08\": \"小乔微微歪头，眼神戏谑地上下打量阿乐\",\n  \"S09\": \"阿乐低头看右手，小乔走近两人同框展示白色杯身与蓝色弧形杯柄\",\n  \"S10\": \"特写阿乐右手握杯，演示单手稳稳握住杯身的动作\",\n  \"S11\": \"小乔伸手示意，阿乐保持握杯姿势看向镜头\",\n  \"S12\": \"阿乐与小乔同框，阿乐右手稳稳端着杯子，画面定格\"\n}",
+          "ms": 11235
+        }
+      ]
+    },
+    {
+      "key": "ugc30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角面对镜头，背景是略显杂乱的厨房台面，镜头轻微晃动模拟手持感。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头推近至杯身特写，清晰展示透明杯身、蓝盖白底及正面唯一的按钮，店员食指按下按钮一次。\",\n    \"A1\": \"透明杯身、蓝盖白底、单个按钮\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域。\",\n    \"A1\": \"查看商品页\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 10139
+        },
+        {
+          "response": "{\n\"S01\": \"厨房店员手持便携搅拌杯以自拍视角面对镜头，背景是略显杂乱的台面，镜头轻微晃动模拟手持感。\",\n\"S02\": \"镜头推近至杯身特写，清晰展示透明杯身、蓝盖白底及正面唯一的按钮，店员食指按下按钮一次。\",\n\"S03\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域。\",\n\"S04\": \"镜头保持正面全景，店员手持搅拌杯展示使用后的状态，目光看向镜头方向。\",\n\"S05\": \"镜头保持正面全景，画面右侧空白区域保持静止，店员手指指向该区域示意查看商品页。\",\n\"S06\": \"镜头保持正面全景，画面定格在商品正面，店员保持指向姿态，右侧空白区域清晰可见。\"\n}",
+          "ms": 6959
+        }
+      ]
+    },
+    {
+      "key": "ugc30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"透明杯身、蓝盖白底、单个按钮。\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"镜头切回商品正面全景，画面下方预留点击区域，店员手指指向屏幕下方。\",\n    \"A1\": \"查看商品页。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 22063
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n  \"S02\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n  \"S03\": \"镜头切回商品正面全景，画面下方预留点击区域，店员手指指向屏幕下方。\",\n  \"S04\": \"镜头缓慢拉远，定格展示商品正面全景及下方点击区域。\",\n  \"S05\": \"画面保持静止，商品正面全景清晰可见，下方点击区域高亮。\",\n  \"S06\": \"画面完全静止，仅保留商品正面全景及下方点击区域。\"\n}",
+          "ms": 19990
+        }
+      ]
+    },
+    {
+      "key": "ugc60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤杂乱的桌面，背景可见堆叠的碗碟和调料瓶，镜头轻微晃动模拟真实手持感。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"桌面太挤了，根本没法下厨。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头推近至杯身正面特写，清晰展示透明杯体、蓝盖白底配色及正面唯一的按钮，店员食指按下按钮，杯身轻微震动。\",\n    \"A1\": \"透明杯身，一眼就能看清里面。\",\n    \"A2\": \"蓝盖白底，设计很清爽。\",\n    \"A3\": \"看这里，只有一个按钮，操作特别简单。\",\n    \"A4\": \"按一次就能启动，不用找复杂的开关。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域，背景虚化突出商品主体。\",\n    \"A1\": \"想试试吗？\",\n    \"A2\": \"点击这里查看商品页。\"\n  }\n}",
+          "ms": 15579
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持透明杯身蓝盖白底的便携搅拌杯，以自拍视角展示拥挤杂乱的桌面，背景堆叠着碗碟和调料瓶，镜头轻微晃动模拟真实手持感。\",\n  \"S02\": \"镜头推近至杯身正面特写，清晰展示透明杯体、蓝盖白底配色及正面唯一的按钮，店员食指按下按钮，杯身轻微震动。\",\n  \"S03\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域，背景虚化突出商品主体。\",\n  \"S04\": \"镜头缓慢横移扫过桌面，展示搅拌杯在拥挤环境中的紧凑体积，背景虚化，光线均匀照亮杯身正面。\",\n  \"S05\": \"镜头固定于杯身正面，店员将搅拌杯平稳放置在桌面中央，周围碗碟保持原状，画面清晰展示杯体与桌面的比例关系。\",\n  \"S06\": \"镜头从杯身正面特写缓慢拉远，店员双手拿起搅拌杯展示正面，背景中的碗碟和调料瓶逐渐清晰，光线柔和。\",\n  \"S07\": \"镜头固定于杯身正面，店员将搅拌杯平稳放置在桌面中央，周围碗碟保持原状，画面清晰展示杯体与桌面的比例关系。\",\n  \"S08\": \"镜头缓慢横移扫过桌面，展示搅拌杯在拥挤环境中的紧凑体积，背景虚化，光线均匀照亮杯身正面。\"\n}",
+          "ms": 21920
+        }
+      ]
+    },
+    {
+      "key": "ugc60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景杂乱。\",\n    \"A1\": \"桌面太挤了，根本放不下东西。\",\n    \"A2\": \"别急，我有个实际用法，演示给你看。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"看这杯身，透明设计，一眼就能看清里面。\",\n    \"A2\": \"盖子是蓝色的，杯底是白色的，配色很清爽。\",\n    \"A3\": \"操作特别简单，正面只有一个按钮。\",\n    \"A4\": \"按一下就能启动，不用找复杂的开关。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回商品正面全景，画面下方留出明显空白区域，引导点击。\",\n    \"A1\": \"想看看具体怎么用？\",\n    \"A2\": \"直接去商品页查看吧。\"\n  }\n}",
+          "ms": 10713
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤杂乱的桌面背景。\",\n  \"S02\": \"店员将杯子移入画面中心，准备进行演示。\",\n  \"S03\": \"镜头切换至商品正面特写，展示透明杯身内部结构。\",\n  \"S04\": \"特写镜头聚焦蓝盖白底配色，店员食指按下正面唯一按钮。\",\n  \"S05\": \"镜头拉远展示商品与周围物品的比例，强调正面单按钮设计。\",\n  \"S06\": \"镜头保持正面视角，展示按钮按下后的启动状态。\",\n  \"S07\": \"镜头拉回商品正面全景，画面下方留出明显空白区域。\",\n  \"S08\": \"画面定格在商品正面全景，下方空白处引导点击商品页。\"\n}",
+          "ms": 23949
+        }
+      ]
+    },
+    {
+      "key": "ugc90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持自拍杆，镜头对准自己身后的杂乱桌面，背景可见堆叠的碗碟和调料瓶，画面略显拥挤。店员眉头微皱，随后看向镜头，表情诚恳。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"桌面太挤了，根本没法下厨。\",\n    \"A3\": \"别急，看我怎么把空间腾出来。\",\n    \"A4\": \"只要选对工具，混乱也能变整洁。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品特写，透明杯身清晰可见内部结构，蓝盖白底配色鲜明，手指按下正面唯一的按钮，杯身微微震动。\",\n    \"A1\": \"透明杯身，一眼看清搅拌状态。\",\n    \"A2\": \"蓝盖白底，干净清爽不占视线。\",\n    \"A3\": \"注意看，正面只有一个按钮。\",\n    \"A4\": \"单手一按，启动就是这么简单。\",\n    \"A5\": \"尺寸刚好，放在台面不突兀。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回商品正面全景，画面右侧留出空白区域，店员手指指向该空白处，做出邀请点击的手势。\",\n    \"A1\": \"喜欢这种简约设计吗？\",\n    \"A2\": \"点击下方链接，查看详情。\",\n    \"A3\": \"查看商品页，把整洁带回家。\"\n  }\n}",
+          "ms": 21714
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持自拍杆，镜头对准身后堆叠碗碟与调料瓶的杂乱桌面，眉头微皱后诚恳看向镜头。\",\n  \"S02\": \"镜头推近至拥挤桌面特写，展示碗碟与调料瓶占据空间的压迫感，店员手指指向杂乱区域。\",\n  \"S03\": \"店员手持自拍杆后退，将身后杂乱桌面完整纳入画面，随后将透明杯身平稳放置在桌面中央。\",\n  \"S04\": \"镜头切换至商品正面特写，清晰展示透明杯身内部结构、蓝盖白底配色及正面唯一按钮。\",\n  \"S05\": \"店员食指按下正面按钮，杯身微微震动，镜头保持固定捕捉启动瞬间。\",\n  \"S06\": \"镜头拉远至中景，展示商品与周围杂乱物品的比例关系，体现尺寸刚好不突兀。\",\n  \"S07\": \"镜头切回商品正面全景，画面右侧留出空白区域，店员手指指向该空白处做出邀请手势。\",\n  \"S08\": \"镜头定格在商品正面全景，店员保持指向手势，画面右侧空白区域清晰可见。\",\n  \"S09\": \"画面右侧出现商品页入口示意，店员手指指向入口，随后镜头缓慢拉远结束。\",\n  \"S10\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\",\n  \"S11\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\",\n  \"S12\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\"\n}",
+          "ms": 13508
+        }
+      ]
+    },
+    {
+      "key": "ugc90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n    \"A1\": \"桌面太挤了，根本放不下搅拌杯。\",\n    \"A2\": \"别急，我有个实际用法演示给你看。\",\n    \"A3\": \"看好了，这就是解决拥挤的关键。\",\n    \"A4\": \"只要这一个动作，桌面瞬间清爽。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品近景特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"透明杯身，蓝盖白底，设计很清爽。\",\n    \"A2\": \"注意看，正面只有一个按钮。\",\n    \"A3\": \"操作非常简单，按一下就能启动。\",\n    \"A4\": \"不用找开关，也不用复杂设置。\",\n    \"A5\": \"这就是最直接的搅拌体验。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头切回商品正面全景，画面下方留出明显空白区域，引导点击。\",\n    \"A1\": \"想体验这种清爽的搅拌杯吗？\",\n    \"A2\": \"点击下方链接，查看商品页详情。\",\n    \"A3\": \"让桌面从此不再拥挤。\"\n  }\n}",
+          "ms": 25507
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n  \"S02\": \"镜头推近，店员将搅拌杯置于杂乱桌面中央，手指指向杯身。\",\n  \"S03\": \"店员手持搅拌杯，正面展示透明杯身与蓝盖白底设计，背景虚化。\",\n  \"S04\": \"店员食指按下正面唯一按钮，展示按压动作与启动瞬间。\",\n  \"S05\": \"镜头拉远，展示搅拌杯在桌面上的完整比例，周围物品清晰可见。\",\n  \"S06\": \"店员手持搅拌杯，展示使用后的清爽桌面效果，背景杂乱厨具减少。\",\n  \"S07\": \"画面下方出现引导点击的空白区域，店员手指指向该区域。\",\n  \"S08\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S09\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S10\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S11\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S12\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\"\n}",
+          "ms": 13907
+        }
+      ]
+    }
+  ],
+  "rescore": [
+    {
+      "key": "drama30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景固定镜头，厨房内。主人系着围裙，手持搅拌棒在冰咖啡杯中快速搅拌，神情专注。客人站在门外，门铃急促响起。\",\n    \"A1\": \"再给我一点时间，马上就好。\"\n  },\n  \"B2\": {\n    \"action\": \"特写镜头，门铃按钮被反复按压，指示灯闪烁。切回中景，主人停下搅拌，抬头看向门口，眼神流露出焦急。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"（急促的敲门声）\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人左手拿起深棕色瓶身、白色标签、黑色旋盖的冷萃浓缩液，右手迅速旋开瓶盖。特写镜头，瓶身标签清晰可见，无额外文字。\",\n    \"A1\": \"（拧瓶盖声）\",\n    \"A2\": \"（倒液声）\"\n  },\n  \"B4\": {\n    \"action\": \"全景镜头，主人将瓶盖随手放在右侧杯沿，将深棕色瓶身倾斜，深褐色的冷萃液注入装满冰块的水杯中，液面泛起气泡。主人端起杯子，转身看向门口。\",\n    \"A1\": \"好了，来看看吧。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景固定镜头，厨房内主人系围裙手持搅拌棒在冰咖啡杯中快速搅拌，神情专注，门外传来急促门铃声。\",\n\"S02\": \"特写门铃按钮被反复按压指示灯闪烁，切回中景主人停下搅拌抬头看向门口眼神流露出焦急。\",\n\"S03\": \"近景主人左手拿起深棕色瓶身白色标签黑色旋盖的冷萃浓缩液，右手迅速旋开瓶盖，瓶身标签清晰无额外文字。\",\n\"S04\": \"主人将瓶盖随手放在右侧杯沿，右手倾斜深棕色瓶身，深褐色冷萃液注入装满冰块的水杯中，液面泛起气泡。\",\n\"S05\": \"主人端起装有冷萃液的杯子转身看向门口，深褐色液体在冰块间流动，气泡持续上升。\",\n\"S06\": \"主人端着杯子站在厨房门口，深褐色冷萃液在透明玻璃杯中清晰可见，背景是厨房台面与门框。\"\n}",
+          "ms": 9202
+        }
+      ]
+    },
+    {
+      "key": "drama30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手在咖啡机旁忙碌，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃急促响起，主人停下动作，侧头看向门口，眉头微皱，左手仍握着冰杯。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"谁啊？\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开深棕色瓶盖，将冷萃浓缩液瓶身（白标黑盖）稳稳放在右侧杯沿，左手拿起瓶身，右手倾斜倒入冰杯中，液体呈深褐色。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"好了，来看看吧。\"\n  },\n  \"B4\": {\n    \"action\": \"主人将装满冷萃的杯子放在桌上，双手整理衣角，转身面向镜头方向，表情轻松。\",\n    \"A1\": \"好了，来看看吧。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手在咖啡机旁忙碌，神情专注。\",\n  \"S02\": \"门铃急促响起，主人停下动作，侧头看向门口，眉头微皱，左手仍握着冰杯。\",\n  \"S03\": \"主人迅速拧开深棕色瓶盖，将冷萃浓缩液瓶身稳稳放在右侧杯沿。\",\n  \"S04\": \"主人左手拿起瓶身，右手倾斜将深褐色液体倒入冰杯中。\",\n  \"S05\": \"主人将装满冷萃的杯子放在桌上，双手整理衣角，转身面向镜头方向，表情轻松。\",\n  \"S06\": \"装满冷萃的杯子静置在桌面上，深棕瓶身与白色标签清晰可见。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "drama60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，厨房操作台前，主人系着围裙，手持冰铲正在搅拌杯中的冰块，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"这杯冰咖啡得等冰镇到位才行。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，门铃急促响起，画面切至主人惊愕回头，随即快速转身走向门口，手中动作未停。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来了？\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人迅速拧开深棕色瓶盖，将冷萃浓缩液精准倒入装满冰块的玻璃杯中，瓶身白色标签与黑色旋盖清晰可见。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"看这色泽，冷萃才够味。\"\n  },\n  \"B4\": {\n    \"action\": \"全景，主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意的笑容。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"现在可以开门了。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景厨房操作台，主人系着围裙手持冰铲专注搅拌杯中冰块，神情认真。\",\n\"S02\": \"特写主人惊愕回头望向门铃，随即快速转身走向门口，手中搅拌动作未停。\",\n\"S03\": \"近景主人迅速拧开深棕色瓶盖，将冷萃浓缩液精准倒入装满冰块的玻璃杯中。\",\n\"S04\": \"特写深棕瓶身白色标签与黑色旋盖清晰可见，冷萃液注入冰块激起细密气泡。\",\n\"S05\": \"全景主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意笑容。\",\n\"S06\": \"特写主人双手端着盛满冰咖啡的玻璃杯，深棕色瓶身静置在杯右侧，画面定格。\",\n\"S07\": \"中景主人将深棕色瓶子稳稳放在杯右侧，双手端起冰杯递向镜头，脸上露出满意笑容。\",\n\"S08\": \"特写主人双手端着盛满冰咖啡的玻璃杯，深棕色瓶身静置在杯右侧，画面定格。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "drama60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手从冰箱取出冷萃浓缩液，准备倒入杯中。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"冰杯已经备好了，只差最后一步。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃声响起，主人停下动作，侧身看向门口，右手仍握着冷萃浓缩液，表情略显焦急。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人提前到了，这杯冰咖啡必须立刻完成。\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开黑色旋盖，将深棕瓶身置于右侧杯沿，左手持瓶将冷萃倒入冰杯，特写展示白色标签与深棕瓶身。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"原包装完好，倒进去就能喝。\"\n  },\n  \"B4\": {\n    \"action\": \"主人将装满冷萃的杯子放在桌上，转身打开门，微笑着向门外示意，手中空瓶放回台面。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"冰咖啡好了，请进。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手从冰箱取出深棕瓶冷萃浓缩液，镜头由中景推至手部特写。\",\n  \"S02\": \"主人侧身看向门口，右手仍紧握深棕瓶，表情略显焦急，镜头跟随视线轻微平移。\",\n  \"S03\": \"主人迅速拧开黑色旋盖，将深棕瓶身置于右侧杯沿，左手持瓶准备倾倒，镜头聚焦瓶口与杯沿。\",\n  \"S04\": \"深棕瓶身倾斜，冷萃液注入冰杯，特写展示瓶身白色标签与深棕瓶身，镜头缓慢下移展示倒液过程。\",\n  \"S05\": \"主人将装满冷萃的杯子稳稳放在桌上，右手空瓶放回台面，镜头拉远至桌面全景。\",\n  \"S06\": \"主人转身微笑向门外示意，手中空瓶静置台面，镜头定格在人物与商品同框画面。\",\n  \"S07\": \"镜头定格在桌上冰咖啡与深棕瓶冷萃浓缩液同框画面，无运镜。\",\n  \"S08\": \"镜头定格在桌上冰咖啡与深棕瓶冷萃浓缩液同框画面，无运镜。\"\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手从冰箱取出深棕瓶冷萃浓缩液，镜头由中景推至手部特写。\",\n  \"S02\": \"主人侧身看向门口，右手仍紧握深棕瓶，表情略显焦急，镜头跟随视线轻微摇摄。\",\n  \"S03\": \"主人迅速拧开黑色旋盖，将深棕瓶身置于右侧杯沿，左手持瓶准备倾倒，镜头聚焦瓶口与杯沿。\",\n  \"S04\": \"深棕瓶身倾斜，冷萃液注入冰杯，特写展示瓶身白色标签与深棕瓶身，镜头缓慢下移。\",\n  \"S05\": \"主人将装满冷萃的杯子稳稳放在桌上，右手空瓶放回台面，镜头拉远展示桌面全貌。\",\n  \"S06\": \"主人转身打开门，微笑着向门外示意，手中空瓶静置台面，镜头定格于人物与商品同框。\",\n  \"S07\": \"镜头定格于桌上冰咖啡与深棕瓶冷萃浓缩液，背景为厨房环境，画面静止。\",\n  \"S08\": \"镜头定格于桌上冰咖啡与深棕瓶冷萃浓缩液，背景为厨房环境，画面静止。\"\n}",
+          "ms": 12671
+        }
+      ]
+    },
+    {
+      "key": "drama90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，厨房操作台前，主人系着围裙，手持咖啡壶，正将冰块倒入玻璃杯，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"这冰镇口感，差一秒都不行。\",\n    \"A3\": \"别急，萃取过程不能打断。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，门铃急促响起，画面切至主人惊愕回头，随即快速转身走向门口，手中咖啡壶悬停。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来？\",\n    \"A3\": \"只能先放一边，回头再弄。\"\n  },\n  \"B3\": {\n    \"action\": \"近景，主人回到操作台，左手拿起深棕色冷萃浓缩液瓶子，右手熟练旋开黑色瓶盖，动作利落。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"这就是我们要用的冷萃浓缩液。\",\n    \"A3\": \"标签上的信息都很清晰。\",\n    \"A4\": \"看这瓶身质感，很扎实。\"\n  },\n  \"B4\": {\n    \"action\": \"俯拍，主人将冷萃液缓缓倒入装满冰块的玻璃杯中，深褐色液体与冰块碰撞，最后将空瓶置于杯右侧。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"冰镇冷萃，终于好了。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景厨房操作台，主人系围裙手持咖啡壶专注将冰块倒入玻璃杯，神情凝重。\",\n\"S02\": \"特写玻璃杯中冰块堆积，主人手持壶嘴悬停，眼神流露出对冰镇口感的执着。\",\n\"S03\": \"主人视线突然转向门铃方向，手中动作微顿，随即转身走向门口。\",\n\"S04\": \"主人站在门口惊愕回头，手中咖啡壶悬停半空，神情焦急。\",\n\"S05\": \"主人快速转身回到操作台，左手拿起深棕色冷萃浓缩液瓶子，右手熟练旋开黑色瓶盖。\",\n\"S06\": \"特写深棕色瓶身与白色标签，黑色旋盖被打开，瓶口对准玻璃杯。\",\n\"S07\": \"近景主人右手持瓶将深褐色冷萃液缓缓倒入装满冰块的玻璃杯中。\",\n\"S08\": \"俯拍视角下深褐色液体与冰块剧烈碰撞，气泡翻腾，空瓶被稳稳置于杯右侧。\",\n\"S09\": \"特写玻璃杯中冰镇冷萃成品，深褐色液体清澈透亮，空瓶静置一旁。\",\n\"S10\": \"主人端起玻璃杯展示成果，脸上露出满意神情，背景是整洁的厨房台面。\",\n\"S11\": \"主人将玻璃杯轻轻推向镜头，深褐色液体在冰块间微微晃动，画面定格。\",\n\"S12\": \"主人手持玻璃杯与空瓶同框，眼神自信地看向镜头，展示完美的冰镇冷萃。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "drama90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房内，主人系着围裙，左手持冰杯，右手在咖啡机旁操作，神情专注。\",\n    \"A1\": \"再给我一点时间，马上就好。\",\n    \"A2\": \"萃取需要耐心，不能急。\",\n    \"A3\": \"这杯冰美式，得用冷萃浓缩液才够味。\"\n  },\n  \"B2\": {\n    \"action\": \"门铃急促响起，主人停下动作，转身看向门口，眉头微皱，手中冰杯微微晃动。\",\n    \"A1\": \"糟了，得抓紧了。\",\n    \"A2\": \"客人怎么这时候来？\",\n    \"A3\": \"来不及慢慢冲了，得用最快的方式。\"\n  },\n  \"B3\": {\n    \"action\": \"主人迅速拧开深棕色瓶盖，将黑色旋盖随手放在右侧台面，拿起深棕瓶白色标签的冷萃浓缩液，直接倒入装满冰块的高杯中。\",\n    \"A1\": \"深棕瓶、白色标签、黑色旋盖。\",\n    \"A2\": \"不用热水，直接倒进冰杯。\",\n    \"A3\": \"冷萃浓缩液，瞬间出杯。\",\n    \"A4\": \"看这深褐色的液体，多浓郁。\"\n  },\n  \"B4\": {\n    \"action\": \"主人双手端起装满冰咖啡的杯子，转身走向门口，脸上露出从容的微笑，将杯子递向镜头方向。\",\n    \"A1\": \"好了，来看看吧。\",\n    \"A2\": \"赶时间也能喝到好咖啡。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房内，系围裙的主人左手持冰杯，右手在咖啡机旁专注操作，神情凝重。\",\n  \"S02\": \"特写主人侧脸，眉头微蹙，手中冰杯微微晃动，视线未离开咖啡机。\",\n  \"S03\": \"主人停下动作，眼神突然转向门口方向，手中冰杯随之停顿。\",\n  \"S04\": \"主人迅速转身面向门口，眉头紧锁，手中冰杯因紧张而明显晃动。\",\n  \"S05\": \"主人目光扫向台面，视线落在深棕瓶冷萃浓缩液上，眼神急切。\",\n  \"S06\": \"主人右手拧开深棕色瓶盖，将黑色旋盖随手放在右侧台面。\",\n  \"S07\": \"主人拿起深棕瓶白色标签的冷萃浓缩液，直接倒入装满冰块的高杯中。\",\n  \"S08\": \"特写深褐色液体注入冰杯，冰块碰撞，液面迅速上升。\",\n  \"S09\": \"主人双手端起装满冰咖啡的杯子，转身面向镜头方向，脸上露出从容微笑。\",\n  \"S10\": \"主人将杯子递向镜头，深棕瓶与冰咖啡同框，画面定格。\",\n  \"S11\": \"主人双手端着冰咖啡，背景虚化，画面定格展示成品。\",\n  \"S12\": \"主人将冰咖啡稳稳递向镜头，深棕瓶置于右侧台面，画面定格。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "remake30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口纹理，随后镜头缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至米色圆领的特写，展示面料质感，紧接着切回正面全景，强调版型挺括。\",\n    \"A1\": \"米色圆领、罗纹袖口\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面，光线柔和地打在米色面料上，袖口细节清晰可见，无多余动作。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"特写镜头聚焦米色针织衫罗纹袖口纹理，随后缓慢拉远展现圆领与正面整体版型，背景虚化。\",\n\"S02\": \"快速切换至米色圆领特写，清晰展示面料细腻质感。\",\n\"S03\": \"镜头切回正面全景，强调针织衫版型挺括利落。\",\n\"S04\": \"画面定格在针织衫正面，柔和光线打在米色面料上，袖口细节清晰可见。\",\n\"S05\": \"画面保持正面定格，光线稳定，袖口细节清晰，留出转化空间。\",\n\"S06\": \"画面保持正面定格，光线稳定，袖口细节清晰，留出转化空间。\"\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从米色针织衫罗纹袖口纹理特写缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n  \"S02\": \"画面快速切换至米色圆领面料质感特写，紧接着切回正面全景强调版型挺括。\",\n  \"S03\": \"镜头聚焦米色圆领与罗纹袖口细节，光线柔和打在面料上，袖口纹理清晰可见。\",\n  \"S04\": \"画面定格在针织衫正面，光线柔和地打在米色面料上，袖口细节清晰，无多余动作。\",\n  \"S05\": \"镜头缓慢推近米色针织衫正面，光线柔和地打在米色面料上，袖口细节清晰可见。\",\n  \"S06\": \"画面完全静止，定格在针织衫正面，光线柔和地打在米色面料上，袖口细节清晰可见。\"\n}",
+          "ms": 11972
+        }
+      ]
+    },
+    {
+      "key": "remake30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头从针织衫领口特写（近景）缓慢拉远至展示整体正面版型（远景），背景为纯色或柔和光影，无多余道具。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"快切镜头一：特写米色圆领边缘；快切镜头二：特写罗纹袖口细节，展示面料纹理。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线均匀，无动态运镜，作为最终展示。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从针织衫领口特写缓慢拉远至展示整体正面版型\",\n  \"S02\": \"视线聚焦于米色圆领边缘细节\",\n  \"S03\": \"特写罗纹袖口展示面料纹理\",\n  \"S04\": \"画面回到针织衫正面完整轮廓\",\n  \"S05\": \"镜头缓慢推近针织衫正面全景\",\n  \"S06\": \"针织衫正面全景静止定格\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "remake60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口，随后镜头缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领、罗纹袖口。\",\n    \"A3\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至面料纹理特写，紧接着切回正面全景展示垂坠感，画面节奏紧凑。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"面料亲肤，版型挺括。\",\n    \"A3\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"点击链接，了解更多。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"特写镜头聚焦米色针织衫的罗纹袖口，随后缓慢拉远展现圆领与正面整体版型，背景虚化。\",\n  \"S02\": \"快速切换至面料纹理特写，紧接着切回正面全景展示衣物垂坠感。\",\n  \"S03\": \"镜头快速切换至面料纹理特写，紧接着切回正面全景展示衣物垂坠感。\",\n  \"S04\": \"特写镜头展示米色圆领与罗纹袖口细节，光线柔和均匀。\",\n  \"S05\": \"中景镜头展示针织衫正面整体，体现面料亲肤质感与版型挺括。\",\n  \"S06\": \"镜头回到主体完整轮廓，展示正面整体垂坠感与版型。\",\n  \"S07\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\",\n  \"S08\": \"画面定格在针织衫正面中心，光线柔和均匀，突出商品细节。\"\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从米色针织衫罗纹袖口特写缓慢拉远，展现圆领与正面整体版型，背景虚化。\",\n  \"S02\": \"画面快速切换至面料纹理微距特写，清晰呈现织物肌理细节。\",\n  \"S03\": \"镜头切回正面全景，展示针织衫自然垂坠的版型轮廓。\",\n  \"S04\": \"镜头再次聚焦罗纹袖口，特写展示其弹性与做工细节。\",\n  \"S05\": \"画面快速切换至面料另一处纹理特写，强调亲肤质感。\",\n  \"S06\": \"镜头拉远至正面完整轮廓，展示挺括版型与整体视觉效果。\",\n  \"S07\": \"画面恢复开场构图，镜头从袖口特写平滑拉远至正面全景。\",\n  \"S08\": \"镜头静止定格在针织衫正面中心，光线柔和均匀，突出商品细节。\"\n}",
+          "ms": 13897
+        }
+      ]
+    },
+    {
+      "key": "remake60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头从针织衫领口特写缓慢拉远，展示米色圆领与整体版型。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领设计，版型很正。\",\n    \"A3\": \"面料看起来软糯舒适。\"\n  },\n  \"B2\": {\n    \"action\": \"快速切换至袖口罗纹细节特写，随即切回正面展示整体垂坠感。\",\n    \"A1\": \"罗纹袖口，弹性很好。\",\n    \"A2\": \"正面看版型挺括，不显臃肿。\",\n    \"A3\": \"这种米色很百搭，显气质。\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线柔和，突出质感。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"喜欢的话记得点进去看看。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头从针织衫领口特写缓慢拉远，展示米色圆领与整体版型\",\n  \"S02\": \"镜头继续拉远至正面全景，展示米色圆领设计，版型挺括\",\n  \"S03\": \"镜头从正面全景缓慢推近，视线聚焦于面料质感\",\n  \"S04\": \"镜头快速切换至袖口罗纹细节特写，展示弹性\",\n  \"S05\": \"镜头快速切回正面展示整体垂坠感，强调不显臃肿\",\n  \"S06\": \"镜头回到主体完整轮廓，展示米色百搭气质\",\n  \"S07\": \"镜头还原开头的构图变化，从近景逐渐拉远至全景\",\n  \"S08\": \"画面定格在针织衫正面全景，光线柔和，突出质感\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "remake90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"特写镜头聚焦米色针织衫的罗纹袖口，纹理清晰可见，随后镜头缓慢拉远，展现圆领与肩部剪裁，背景虚化。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领，罗纹袖口。\",\n    \"A3\": \"面料触感很细腻。\",\n    \"A4\": \"版型非常挺括。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至正面整体轮廓，展示垂坠感，紧接着切回袖口特写，强调罗纹收口细节。\",\n    \"A1\": \"米色圆领、罗纹袖口。\",\n    \"A2\": \"圆领设计不挑脸型。\",\n    \"A3\": \"袖口弹性很好。\",\n    \"A4\": \"穿着很舒适。\",\n    \"A5\": \"细节做工很扎实。\"\n  },\n  \"B3\": {\n    \"action\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"点击链接了解更多。\",\n    \"A3\": \"欢迎选购。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S02\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S03\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S04\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\",\n  \"S05\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S06\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S07\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S08\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\",\n  \"S09\": \"特写镜头聚焦米色针织衫罗纹袖口，纹理清晰可见，随后缓慢拉远展现圆领与肩部剪裁，背景虚化。\",\n  \"S10\": \"镜头快速切换至正面整体轮廓，展示米色圆领与罗纹袖口的垂坠感，强调圆领不挑脸型的设计。\",\n  \"S11\": \"正面近景交代袖口弹性与结构关系，展示罗纹收口细节，随后镜头缓慢拉远回到主体完整轮廓。\",\n  \"S12\": \"画面定格在针织衫正面全景，光线柔和，突出整体质感与简约风格，留出转化空间。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "remake90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"镜头特写针织衫领口与肩部面料纹理，随后缓慢拉远展示整体正面版型。\",\n    \"A1\": \"先看看这款针织衫。\",\n    \"A2\": \"米色圆领设计，\",\n    \"A3\": \"面料纹理很清晰。\",\n    \"A4\": \"整体版型很挺括。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头快速切换至袖口罗纹细节，再切回正面展示整体垂坠感，最后定格在袖口特写。\",\n    \"A1\": \"袖口是罗纹收口。\",\n    \"A2\": \"这样不容易变形。\",\n    \"A3\": \"正面看线条很顺。\",\n    \"A4\": \"米色很显干净。\",\n    \"A5\": \"细节做工很扎实。\"\n  },\n  \"B3\": {\n    \"action\": \"画面保持针织衫正面静止定格，展示商品全貌。\",\n    \"A1\": \"可以在商品页查看详情。\",\n    \"A2\": \"喜欢的话点进去看看。\",\n    \"A3\": \"尺码信息都在那里。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"镜头特写针织衫领口与肩部面料纹理，随后缓慢拉远展示整体正面版型\",\n  \"S02\": \"镜头从局部特写快速切换至正面全貌，展示米色圆领设计\",\n  \"S03\": \"镜头交代商品与人物的比例，展示面料纹理的清晰度\",\n  \"S04\": \"镜头聚焦整体正面，展示针织衫版型挺括的轮廓\",\n  \"S05\": \"镜头快速切换至袖口罗纹细节特写\",\n  \"S06\": \"镜头切回正面展示整体垂坠感，随后快速切回袖口特写\",\n  \"S07\": \"镜头正面近景展示衣身线条顺直的结构关系\",\n  \"S08\": \"镜头回到主体完整轮廓，展示米色面料的干净质感\",\n  \"S09\": \"镜头特写袖口与下摆，展示细节做工的扎实程度\",\n  \"S10\": \"镜头还原开头的构图变化，从近景缓慢拉远至全身正面\",\n  \"S11\": \"镜头保持正面构图，人物手势引导视线看向商品主体\",\n  \"S12\": \"画面保持针织衫正面静止定格，展示商品全貌\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "skit30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神无辜地看向阿乐。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"小乔：（无辜地）我？我刚才一直在看手机，没动过啊。\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔的右手，她正自然地握着那个白色杯身、蓝色弧形杯柄的杯子，眼神突然变得狡黠。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"小乔：（愣住，随即尴尬地笑）呃……这是……\"\n  },\n  \"B3\": {\n    \"action\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯眉头紧锁身体前倾质问，小乔坐在对面一脸无辜摊开双手眼神看向阿乐\",\n\"S02\": \"特写，镜头切到小乔的右手，她正自然地握着那个白色杯身蓝色弧形杯柄的杯子，眼神突然变得狡黠\",\n\"S03\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑\",\n\"S04\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑\",\n\"S05\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑\",\n\"S06\": \"双人近景，阿乐无奈地指了指小乔手里的杯子，小乔举起杯子展示其白色杯身和蓝色弧形杯柄，两人相视一笑\"\n}",
+          "ms": 10476
+        },
+        {
+          "response": "{\n  \"S01\": \"中景，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手无辜回望。\",\n  \"S02\": \"特写，镜头切至小乔右手，她正自然握着白色杯身蓝色弧形杯柄的杯子，眼神瞬间变得狡黠。\",\n  \"S03\": \"近景，阿乐无奈指着小乔手中的杯子，小乔举起展示白色杯身与蓝色弧形杯柄，两人相视一笑。\",\n  \"S04\": \"特写，小乔将杯子递向镜头，清晰展示白色杯身与蓝色弧形杯柄细节，阿乐在背景中伸手接取。\",\n  \"S05\": \"双人近景，阿乐接过杯子，小乔双手摊开做出展示姿态，两人相视而笑，画面定格。\",\n  \"S06\": \"中景，阿乐右手稳稳握住白色杯身蓝色弧形杯柄的早餐杯，小乔在一旁微笑注视，画面定格。\"\n}",
+          "ms": 13760
+        }
+      ]
+    },
+    {
+      "key": "skit30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐（左）右手举着早餐杯，一脸困惑地看向右侧的小乔。小乔（右）双手抱胸，一脸无辜。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"小乔，你老实交代。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她指了指自己右手，阿乐随即看向小乔右手，画面定格在小乔空无一物的右手上。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神无辜）\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回双人画面，阿乐恍然大悟，将右手上的早餐杯转交给小乔。特写展示白色杯身与蓝色弧形杯柄。\",\n    \"A1\": \"原来是你一直拿着！\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手举着早餐杯一脸困惑看向右侧双手抱胸的小乔，镜头中景\",\n  \"S02\": \"阿乐右手持杯身体前倾指向小乔，小乔双手抱胸保持无辜表情，镜头缓慢推近\",\n  \"S03\": \"镜头特写小乔空无一物的右手，她伸出手指向自己的右手腕处，阿乐视线随之移动\",\n  \"S04\": \"阿乐视线从空手移回自己右手上的杯子，表情从困惑转为恍然大悟，小乔保持原状\",\n  \"S05\": \"阿乐右手将早餐杯转交给小乔，特写展示白色杯身与蓝色弧形杯柄，镜头拉回双人同框\",\n  \"S06\": \"阿乐与小乔同框，小乔双手接过杯子，阿乐收回空手，画面定格展示两人互动\"\n}",
+          "ms": 10187
+        }
+      ]
+    },
+    {
+      "key": "skit60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神游移。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"我明明就放在桌上，怎么突然就不见了？\",\n    \"A3\": \"小乔，你老实交代，是不是趁我不注意偷喝了？\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔右侧，她正举着右手，掌心向上，展示着那只熟悉的白色杯身和蓝色弧形杯柄，表情夸张地摊手。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"当然是你的，不过现在它在我手里，是不是该换个姿势拿？\"\n  },\n  \"B3\": {\n    \"action\": \"双人同框，阿乐愣住，小乔将杯子递向镜头展示细节，随后两人相视一笑，阿乐接过杯子，确认杯柄弧度舒适，小乔在一旁比划着正确的握持角度。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄，这设计确实顺手。\",\n    \"A2\": \"给我看看怎么用，这弧度是不是专门为了防烫设计的？\",\n    \"B1\": \"当然，你看这杯柄的握感，单手就能稳稳握住，再也不怕烫手了。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手无辜眼神游移。\",\n\"S02\": \"阿乐右手仍紧攥杯子，镜头微推聚焦其困惑表情，背景虚化暗示寻找线索的焦躁，小乔保持摊手姿态未动。\",\n\"S03\": \"阿乐右手持杯质问，镜头切至小乔侧脸特写，她眼神闪烁试图回避，阿乐视线锁定小乔右手方向。\",\n\"S04\": \"特写小乔右侧手部，她掌心向上举起右手展示白色杯身与蓝色弧形杯柄，表情夸张摊手，阿乐视线随镜头聚焦。\",\n\"S05\": \"小乔右手高举杯子保持展示姿态，镜头缓慢拉远恢复双人同框，阿乐愣住注视小乔手中的杯子，小乔嘴角上扬。\",\n\"S06\": \"双人同框，小乔将右手杯子递向镜头展示细节，阿乐愣住注视，随后两人相视一笑，阿乐伸手准备接过。\",\n\"S07\": \"特写阿乐右手接过杯子，确认白色杯身与蓝色弧形杯柄，他手指轻触杯柄弧度感受握感，小乔在一旁比划正确角度。\",\n\"S08\": \"双人同框定格，阿乐右手稳稳握住杯子，小乔在一旁比划，两人相视而笑，画面保持舒适握持状态。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "skit60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐右手端着早餐杯，一脸困惑地环顾四周，小乔在背景里若无其事地整理东西。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"明明就在我手边！\",\n    \"A3\": \"小乔，你看见了吗？\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她先是一愣，随即视线缓缓下移，定格在阿乐右手上。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神示意）\"\n  },\n  \"B3\": {\n    \"action\": \"阿乐低头看右手，小乔走近，两人同框展示杯子细节：白色杯身与蓝色弧形杯柄。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"A2\": \"原来我一直拿错了！\",\n    \"B1\": \"给我看看怎么用。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手端着早餐杯困惑环顾四周，小乔在背景整理东西\",\n  \"S02\": \"阿乐低头看向手边，神情更加疑惑\",\n  \"S03\": \"阿乐抬头看向小乔，眼神询问\",\n  \"S04\": \"小乔视线缓缓下移，定格在阿乐右手上\",\n  \"S05\": \"小乔保持特写，眼神带着一丝戏谑\",\n  \"S06\": \"镜头切至阿乐右手特写，清晰展示白色杯身与蓝色弧形杯柄\",\n  \"S07\": \"阿乐低头看右手，小乔走近两人同框展示杯子细节\",\n  \"S08\": \"阿乐右手端着杯子，小乔站在身旁，画面定格\"\n}",
+          "ms": 8031
+        }
+      ]
+    },
+    {
+      "key": "skit90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"中景，阿乐右手紧攥着白色杯身、蓝色弧形杯柄的早餐杯，眉头紧锁，身体前倾质问。小乔坐在对面，一脸无辜地摊开双手，眼神游移。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"我明明就放在桌上，怎么突然就不见了？\",\n    \"A3\": \"小乔，你老实交代，是不是趁我不注意偷喝了？\",\n    \"A4\": \"我发誓我什么都没动，这杯子就在你手里！\",\n    \"A5\": \"别跟我装傻，快说杯子到底去哪了！\"\n  },\n  \"B2\": {\n    \"action\": \"特写，镜头切到小乔右侧脸，她正举着右手，掌心向上，眼神无辜又带着一丝狡黠，随后突然定格，右手自然垂下，露出紧握的拳头。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"（停顿，眼神突然变得犀利）\",\n    \"B3\": \"（沉默，等待阿乐反应）\"\n  },\n  \"B3\": {\n    \"action\": \"双人同框，阿乐愣住，低头看向小乔右手，小乔缓缓松开右手，将那个白色杯身、蓝色弧形杯柄的早餐杯展示在两人中间，展示其真实尺寸。\",\n    \"A1\": \"（愣住）等等，这杯子……\",\n    \"A2\": \"（凑近看）原来是你一直拿着啊，我还以为你偷喝了。\",\n    \"B1\": \"（得意地晃了晃杯子）看清楚了，白色杯身、蓝色弧形杯柄，这就是你的早餐杯。\",\n    \"B2\": \"（把杯子推给阿乐）给你看看怎么用，这可是个好东西。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手眼神游移。\",\n\"S02\": \"中景阿乐右手仍紧攥杯子，身体前倾寻找线索，小乔保持摊手无辜姿态，背景桌面空荡。\",\n\"S03\": \"中景阿乐右手紧攥杯子，小乔摊开双手眼神游移，阿乐目光锁定小乔质问偷喝。\",\n\"S04\": \"中景阿乐右手紧攥杯子，身体前倾，小乔摊手无辜，阿乐目光锁定小乔强调杯子就在对方手里。\",\n\"S05\": \"中景阿乐右手紧攥杯子，小乔摊手眼神游移，阿乐逼近质问杯子去向。\",\n\"S06\": \"特写小乔右侧脸，她举着右手掌心向上眼神无辜带狡黠，随后右手自然垂下露出紧握的拳头。\",\n\"S07\": \"特写小乔垂下的右手紧握成拳，掌心向上，眼神无辜又带着一丝狡黠，背景虚化。\",\n\"S08\": \"中景阿乐愣住低头看向小乔右手，小乔缓缓松开右手将白色杯身蓝色弧形杯柄的早餐杯展示在两人中间。\",\n\"S09\": \"中景双人同框，阿乐低头看向小乔右手，小乔缓缓松开右手将白色杯身蓝色弧形杯柄的早餐杯展示在两人中间。\",\n\"S10\": \"特写小乔右手展示的白色杯身蓝色弧形杯柄早餐杯，阿乐凑近看，小乔得意地晃了晃杯子。\",\n\"S11\": \"特写小乔右手展示的白色杯身蓝色弧形杯柄早餐杯，阿乐凑近看，小乔得意地晃了晃杯子。\",\n\"S12\": \"中景双人同框，小乔将白色杯身蓝色弧形杯柄的早餐杯推给阿乐，阿乐伸手接过，小乔保持得意表情。\"\n}",
+          "ms": 24016
+        },
+        {
+          "response": "{\n\"S01\": \"中景双人同框，阿乐右手紧攥白色杯身蓝色弧形杯柄的早餐杯，眉头紧锁身体前倾质问，小乔坐在对面摊手无辜眼神游移。\",\n\"S02\": \"阿乐右手仍紧攥杯子，身体前倾，面部表情从疑惑转为焦急，视线在桌面上快速扫视寻找线索。\",\n\"S03\": \"镜头切至小乔特写，她摊开双手一脸无辜，眼神却刻意避开阿乐，嘴角微微抽动掩饰心虚。\",\n\"S04\": \"阿乐右手紧握杯子指向前方，面部表情严肃，视线死死锁定小乔，强调自己未动过杯子。\",\n\"S05\": \"阿乐右手依然紧攥杯子，身体前倾幅度加大，面部表情激动，视线紧逼小乔要求交代。\",\n\"S06\": \"镜头切至小乔右侧脸特写，她举起右手掌心向上，眼神无辜中带着一丝狡黠，随后突然定格。\",\n\"S07\": \"小乔右手自然垂下，露出紧握的拳头，阿乐愣住低头看向小乔右手，视线聚焦于对方握拳的手部。\",\n\"S08\": \"阿乐面部表情凝固，视线从拳头移向小乔，小乔得意地晃了晃右手，展示白色杯身蓝色弧形杯柄的早餐杯。\",\n\"S09\": \"双人同框，阿乐愣住低头看向小乔右手，小乔缓缓松开右手将早餐杯展示在两人中间，展示其真实尺寸。\",\n\"S10\": \"特写小乔右手，她握着白色杯身蓝色弧形杯柄的早餐杯，得意地晃了晃杯子，展示其外观细节。\",\n\"S11\": \"小乔将杯子推给阿乐，阿乐伸手接过，两人视线交汇，小乔保持得意表情，阿乐表情从困惑转为恍然大悟。\",\n\"S12\": \"双人同框定格，阿乐右手接过杯子，小乔站在对面得意微笑，背景虚化突出两人互动。\"\n}",
+          "ms": 20262
+        }
+      ]
+    },
+    {
+      "key": "skit90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"阿乐右手端着早餐杯，一脸困惑地环顾四周，小乔在背景里若无其事地整理东西。\",\n    \"A1\": \"谁拿了我的杯子？\",\n    \"A2\": \"明明就在我手边！\",\n    \"A3\": \"刚才还热乎的，怎么不见了？\",\n    \"A4\": \"小乔，你看见了吗？\",\n    \"A5\": \"这杯子对我很重要啊。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切到小乔特写，她先是一愣，随即眼神转向阿乐右手，停顿两秒后露出意味深长的笑容。\",\n    \"B1\": \"你右手上那只是谁的？\",\n    \"B2\": \"阿乐，你该不会是在做梦吧？\",\n    \"B3\": \"还是说，你把它藏得太好了？\"\n  },\n  \"B3\": {\n    \"action\": \"阿乐低头看右手，小乔走近，两人同框展示杯子细节：白色杯身与蓝色弧形杯柄，阿乐演示单手倒水动作。\",\n    \"A1\": \"白色杯身、蓝色弧形杯柄\",\n    \"A2\": \"原来我一直拿反了方向！\",\n    \"B1\": \"给我看看怎么用。\",\n    \"B2\": \"单手就能稳稳握住，真方便。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"阿乐右手端着早餐杯困惑环顾，小乔在背景整理东西\",\n  \"S02\": \"阿乐低头看右手杯子，一脸不可置信地摊手\",\n  \"S03\": \"阿乐抬头看向小乔，眼神充满疑惑地询问\",\n  \"S04\": \"阿乐视线在周围搜寻，表情逐渐变得严肃\",\n  \"S05\": \"阿乐再次看向小乔，语气加重地强调杯子的重要性\",\n  \"S06\": \"镜头切小乔特写，她愣住后眼神转向阿乐右手\",\n  \"S07\": \"小乔盯着阿乐右手，露出意味深长的笑容\",\n  \"S08\": \"小乔微微歪头，眼神戏谑地上下打量阿乐\",\n  \"S09\": \"阿乐低头看右手，小乔走近两人同框展示白色杯身与蓝色弧形杯柄\",\n  \"S10\": \"特写阿乐右手握杯，演示单手稳稳握住杯身的动作\",\n  \"S11\": \"小乔伸手示意，阿乐保持握杯姿势看向镜头\",\n  \"S12\": \"阿乐与小乔同框，阿乐右手稳稳端着杯子，画面定格\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "ugc30",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角面对镜头，背景是略显杂乱的厨房台面，镜头轻微晃动模拟手持感。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头推近至杯身特写，清晰展示透明杯身、蓝盖白底及正面唯一的按钮，店员食指按下按钮一次。\",\n    \"A1\": \"透明杯身、蓝盖白底、单个按钮\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域。\",\n    \"A1\": \"查看商品页\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n\"S01\": \"厨房店员手持便携搅拌杯以自拍视角面对镜头，背景是略显杂乱的台面，镜头轻微晃动模拟手持感。\",\n\"S02\": \"镜头推近至杯身特写，清晰展示透明杯身、蓝盖白底及正面唯一的按钮，店员食指按下按钮一次。\",\n\"S03\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域。\",\n\"S04\": \"镜头保持正面全景，店员手持搅拌杯展示使用后的状态，目光看向镜头方向。\",\n\"S05\": \"镜头保持正面全景，画面右侧空白区域保持静止，店员手指指向该区域示意查看商品页。\",\n\"S06\": \"镜头保持正面全景，画面定格在商品正面，店员保持指向姿态，右侧空白区域清晰可见。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "ugc30",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"透明杯身、蓝盖白底、单个按钮。\",\n    \"A2\": \"\"\n  },\n  \"B3\": {\n    \"action\": \"镜头切回商品正面全景，画面下方预留点击区域，店员手指指向屏幕下方。\",\n    \"A1\": \"查看商品页。\",\n    \"A2\": \"\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n  \"S02\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n  \"S03\": \"镜头切回商品正面全景，画面下方预留点击区域，店员手指指向屏幕下方。\",\n  \"S04\": \"镜头缓慢拉远，定格展示商品正面全景及下方点击区域。\",\n  \"S05\": \"画面保持静止，商品正面全景清晰可见，下方点击区域高亮。\",\n  \"S06\": \"画面完全静止，仅保留商品正面全景及下方点击区域。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "ugc60",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤杂乱的桌面，背景可见堆叠的碗碟和调料瓶，镜头轻微晃动模拟真实手持感。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"桌面太挤了，根本没法下厨。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头推近至杯身正面特写，清晰展示透明杯体、蓝盖白底配色及正面唯一的按钮，店员食指按下按钮，杯身轻微震动。\",\n    \"A1\": \"透明杯身，一眼就能看清里面。\",\n    \"A2\": \"蓝盖白底，设计很清爽。\",\n    \"A3\": \"看这里，只有一个按钮，操作特别简单。\",\n    \"A4\": \"按一次就能启动，不用找复杂的开关。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域，背景虚化突出商品主体。\",\n    \"A1\": \"想试试吗？\",\n    \"A2\": \"点击这里查看商品页。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持透明杯身蓝盖白底的便携搅拌杯，以自拍视角展示拥挤杂乱的桌面，背景堆叠着碗碟和调料瓶，镜头轻微晃动模拟真实手持感。\",\n  \"S02\": \"镜头推近至杯身正面特写，清晰展示透明杯体、蓝盖白底配色及正面唯一的按钮，店员食指按下按钮，杯身轻微震动。\",\n  \"S03\": \"镜头拉回至商品正面全景，画面右侧留出空白区域，店员手指指向该区域，背景虚化突出商品主体。\",\n  \"S04\": \"镜头缓慢横移扫过桌面，展示搅拌杯在拥挤环境中的紧凑体积，背景虚化，光线均匀照亮杯身正面。\",\n  \"S05\": \"镜头固定于杯身正面，店员将搅拌杯平稳放置在桌面中央，周围碗碟保持原状，画面清晰展示杯体与桌面的比例关系。\",\n  \"S06\": \"镜头从杯身正面特写缓慢拉远，店员双手拿起搅拌杯展示正面，背景中的碗碟和调料瓶逐渐清晰，光线柔和。\",\n  \"S07\": \"镜头固定于杯身正面，店员将搅拌杯平稳放置在桌面中央，周围碗碟保持原状，画面清晰展示杯体与桌面的比例关系。\",\n  \"S08\": \"镜头缓慢横移扫过桌面，展示搅拌杯在拥挤环境中的紧凑体积，背景虚化，光线均匀照亮杯身正面。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "ugc60",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景杂乱。\",\n    \"A1\": \"桌面太挤了，根本放不下东西。\",\n    \"A2\": \"别急，我有个实际用法，演示给你看。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品正面特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"看这杯身，透明设计，一眼就能看清里面。\",\n    \"A2\": \"盖子是蓝色的，杯底是白色的，配色很清爽。\",\n    \"A3\": \"操作特别简单，正面只有一个按钮。\",\n    \"A4\": \"按一下就能启动，不用找复杂的开关。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回商品正面全景，画面下方留出明显空白区域，引导点击。\",\n    \"A1\": \"想看看具体怎么用？\",\n    \"A2\": \"直接去商品页查看吧。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤杂乱的桌面背景。\",\n  \"S02\": \"店员将杯子移入画面中心，准备进行演示。\",\n  \"S03\": \"镜头切换至商品正面特写，展示透明杯身内部结构。\",\n  \"S04\": \"特写镜头聚焦蓝盖白底配色，店员食指按下正面唯一按钮。\",\n  \"S05\": \"镜头拉远展示商品与周围物品的比例，强调正面单按钮设计。\",\n  \"S06\": \"镜头保持正面视角，展示按钮按下后的启动状态。\",\n  \"S07\": \"镜头拉回商品正面全景，画面下方留出明显空白区域。\",\n  \"S08\": \"画面定格在商品正面全景，下方空白处引导点击商品页。\"\n}",
+          "ms": 0,
+          "replayed": true
+        }
+      ]
+    },
+    {
+      "key": "ugc90",
+      "skill": "cinema",
+      "sha": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持自拍杆，镜头对准自己身后的杂乱桌面，背景可见堆叠的碗碟和调料瓶，画面略显拥挤。店员眉头微皱，随后看向镜头，表情诚恳。\",\n    \"A1\": \"这里有个实际用法，我演示给你看。\",\n    \"A2\": \"桌面太挤了，根本没法下厨。\",\n    \"A3\": \"别急，看我怎么把空间腾出来。\",\n    \"A4\": \"只要选对工具，混乱也能变整洁。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品特写，透明杯身清晰可见内部结构，蓝盖白底配色鲜明，手指按下正面唯一的按钮，杯身微微震动。\",\n    \"A1\": \"透明杯身，一眼看清搅拌状态。\",\n    \"A2\": \"蓝盖白底，干净清爽不占视线。\",\n    \"A3\": \"注意看，正面只有一个按钮。\",\n    \"A4\": \"单手一按，启动就是这么简单。\",\n    \"A5\": \"尺寸刚好，放在台面不突兀。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头拉回商品正面全景，画面右侧留出空白区域，店员手指指向该空白处，做出邀请点击的手势。\",\n    \"A1\": \"喜欢这种简约设计吗？\",\n    \"A2\": \"点击下方链接，查看详情。\",\n    \"A3\": \"查看商品页，把整洁带回家。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持自拍杆，镜头对准身后堆叠碗碟与调料瓶的杂乱桌面，眉头微皱后诚恳看向镜头。\",\n  \"S02\": \"镜头推近至拥挤桌面特写，展示碗碟与调料瓶占据空间的压迫感，店员手指指向杂乱区域。\",\n  \"S03\": \"店员手持自拍杆后退，将身后杂乱桌面完整纳入画面，随后将透明杯身平稳放置在桌面中央。\",\n  \"S04\": \"镜头切换至商品正面特写，清晰展示透明杯身内部结构、蓝盖白底配色及正面唯一按钮。\",\n  \"S05\": \"店员食指按下正面按钮，杯身微微震动，镜头保持固定捕捉启动瞬间。\",\n  \"S06\": \"镜头拉远至中景，展示商品与周围杂乱物品的比例关系，体现尺寸刚好不突兀。\",\n  \"S07\": \"镜头切回商品正面全景，画面右侧留出空白区域，店员手指指向该空白处做出邀请手势。\",\n  \"S08\": \"镜头定格在商品正面全景，店员保持指向手势，画面右侧空白区域清晰可见。\",\n  \"S09\": \"画面右侧出现商品页入口示意，店员手指指向入口，随后镜头缓慢拉远结束。\",\n  \"S10\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\",\n  \"S11\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\",\n  \"S12\": \"镜头定格在商品正面全景，画面右侧保留空白区域，店员保持指向入口的手势。\"\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持自拍杆，镜头对准身后堆叠的碗碟与调料瓶，眉头微皱后诚恳看向镜头。\",\n  \"S02\": \"镜头推近杂乱桌面，特写拥挤的台面空间，强调下厨受阻的困境。\",\n  \"S03\": \"店员侧身展示桌面全景，手指向被杂物占据的角落，示意空间不足。\",\n  \"S04\": \"店员将透明杯身蓝盖白底的便携搅拌杯平稳置于桌面中央，画面瞬间开阔。\",\n  \"S05\": \"镜头切至杯身正面特写，清晰展示透明杯身内部结构与蓝白配色。\",\n  \"S06\": \"食指按下杯身正面唯一按钮，杯身随即产生轻微震动，动作干脆利落。\",\n  \"S07\": \"镜头拉远至中景，展示搅拌杯与周围物品的比例，凸显其小巧不突兀。\",\n  \"S08\": \"店员单手轻松持握搅拌杯，展示启动后的便捷操作与稳固手感。\",\n  \"S09\": \"镜头环绕商品半圈，展示整洁的台面状态，回应开头的拥挤问题。\",\n  \"S10\": \"画面右侧留出空白区域，店员手指指向该处，做出邀请点击的手势。\",\n  \"S11\": \"画面定格在商品正面全景，右侧空白处清晰可见，等待用户点击。\",\n  \"S12\": \"画面保持静止，商品与邀请手势持续展示，引导用户查看详情。\"\n}",
+          "ms": 16262
+        }
+      ]
+    },
+    {
+      "key": "ugc90",
+      "skill": "sales",
+      "sha": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "calls": [
+        {
+          "response": "{\n  \"B1\": {\n    \"action\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n    \"A1\": \"桌面太挤了，根本放不下搅拌杯。\",\n    \"A2\": \"别急，我有个实际用法演示给你看。\",\n    \"A3\": \"看好了，这就是解决拥挤的关键。\",\n    \"A4\": \"只要这一个动作，桌面瞬间清爽。\"\n  },\n  \"B2\": {\n    \"action\": \"镜头切换至商品近景特写，店员食指按下正面唯一按钮，展示透明杯身与蓝盖白底细节。\",\n    \"A1\": \"透明杯身，蓝盖白底，设计很清爽。\",\n    \"A2\": \"注意看，正面只有一个按钮。\",\n    \"A3\": \"操作非常简单，按一下就能启动。\",\n    \"A4\": \"不用找开关，也不用复杂设置。\",\n    \"A5\": \"这就是最直接的搅拌体验。\"\n  },\n  \"B3\": {\n    \"action\": \"镜头切回商品正面全景，画面下方留出明显空白区域，引导点击。\",\n    \"A1\": \"想体验这种清爽的搅拌杯吗？\",\n    \"A2\": \"点击下方链接，查看商品页详情。\",\n    \"A3\": \"让桌面从此不再拥挤。\"\n  }\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，以自拍视角展示拥挤的桌面，背景可见杂乱厨具。\",\n  \"S02\": \"镜头推近，店员将搅拌杯置于杂乱桌面中央，手指指向杯身。\",\n  \"S03\": \"店员手持搅拌杯，正面展示透明杯身与蓝盖白底设计，背景虚化。\",\n  \"S04\": \"店员食指按下正面唯一按钮，展示按压动作与启动瞬间。\",\n  \"S05\": \"镜头拉远，展示搅拌杯在桌面上的完整比例，周围物品清晰可见。\",\n  \"S06\": \"店员手持搅拌杯，展示使用后的清爽桌面效果，背景杂乱厨具减少。\",\n  \"S07\": \"画面下方出现引导点击的空白区域，店员手指指向该区域。\",\n  \"S08\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S09\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S10\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S11\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\",\n  \"S12\": \"商品正面全景定格，画面下方保留明显空白区域，无其他干扰元素。\"\n}",
+          "ms": 0,
+          "replayed": true
+        },
+        {
+          "response": "{\n  \"S01\": \"厨房店员手持便携搅拌杯，自拍视角展示拥挤杂乱的桌面背景。\",\n  \"S02\": \"镜头推近，店员手指指向桌面空隙，示意无法放置搅拌杯的位置。\",\n  \"S03\": \"店员将搅拌杯放入桌面，展示其占据空间后的拥挤状态。\",\n  \"S04\": \"店员单手拿起搅拌杯，展示正面透明杯身与蓝盖白底设计。\",\n  \"S05\": \"特写镜头，店员食指按下正面唯一按钮，展示启动瞬间。\",\n  \"S06\": \"镜头拉远，展示搅拌杯在桌面上独立运作，周围空间变空旷。\",\n  \"S07\": \"店员手持搅拌杯展示搅拌后的状态，背景为清爽的桌面。\",\n  \"S08\": \"店员将搅拌杯平稳放置在桌面一角，展示节省空间的效果。\",\n  \"S09\": \"镜头缓慢平移，展示桌面剩余空间，对比之前的拥挤。\",\n  \"S10\": \"画面定格在摆放整齐的桌面与搅拌杯正面全景。\",\n  \"S11\": \"画面定格，下方出现引导点击的空白区域示意。\",\n  \"S12\": \"画面定格，保留商品正面清晰展示，等待点击。\"\n}",
+          "ms": 13855
+        }
+      ]
+    }
+  ]
+}

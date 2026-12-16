@@ -9,10 +9,10 @@ export const categories = {
 } as const;
 
 export const formats = {
-  ugc: { label: "UGC 体验", direction: "Handheld creator demo. Open on a concrete need, show real use and close with a soft Shop CTA. Present as a demonstration without invented customer testimony." },
+  ugc: { label: "达人商品体验", direction: "Handheld creator demo. Open on a concrete need, show real use and close with a soft Shop CTA. Present as a demonstration without invented customer testimony." },
   remake: { label: "参考广告改编", direction: "Use the reference video for pacing, framing and shot transitions only. Rebuild with original visuals and dialogue. Do not copy identities, logos or music." },
-  drama: { label: "短剧", direction: "Use an original character, a visual conflict, escalation and a payoff. Keep wardrobe and location consistent. Let the real product play a functional role in the resolution." },
-  skit: { label: "情景段子", direction: "One setup, one comic reversal and one clear product reveal. Keep dialogue short and let the physical demo carry the joke." },
+  drama: { label: "剧情带货短片", direction: "Use an original character, a visual conflict, escalation and a payoff. Keep wardrobe and location consistent. Let the real product play a functional role in the resolution." },
+  skit: { label: "双人趣味广告", direction: "One setup, one comic reversal and one clear product reveal. Keep dialogue short and let the physical demo carry the joke." },
 } as const;
 
 export const roles = {
@@ -33,15 +33,26 @@ export function isClipAsset(role: Role) {
 }
 export type Account = {
   id: string; name: string; category: Category; market: string; language: string; voice: string; cap: number;
-  profile?: { positioning: string; presenter: string; style: string; strategy: string; seconds: number; presenterAssetId?: string; jobCap?: number };
+  profile?: { positioning: string; presenter: string; style: string; strategy: string; seconds: number; presenterAssetId?: string; jobCap?: number; capFen?: number; jobCapFen?: number };
 };
 export type Dossier = {
   id: string; sku: string; name: string; category: Category; audience: string;
   facts: string; claims: string; evidence: string; guardrails: string;
 };
+export const productPhotoBytes = 32 * 1024 * 1024;
+export const productPhotoCount = 8;
+
 export type Asset = {
+  persona?: string | null;
+  imageKind?: "main" | "scene" | null;
   id: string; name: string; role: Role; skuId: string | null; extension: string; mime: string; duration?: number; audio?: boolean; tag?: AssetTag;
 };
+
+export function assetLabel(asset: Asset) {
+  if (asset.imageKind === "main") return "已审核主图";
+  if (asset.imageKind === "scene") return "已审核场景图";
+  return roles[asset.role];
+}
 
 export function compilePrompt(account: Account, dossier: Dossier, format: Format, assets: Asset[], duration: number, variant: number) {
   if (account.category !== dossier.category) throw new Error("账号与商品品类必须一致");

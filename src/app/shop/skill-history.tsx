@@ -5,7 +5,10 @@ import type { SkillRun } from "@/lib/commerce/skill-history";
 import styles from "./workbench.module.css";
 
 const labels: Record<string, string> = {
-  "brief.route": "判断玩法", "brief.clarify": "补齐创作资料", "creative.concepts": "创意提案",
+  "director.script": "模型写脚本", "director.board": "模型排分镜",
+  "story.rewrite": "模型画面返工", "story.repair": "剧情核对和文字返工",
+  "brief.preferences": "核对创作偏好", "brief.amend": "修订资料和素材", "brief.route": "判断玩法", "brief.clarify": "补齐创作资料", "creative.concepts": "创意提案",
+  "vision.inspect": "视觉质检（模拟）", "vision.repair": "逐镜返工（模拟）",
   "shot.clarify": "追问镜头调整方向", "shot.revise": "生成或确认逐镜修改",
 };
 

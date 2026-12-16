@@ -1,0 +1,968 @@
+[
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "remake30",
+      "fixtureHash": "c52c5f3c177974f008789899d945df85691ca61a65e6f5f452fcc2ed1a50bfc3",
+      "inputHash": "9c7d1b217ffbe19beedf8f8f7e059c0d835735cea8664c32031224872dc58db9",
+      "messageHash": "089784b89e20de867453291a3528fa9e3c77cbc42f58d301966f86e9f1ea16a8",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "field": "画面",
+        "phrase": "多种运镜",
+        "reason": "一镜仅支持一种运镜，请保留一个运镜或拆镜",
+        "blocking": true
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "before": "镜头推近米色针织衫正面，罗纹袖口清晰可见，随后拉远展示完整轮廓。",
+        "after": "镜头缓慢推近米色针织衫正面，清晰展示圆领与罗纹袖口细节。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S1\":\"镜头缓慢推近米色针织衫正面，清晰展示圆领与罗纹袖口细节。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "remake60",
+      "fixtureHash": "0eb34a1737fd2d5850abba09f4763890a4d413d647f978a50603c7e1f486e2f9",
+      "inputHash": "cd2338601f10c4567109d275036d1dcddbab337144d00eec22d6c099a24bed05",
+      "messageHash": "e121f2cb224681f26e7d544c5c1514a532fcd09d06f3d9b1472f7d329b835afd",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "field": "画面",
+        "phrase": "多种运镜",
+        "reason": "一镜仅支持一种运镜，请保留一个运镜或拆镜",
+        "blocking": true
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "before": "镜头推近米色针织衫正面，罗纹袖口清晰可见，随后拉远展示整体轮廓。",
+        "after": "镜头缓慢推近米色针织衫正面，清晰呈现圆领与罗纹袖口细节。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S1\":\"镜头缓慢推近米色针织衫正面，清晰呈现圆领与罗纹袖口细节。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "remake90",
+      "fixtureHash": "e546188d558ff0b72a61d2eb3356714050ad387856732aa677e97ed6684b3c4d",
+      "inputHash": "e8189e51f909065f9cd617b77780eb67430c69651718ae45348e21c3b51d09df",
+      "messageHash": "005b26bcd4e59459b9a50ed620bcbc678881ffb21f465d83d7523bb4aefa01da",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 6,
+        "field": "画面",
+        "phrase": "转身展示背部",
+        "reason": "档案只核准正面",
+        "blocking": true,
+        "replacement": "展示正面细节"
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 6,
+        "before": "模特转身展示背部，镜头跟随旋转，确认无背面绣花且剪裁合身。",
+        "after": "模特保持正面站立姿态，镜头聚焦于针织衫平整的前襟与整体垂坠感。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S7\":\"模特保持正面站立姿态，镜头聚焦于针织衫平整的前襟与整体垂坠感。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "skit30",
+      "fixtureHash": "b1f45a08a62fc53bc1a9765b792237ae084e26fb0967f3d61c41ba1c991bcb40",
+      "inputHash": "34375372c364dc3f47d1e412880aca2e6818dad8c815d41baf7cf3cb51af70ca",
+      "messageHash": "751035bb9e91f2d494db7452a144b91ea7d3b58ee2f633ad1753cc9e566f9d9e",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 1,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S2\":\"特写小乔右手，她正握着同款早餐杯，阿乐视线聚焦于此，画面留白制造悬念。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      },
+      {
+        "raw": "{\"S2\":\"特写小乔右手，她正握着同款早餐杯，阿乐视线聚焦于此，画面留白制造悬念。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 1,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "skit60",
+      "fixtureHash": "b3b27a1400a876ee6378d7a87303efa2b5190dba2d6d1996369bbc7702c5439b",
+      "inputHash": "ea1efb1b5f0622785614558eff689741092b0d21816b7f13e1c6fbed9e9960f9",
+      "messageHash": "1003faeb41f03d837366244dd57117063145f05acbf663f9155e50c67562fd61",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S5\":\"特写小乔右手稳稳握住已打开的早餐杯，阿乐目光聚焦于杯身与手部接触点。\"}",
+        "problem": "第5处仍有“小乔”。第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子"
+      },
+      {
+        "raw": "{\"S5\":\"特写小乔右手紧握已打开的早餐杯，阿乐在旁注视，镜头聚焦杯身与手部接触点。\"}",
+        "problem": "第5处仍有“小乔”。第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "skit90",
+      "fixtureHash": "9671b66c93d5affbccf5c2ca25d2d04f3b1d675a926c7d33446e884af8d5f9a8",
+      "inputHash": "d92f72f4b1dd8a4f462ed5a76cbf96cafc2cb7c757bdafc633cd8e35eef24492",
+      "messageHash": "17769b848a90e43bb1692f1c58b5de8eafeb8a747750f1e32ff6ef0e5f8245df",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 2 镜由小乔持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 7,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 2 镜由小乔持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 8,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 8 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 10 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S5\":\"小乔右手掌心向上摊开，展示空无一物的状态。\",\"S8\":\"阿乐收回手指，两人同时看向小乔手中重新出现的白色早餐杯。\",\"S9\":\"近景特写，阿乐拿起杯子展示，清晰呈现白色杯身与蓝色弧形杯柄细节。\",\"S12\":\"中景双人同框，两人相视而笑，小乔手中稳稳握着早餐杯。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      },
+      {
+        "raw": "{\"S5\":\"小乔右手掌心向上摊开，展示空无一物的状态。\",\"S8\":\"阿乐收回手指，两人同时看向小乔手中重新出现的白色早餐杯。\",\"S9\":\"近景特写，阿乐拿起杯子展示，清晰呈现白色杯身与蓝色弧形杯柄细节。\",\"S12\":\"中景双人同框，两人相视而笑，小乔手中稳稳握着早餐杯。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 2 镜由小乔持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 7,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 2 镜由小乔持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 8,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 8 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 10 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "remake30",
+      "fixtureHash": "b4fbe2134246f4e00ec935e001ac981d09b03448f16bc9d6afbc9b0142390277",
+      "inputHash": "9c7d1b217ffbe19beedf8f8f7e059c0d835735cea8664c32031224872dc58db9",
+      "messageHash": "911df9a21ac5e1d27fc7ac111f2b6429810700890878727f68b1a5d1eea7106e",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "field": "画面",
+        "phrase": "presenter2",
+        "reason": "画面混入素材编号，请改为具体人物或物品",
+        "blocking": true,
+        "replacement": "出镜人"
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "before": "镜头由近及远拉出，展示 presenter2 手持针织衫正面",
+        "after": "出镜人手持米色针织衫正面，镜头由近及远拉出展示整体。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S1\":\"出镜人手持米色针织衫正面，镜头由近及远拉出展示整体。\",\"S2\":\"镜头推近至针织衫正面，展示整体版型。\",\"S3\":\"特写镜头展示针织衫米色圆领细节。\",\"S4\":\"特写镜头展示针织衫罗纹袖口细节。\",\"S5\":\"镜头拉回至针织衫正面完整轮廓。\",\"S6\":\"镜头正面定格展示针织衫正面。\"}",
+        "problem": "只按目标编号给出改稿"
+      },
+      {
+        "raw": "{\"S1\":\"出镜人手持米色针织衫正面，镜头由近及远拉出展示整体。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "remake60",
+      "fixtureHash": "789f3cfdac58b7eccc1825596b5a5c255ed05ccaec844cfb595a272678bdb1ca",
+      "inputHash": "cd2338601f10c4567109d275036d1dcddbab337144d00eec22d6c099a24bed05",
+      "messageHash": "ca2a53b120f9f74a1639a32610af1671337f448cd040eb91364aefef4b65196f",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "field": "画面",
+        "phrase": "presenter2",
+        "reason": "画面混入素材编号，请改为具体人物或物品",
+        "blocking": true,
+        "replacement": "出镜人"
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "before": "镜头由近及远拉开，展示 presenter2 手持针织衫正面",
+        "after": "出镜人手持米色针织衫正面，镜头由近及远拉开展示全貌。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S1\":\"出镜人手持米色针织衫正面，镜头由近及远拉开展示全貌。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "remake90",
+      "fixtureHash": "c004de81feb3ee1a22cf6361e9e7e81ec5775dcaa7fb0a81cba37ac3c56b6bb0",
+      "inputHash": "e8189e51f909065f9cd617b77780eb67430c69651718ae45348e21c3b51d09df",
+      "messageHash": "1c7b4c4710750885acf4776fbc0a6dafd0c5e8fd87b908af45ca8476bfea706c",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "field": "画面",
+        "phrase": "presenter2",
+        "reason": "画面混入素材编号，请改为具体人物或物品",
+        "blocking": true,
+        "replacement": "出镜人"
+      },
+      {
+        "place": "分镜",
+        "index": 9,
+        "field": "画面",
+        "phrase": "镜头保持正面定格，展示商品完整外观",
+        "reason": "与上一镜画面相同，合计 16 秒，请核对是否有意停留",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 10,
+        "field": "画面",
+        "phrase": "镜头保持正面定格，展示商品完整外观",
+        "reason": "与上一镜画面相同，合计 18 秒，请核对是否有意停留",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "镜头保持正面定格，展示商品完整外观",
+        "reason": "与上一镜画面相同，合计 18 秒，请核对是否有意停留",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 0,
+        "before": "镜头由近及远拉出，展示 presenter2 手持针织衫正面",
+        "after": "出镜人手持米色针织衫正面，镜头由近及远拉出展示商品全貌。"
+      },
+      {
+        "place": "分镜",
+        "index": 9,
+        "before": "镜头保持正面定格，展示商品完整外观",
+        "after": "出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。"
+      },
+      {
+        "place": "分镜",
+        "index": 10,
+        "before": "镜头保持正面定格，展示商品完整外观",
+        "after": "出镜人手指指向针织衫领口，镜头保持正面定格展示商品完整外观。"
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "before": "镜头保持正面定格，展示商品完整外观",
+        "after": "出镜人双手自然垂放于身侧，镜头保持正面定格展示商品完整外观。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S1\":\"出镜人手持米色针织衫正面，镜头由近及远拉出展示全貌。\",\"S10\":\"出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。\",\"S11\":\"出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。\",\"S12\":\"出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。\"}",
+        "problem": "第11处仍有“出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。”。与上一镜画面相同，合计 18 秒，请核对是否有意停留"
+      },
+      {
+        "raw": "{\"S1\":\"出镜人手持米色针织衫正面，镜头由近及远拉出展示商品全貌。\",\"S10\":\"出镜人手持米色针织衫正面，镜头保持正面定格展示商品完整外观。\",\"S11\":\"出镜人手指指向针织衫领口，镜头保持正面定格展示商品完整外观。\",\"S12\":\"出镜人双手自然垂放于身侧，镜头保持正面定格展示商品完整外观。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "drama30",
+      "fixtureHash": "d92c7b8a79bb054ecdb67d6f54fa2130411641b87c113041b3895105629b56ca",
+      "inputHash": "3e921696afa13af4f2e30f652cc335564a8836d1ee7cf4b99b6b647febbb20d8",
+      "messageHash": "27d225276a0b85358cfc0d9ea72d32a8cfd10f010da02cb61557ec9176d6284e",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "倾倒",
+        "reason": "脚本有开盖动作，分镜未交代开盖，请核对是否省略了步骤",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 4,
+        "before": "主人将冷萃浓缩液倒入冰杯，液体呈深褐色。",
+        "after": "主人将已打开的深棕瓶倾斜，深褐色冷萃液缓缓流入冰杯。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S5\":\"主人将已打开的深棕瓶倾斜，向右侧冰杯中倾倒深褐色冷萃浓缩液。\"}",
+        "problem": "第5处仍有“倾倒”。脚本有开盖动作，分镜未交代开盖，请核对是否省略了步骤"
+      },
+      {
+        "raw": "{\"S5\":\"主人将已打开的深棕瓶倾斜，深褐色冷萃液缓缓流入冰杯。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "current",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "skit90",
+      "fixtureHash": "9870f8f86fcbc5e59ce0ec0876f1baeb05f148393fe33e85a23c909471aad982",
+      "inputHash": "d92f72f4b1dd8a4f462ed5a76cbf96cafc2cb7c757bdafc633cd8e35eef24492",
+      "messageHash": "d990132d8e63d17a8e105a31476b740c085b1f1af3ac2fbfda8c4c4fa9818461",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 5,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 5 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 11 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S6\":\"小乔指着阿乐右手上的杯子，反问那是谁的。\",\"S12\":\"两人同框，阿乐手持杯子，小乔微笑回应。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      },
+      {
+        "raw": "{\"S6\":\"小乔指向阿乐右手，阿乐低头注视自己手中已握稳的早餐杯。\",\"S12\":\"阿乐双手捧着早餐杯，小乔站在身旁微笑回应。\"}",
+        "review": "{\"pass\":false,\"reason\":\"S6 台词‘你右手上那只是谁的’与画面‘阿乐手中已握稳’矛盾，且 S12 未交代杯子如何从阿乐手中转移给小乔。\"}",
+        "problem": "S6 台词‘你右手上那只是谁的’与画面‘阿乐手中已握稳’矛盾，且 S12 未交代杯子如何从阿乐手中转移给小乔。"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 5,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 5 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 11 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "drama90",
+      "fixtureHash": "696133af5df8abaf2699eec4342633ee57200cbfecd86dd3fc879e3d3cb24141",
+      "inputHash": "c9274716acb68e49f6df9ea54d4759cc6b16a2938923abe43c894e7fddb0e3b0",
+      "messageHash": "51eb9f2785e9de2692dc3208c09e8c71acc5ebae3b114a45e5ea13b1082c9cdb",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "热气",
+        "reason": "前文为冰饮，请核对是否混入热饮画面",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 11,
+        "before": "主人微笑看向镜头，手中冰咖啡热气升腾，完成制作与招待动作。",
+        "after": "主人手持无热气的冰咖啡，微笑看向镜头，深棕瓶与冰杯并置展示成品。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S12\":\"主人手持无热气的冰咖啡，微笑看向镜头，深棕瓶与冰杯并置展示成品。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "1dc63450517a16c458859cbfed2958763891dafc92222b41307c8feb003161b5",
+      "case": "skit90",
+      "fixtureHash": "9671b66c93d5affbccf5c2ca25d2d04f3b1d675a926c7d33446e884af8d5f9a8",
+      "inputHash": "d92f72f4b1dd8a4f462ed5a76cbf96cafc2cb7c757bdafc633cd8e35eef24492",
+      "messageHash": "4a6adda39571b53fb7eee5954d4edb600ce5e1c076cc1bea6559ee3326e92a0e",
+      "stage": "story",
+      "version": "bbd4ebab2276b33091f8a4164594f7c6b725a5532c1e3071845f69257f7b0e83"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 2,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 1 镜由阿乐持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 11 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S3\":\"小乔缓缓抬起右手，掌心向上展示空无一物的状态，阿乐眼神紧盯着她的手部动作。\",\"S5\":\"阿乐与小乔同框，阿乐指着小乔手中的杯子，小乔将杯子举至胸前展示真实尺寸。\",\"S12\":\"小乔将杯子凑近镜头，清晰展示白色杯身与蓝色弧形杯柄细节，阿乐在旁注视。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      },
+      {
+        "raw": "{\"S3\":\"小乔缓缓抬起右手，掌心向上展示空无一物的状态，阿乐眼神紧盯着她的手部动作。\",\"S5\":\"阿乐与小乔同框，阿乐指着小乔手中的杯子，小乔将杯子举至胸前展示真实尺寸。\",\"S12\":\"小乔将杯子凑近镜头，清晰展示白色杯身与蓝色弧形杯柄细节，阿乐在旁注视。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 2,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 1 镜由阿乐持杯，请检查杯子是否凭空消失或出现",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 1 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "小乔",
+        "reason": "第 11 镜由阿乐持杯，本镜变为小乔，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "ugc90",
+      "fixtureHash": "27959abb94d3cbf63d10b39bbf0d0998497edb1e36086789ef4e6b3489a51f54",
+      "inputHash": "75b77c756b4e4089756c3c6d11591af3eb03f6887ceb2dbc72cac730ed873d64",
+      "messageHash": "1407a07adbecd592a72743cda04c004b2257258a8a8b102618ab3e0b60f941ab",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "画面保持静止引导用户查看商品页",
+        "reason": "与上一镜画面相同，合计 16 秒，请核对是否有意停留",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 11,
+        "before": "画面保持静止引导用户查看商品页",
+        "after": "画面定格在搅拌杯实物并留出点击位置，引导用户查看商品页。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S12\":\"画面定格在搅拌杯实物并留出点击位置，引导用户查看商品页。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "remake90",
+      "fixtureHash": "6bc80abc0d14cb31714589ec925dbcdebe8fb9fc434665ca905e7cc7234c76ff",
+      "inputHash": "d0fb745f882633677ba7474927671f4ea6f34b48708ba59bb7a08c4a935565c2",
+      "messageHash": "ef6726e8267332740818d1bbbc84b26b795898e91fd5ef237dac76ba811a594c",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 10,
+        "field": "画面",
+        "phrase": "画面定格，展示针织衫正面全貌",
+        "reason": "与上一镜画面相同，合计 18 秒，请核对是否有意停留",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "field": "画面",
+        "phrase": "画面定格，展示针织衫正面全貌",
+        "reason": "与上一镜画面相同，合计 18 秒，请核对是否有意停留",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 10,
+        "before": "画面定格，展示针织衫正面全貌",
+        "after": "模特双手持衣展示米色针织衫正面全貌，镜头保持静止以呈现完整版型。"
+      },
+      {
+        "place": "分镜",
+        "index": 11,
+        "before": "画面定格，展示针织衫正面全貌",
+        "after": "模特双手持衣展示米色针织衫正面全貌，画面定格等待转化。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S11\":\"模特手持米色针织衫正面定格，镜头保持静止展示全貌。\",\"S12\":\"模特手持米色针织衫正面定格，镜头保持静止展示全貌。\"}",
+        "problem": "第12处仍有“模特手持米色针织衫正面定格，镜头保持静止展示全貌。”。与上一镜画面相同，合计 18 秒，请核对是否有意停留"
+      },
+      {
+        "raw": "{\"S11\":\"模特双手持衣展示米色针织衫正面全貌，镜头保持静止以呈现完整版型。\",\"S12\":\"模特双手持衣展示米色针织衫正面全貌，画面定格等待转化。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "drama60",
+      "fixtureHash": "9e9694f5d7334efffcf055f74bd38f9e5cf3c4aace0e5051062cf4d97dab9264",
+      "inputHash": "b8abe7168dcf0cb09e3542ac54a508ec28d2f51f9d492e6080cb5c8f89ce6de2",
+      "messageHash": "cc3b540f4f99b859436c2ffdf68ca4e72df5bcddd58da681e3d4fe6ff85d50a9",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 6,
+        "field": "画面",
+        "phrase": "主人将冷萃倒入冰杯，液体注入瞬间。",
+        "reason": "与上一镜画面相同，合计 16 秒，请核对是否有意停留",
+        "blocking": false
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 6,
+        "before": "主人将冷萃倒入冰杯，液体注入瞬间。",
+        "after": "主人手持装有冷萃的冰杯，展示杯中已注满的深褐色液体。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S7\":\"主人将冷萃倒入冰杯，液体注入瞬间。\"}",
+        "problem": "请按编号完整改写每一处画面"
+      },
+      {
+        "raw": "{\"S7\":\"主人手持装有冷萃的冰杯，展示杯中已注满的深褐色液体。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "drama90",
+      "fixtureHash": "7cf0e038720d4bdb4566c3faa78af5fd2eb7950e45826dc5e1ace41835f5ffde",
+      "inputHash": "c9274716acb68e49f6df9ea54d4759cc6b16a2938923abe43c894e7fddb0e3b0",
+      "messageHash": "3cbbeab92644616fab18ce03d9dcb4d2c31cd242cceb30e4cfd46cc5a35fea66",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 3,
+        "field": "画面",
+        "phrase": "旋盖对准瓶口",
+        "reason": "第 2 镜已经打开，请延续开盖后的状态，保持盖子原位",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 3,
+        "field": "画面",
+        "phrase": "准备开启",
+        "reason": "第 2 镜已经打开，请延续开盖后的状态，保持盖子原位",
+        "blocking": false
+      },
+      {
+        "place": "分镜",
+        "index": 4,
+        "field": "画面",
+        "phrase": "用力旋开瓶盖",
+        "reason": "第 2 镜已开盖，请保持开盖状态，改为动作结果或下一步准备，不要盖回",
+        "blocking": true,
+        "replacement": "展示已打开的瓶口"
+      }
+    ],
+    "edits": [
+      {
+        "place": "分镜",
+        "index": 3,
+        "before": "主人将黑色旋盖对准瓶口，准备开启。",
+        "after": "主人手持已开盖的冷萃浓缩液，镜头对准瓶口与白色标签，瓶盖静置右侧杯旁。"
+      },
+      {
+        "place": "分镜",
+        "index": 4,
+        "before": "主人用力旋开瓶盖，特写展示黑色旋盖细节。",
+        "after": "主人将开盖的冷萃浓缩液倾斜，准备向冰杯中倾倒深褐色液体。"
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S4\":\"主人手持已开盖的冷萃浓缩液，镜头对准瓶口与白色标签，瓶盖静置右侧杯旁。\",\"S5\":\"主人将开盖的冷萃浓缩液倾斜，准备向冰杯中倾倒深褐色液体。\"}",
+        "review": "{\"pass\":true,\"reason\":\"\"}"
+      }
+    ],
+    "remaining": [],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "skit30",
+      "fixtureHash": "76dad44520247e34e8fe0c63685d85e642904fb42e7f53857cc31ef5558ed64e",
+      "inputHash": "34375372c364dc3f47d1e412880aca2e6818dad8c815d41baf7cf3cb51af70ca",
+      "messageHash": "5f9c91156b89b9607d366c05598d82d66d5af74a2f7dee03f7c046984c83de8a",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 2,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 2 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S3\":\"镜头特写阿乐右手，他正握着白色杯身、蓝色弧形杯柄的早餐杯，小乔在一旁惊讶地指着杯子。\"}",
+        "problem": "第3处仍有“阿乐”。第 2 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子"
+      },
+      {
+        "raw": "{\"S3\":\"镜头特写阿乐右手，他正握着白色杯身、蓝色弧形杯柄的早餐杯，小乔在一旁惊讶地指着杯子。\"}",
+        "problem": "第3处仍有“阿乐”。第 2 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 2,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 2 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  },
+  {
+    "group": "previous",
+    "job": {
+      "bodyHash": "7f108e8d25533208e90b5fbb5b5b5d9a7800481f0a41424dcfcf531b80d65320",
+      "case": "skit90",
+      "fixtureHash": "9870f8f86fcbc5e59ce0ec0876f1baeb05f148393fe33e85a23c909471aad982",
+      "inputHash": "d92f72f4b1dd8a4f462ed5a76cbf96cafc2cb7c757bdafc633cd8e35eef24492",
+      "messageHash": "3a79759f6e737eeac32666e10fc0390ab0169ef777b5b012074571257802a9f8",
+      "stage": "story",
+      "version": "9523b2e779957eb4a7c250e6fc0a78116fdd1ebde4600a7f51de2350e4069ee0"
+    },
+    "issues": [
+      {
+        "place": "分镜",
+        "index": 7,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 7 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "attempts": [
+      {
+        "raw": "{\"S8\":\"镜头特写小乔右手所持的早餐杯，清晰展示白色杯身与蓝色弧形杯柄，确认归属。\"}",
+        "review": "{\"pass\":false,\"reason\":\"S9 台词重复 S8 画面已展示的杯身杯柄特征，且 S9 阿乐指认杯子与 S8 小乔持杯未形成明确交接动作，存在归属逻辑矛盾。\"}",
+        "problem": "S9 台词重复 S8 画面已展示的杯身杯柄特征，且 S9 阿乐指认杯子与 S8 小乔持杯未形成明确交接动作，存在归属逻辑矛盾。"
+      },
+      {
+        "raw": "{\"S8\":\"镜头特写小乔右手所持的早餐杯，清晰展示白色杯身与蓝色弧形杯柄，阿乐在旁确认杯身特征。\"}",
+        "review": "{\"pass\":false,\"reason\":\"S8 新增‘阿乐在旁确认’动作，与 S9 阿乐‘指着杯子确认’存在重复且未明确状态变化，建议删除 S8 中阿乐确认描述。\"}",
+        "problem": "S8 新增‘阿乐在旁确认’动作，与 S9 阿乐‘指着杯子确认’存在重复且未明确状态变化，建议删除 S8 中阿乐确认描述。"
+      }
+    ],
+    "edits": [],
+    "remaining": [
+      {
+        "place": "分镜",
+        "index": 7,
+        "field": "画面",
+        "phrase": "阿乐",
+        "reason": "第 7 镜由小乔持杯，本镜变为阿乐，请核对交接或是否有两只杯子",
+        "blocking": false
+      }
+    ],
+    "blocked": []
+  }
+]

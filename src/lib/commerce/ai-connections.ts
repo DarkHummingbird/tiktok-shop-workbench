@@ -1,9 +1,11 @@
+import { bailianRate, clearDirectory, recentRates, rememberDirectory, supportsBailianText } from "./bailian-directory";
+import { canUseCustomText, modelUses, selectedText, textOverride, validateSelection } from "./model-selection";
 import { SCRIPT_OUTPUT_LIMIT, type TextRate } from "./cost-estimate";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { getDataDir } from "@/lib/paths";
-import { aiProviders, type ShopAIConnection, type ShopAIModels, type ShopAIProvider } from "./ai-catalog";
+import { aiProviders, type DirectoryRates, type ShopAIConnection, type ShopAIModels, type ShopAIProvider } from "./ai-catalog";
 
 const bases: Record<ShopAIProvider, string> = {
   gemini: "https://generativelanguage.googleapis.com/v1beta",
@@ -16,7 +18,7 @@ const bases: Record<ShopAIProvider, string> = {
   sand: "https://api.sand.ai/compatible/ark/api/v3",
 };
 const dir = () => join(getDataDir(), "shop-ai-connections");
-type Credentials = { key: string; model: string; workspace?: string; textRate?: TextRate };
+type Credentials = { directoryRates?: DirectoryRates; enabledModels?: string[]; key: string; model: string; workspace?: string; textRate?: TextRate };
 
 export async function readAIConnection(provider: ShopAIProvider): Promise<Credentials | undefined> {
   try { return JSON.parse(await readFile(join(dir(), provider + ".json"), "utf8")); }
@@ -29,11 +31,11 @@ export async function readAIConnection(provider: ShopAIProvider): Promise<Creden
 export async function aiConnections(): Promise<ShopAIConnection[]> {
   return Promise.all((Object.keys(aiProviders) as ShopAIProvider[]).map(async provider => {
     const data = await readAIConnection(provider);
-    return { provider, configured: Boolean(data?.key), model: data?.model ?? aiProviders[provider].defaultModel, workspace: data?.workspace, textRate: data?.textRate };
+    return { provider, configured: Boolean(data?.key), model: data?.model ?? aiProviders[provider].defaultModel, enabledModels: data?.enabledModels, directoryRates: data?.directoryRates, workspace: data?.workspace, textRate: data?.textRate };
   }));
 }
 
-export async function saveAIConnection(provider: ShopAIProvider, key: string, model: string, workspace = "", textRate?: unknown) {
+export async function saveAIConnection(provider: ShopAIProvider, key: string, model: string, workspace = "", textRate?: unknown, selection?: unknown) {
   if (workspace && (provider !== "qwen" || !/^[a-z0-9][a-z0-9-]{1,62}$/.test(workspace))) throw new Error("百炼业务空间 ID 无效");
   model ||= aiProviders[provider].defaultModel;
   const existing = await readAIConnection(provider);
@@ -46,7 +48,20 @@ export async function saveAIConnection(provider: ShopAIProvider, key: string, mo
     )) throw new Error("文字模型单价无效");
     rate = { currency: value.currency, input: value.input!, output: value.output! };
   }
-  const credentials = { key: key || existing?.key, model, workspace: workspace || undefined, textRate: rate };
+  const effectiveKey = key || existing?.key;
+  const sameScope = existing && existing.key === effectiveKey && existing.workspace === (workspace || undefined);
+  const available: DirectoryRates = provider === "qwen" && workspace && effectiveKey ? {
+    ...(sameScope ? existing.directoryRates : undefined), ...recentRates(dir(), effectiveKey, workspace),
+  } : {};
+  const requested = selection === undefined ? existing?.enabledModels : selection;
+  if (!sameScope && Array.isArray(requested) && requested.some(id => typeof id === "string" &&
+      existing?.directoryRates && Object.hasOwn(existing.directoryRates,id) && !Object.hasOwn(available,id))) {
+    throw new Error("更换 Key 或业务空间前，请先移除按百炼目录计价的型号，保存后从新目录重新添加。");
+  }
+  const enabledModels = requested === undefined ? undefined : validateSelection(provider, requested, model, !!rate, available);
+  const chosen = Object.entries(available).filter(([id]) => enabledModels?.includes(id));
+  const directoryRates = chosen.length ? Object.fromEntries(chosen) : undefined;
+  const credentials = { enabledModels, directoryRates, key: effectiveKey, model, workspace: workspace || undefined, textRate: rate };
   if (!credentials.key || !/^[!-~]{8,512}$/.test(credentials.key)) throw new Error("请输入有效的 API Key");
   if (model && !/^[A-Za-z0-9_.:/-]{1,160}$/.test(model)) throw new Error("模型 ID 格式无效");
   const folder = dir();
@@ -59,10 +74,11 @@ export async function saveAIConnection(provider: ShopAIProvider, key: string, mo
   } finally {
     await rm(staging, { force: true });
   }
-  return { provider, configured: true, model, workspace: credentials.workspace, textRate: credentials.textRate };
+  return { provider, configured: true, enabledModels, directoryRates, model, workspace: credentials.workspace, textRate: credentials.textRate };
 }
 
 export async function removeAIConnection(provider: ShopAIProvider) {
+  if (provider === "qwen") clearDirectory();
   await rm(join(dir(), provider + ".json"), { force: true });
 }
 
@@ -102,6 +118,8 @@ export async function listAIModels(provider: ShopAIProvider): Promise<ShopAIMode
   const presets = aiProviders[provider].models;
   if (provider === "qwen" && data.workspace) {
     const models = new Set<string>();
+    const domains: Record<string,string> = Object.create(null);
+    const directoryRates: DirectoryRates = Object.create(null);
     const base = `https://${data.workspace}.cn-beijing.maas.aliyuncs.com/api/v1`;
     for (let page = 1; page <= 40; page++) {
       const query = new URLSearchParams({ page_no: String(page), page_size: "100" });
@@ -109,15 +127,28 @@ export async function listAIModels(provider: ShopAIProvider): Promise<ShopAIMode
       const output = result?.output;
       if (result.success !== true || !Array.isArray(output?.models)) throw new Error("百炼未返回有效的模型列表");
       for (const item of output.models) {
-        if (typeof item?.model === "string" && /^[A-Za-z0-9_.:/-]{1,160}$/.test(item.model)) models.add(item.model);
+        const id = item?.model;
+        if (typeof id !== "string" || !/^[A-Za-z0-9_.:/-]{1,160}$/.test(id)) continue;
+        models.add(id);
+        if (!supportsBailianText(item) || !canUseCustomText(provider, id)) continue;
+        domains[id] = "LLM";
+        if (modelUses(provider, id).length) continue;
+        const rate = bailianRate(item);
+        if (rate) directoryRates[id] = rate;
       }
-      if (output.models.length === 0 || page * output.page_size >= output.total) return { source: "account", models: [...models].sort() };
+      if (output.models.length === 0 || page * output.page_size >= output.total) {
+        rememberDirectory(dir(), data.key, data.workspace, directoryRates);
+        return { source: "account", models: [...models].sort(),
+          ...(Object.keys(domains).length && { domains }),
+          ...(Object.keys(directoryRates).length && { directoryRates }) };
+      }
     }
     throw new Error("百炼模型列表分页异常");
   }
-  if (presets.length) return { source: "presets", models: [...new Set([...presets, ...(data.model ? [data.model] : [])])] };
+  if (provider === "sand" || provider === "qwen") return { source: "presets", models: [...new Set([...presets, ...(data.model ? [data.model] : [])])] };
 
   const models = new Set<string>();
+  const domains: Record<string, string> = {};
   const query = new URLSearchParams();
   const google = provider === "gemini";
   const claude = provider === "claude";
@@ -126,12 +157,20 @@ export async function listAIModels(provider: ShopAIProvider): Promise<ShopAIMode
   // Follow pagination only on the fixed official host.
   const seen = new Set<string>();
   while (true) {
-    const page = await vendorRequest(provider, data.key, "/models", undefined, query);
+    const page = await vendorRequest(provider, data.key, "/models", undefined, query,
+      provider === "minimax" ? "https://api.minimax.cn/v1" : bases[provider]);
     const entries = google ? page?.models : page?.data;
     if (!Array.isArray(entries)) throw new Error("厂商未返回有效的模型列表");
     for (const item of entries) {
       const id = google && typeof item?.name === "string" ? item.name.replace(/^models\//, "") : item?.id;
-      if (typeof id === "string" && /^[A-Za-z0-9_.:/-]{1,160}$/.test(id)) models.add(id);
+      if (typeof id === "string" && /^[A-Za-z0-9_.:/-]{1,160}$/.test(id)) {
+        // Ark advertises two equivalent IDs for the April Seedream 4.0 version.
+        const canonical = provider === "doubao" && id === "doubao-seedream-4-0-20260415" ? "doubao-seedream-4-0-260415" : id;
+        models.add(canonical);
+        if (provider === "doubao" && ["LLM","VLM","ImageGeneration","VideoGeneration","3DGeneration","Audio","Embedding"].includes(item?.domain)) {
+          domains[canonical] = item.domain;
+        }
+      }
     }
     const cursor = google ? page.nextPageToken : claude && page.has_more ? page.last_id : undefined;
     if (!cursor) break;
@@ -139,14 +178,21 @@ export async function listAIModels(provider: ShopAIProvider): Promise<ShopAIMode
     seen.add(cursor);
     query.set(google ? "pageToken" : "after_id", cursor);
   }
-  return { source: "account", models: [...models].sort() };
+  return { source: "account", models: [...models].sort(), ...(Object.keys(domains).length ? { domains } : {}) };
 }
 
-export async function generateShopAIText(provider: ShopAIProvider, prompt: string) {
+export function resolveTextModel(provider: ShopAIProvider, saved: Credentials, requested: unknown) {
+  const model = requested === undefined ? saved.model : requested;
+  if (typeof model !== "string" || !selectedText({ provider, configured: true, model: saved.model,
+    enabledModels: saved.enabledModels, directoryRates: saved.directoryRates }).includes(model)) throw new Error("文字模型未启用，请刷新后重新选择");
+  return { ...saved, model, textRate: textOverride({ ...saved, provider }, model) };
+}
+
+export async function generateShopAIText(provider: ShopAIProvider, prompt: string, approvedConfig?: Credentials) {
   if (aiProviders[provider].mediaOnly) throw new Error("该厂商连接仅用于视频生成");
-  const config = await readAIConnection(provider);
+  const config = approvedConfig ?? await readAIConnection(provider);
   if (!config?.key || !config.model) throw new Error("请在 API 与模型中保存厂商 Key 和文字模型 ID");
-  const model = config.model;
+  const { model } = resolveTextModel(provider, config, config.model);
   let text: unknown;
   if (provider === "gemini") {
     const result = await vendorRequest(provider, config.key, `/models/${encodeURIComponent(model.replace(/^models\//, ""))}:generateContent`, {
@@ -161,13 +207,14 @@ export async function generateShopAIText(provider: ShopAIProvider, prompt: strin
     text = result.content?.filter((item: {type: string}) => item.type === "text")
       .map((item: {text?: string}) => item.text).join("");
   } else {
-    // OpenAI's GPT-5 family uses max_completion_tokens; compatible providers
-    // keep their documented max_tokens field and do not receive reasoning text.
+    // Ark's max_tokens caps only the answer. Include reasoning in the
+    // output budget on hosted chat models, without changing custom endpoints.
+    const arkChat = provider === "doubao" && modelUses(provider,model).includes("text");
     const result = await vendorRequest(provider, config.key, "/chat/completions", {
       model, messages: [{ role: "user", content: prompt }],
-      ...(provider === "openai" ? { max_completion_tokens: SCRIPT_OUTPUT_LIMIT } : { max_tokens: SCRIPT_OUTPUT_LIMIT }),
-      ...(provider === "qwen" ? { enable_thinking: false } : {}),
-      ...(provider === "doubao" ? { thinking: { type: "disabled" } } : {}),
+      ...(provider === "openai" || arkChat ? { max_completion_tokens: SCRIPT_OUTPUT_LIMIT } : { max_tokens: SCRIPT_OUTPUT_LIMIT }),
+      ...(provider === "qwen" && model.startsWith("qwen") ? { enable_thinking: false } : {}),
+      ...(provider === "doubao" && model.startsWith("doubao-seed-2-1-") ? { thinking: { type: "disabled" } } : {}),
     }, undefined, provider === "qwen" && config.workspace
       ? `https://${config.workspace}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1` : bases[provider]);
     if (result.base_resp?.status_code) throw new Error("MiniMax 未接受请求，请核对账户和模型权限");

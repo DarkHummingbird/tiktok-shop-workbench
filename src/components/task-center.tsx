@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 /** 跨项目任务状态与恢复入口。 */
-export function TaskCenter({ collapsed = false }: { collapsed?: boolean }) {
+export function TaskCenter({ collapsed = false, scope }: { collapsed?: boolean; scope?: string }) {
   const t = useT("common");
   const locale = useLocale();
   const router = useRouter();
@@ -74,11 +74,12 @@ export function TaskCenter({ collapsed = false }: { collapsed?: boolean }) {
     </DropdownMenuItem>
   );
 
+  const taskLabel = scope ? scope + " " + t("taskCenter") : t("taskCenter");
   return (
     <DropdownMenu onOpenChange={(open) => { if (open) refresh(); }}>
       <DropdownMenuTrigger
-        aria-label={badgeCount ? `${t("taskCenter")} · ${badgeCount}` : t("taskCenter")}
-        title={t("taskCenter")}
+        aria-label={badgeCount ? `${taskLabel} · ${badgeCount}` : taskLabel}
+        title={taskLabel}
         className={`relative flex items-center gap-2.5 rounded-lg text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground ${
           collapsed ? "h-11 w-11 justify-center" : "min-h-11 w-full px-3 py-2"
         }`}
@@ -98,7 +99,7 @@ export function TaskCenter({ collapsed = false }: { collapsed?: boolean }) {
             </span>
           )}
         </span>
-        {!collapsed && t("taskCenter")}
+        {!collapsed && taskLabel}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 max-w-[calc(100vw-1rem)] p-2">
         <div className="mb-2 flex items-center justify-between gap-2 border-b pb-1">

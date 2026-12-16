@@ -2,7 +2,7 @@ import { reviseAgentShot } from "./creation-agent";
 import { readProduction } from "./production-store";
 import { recordSkill } from "./skill-history";
 import { store } from "./store";
-import { motions } from "./studio";
+import { motions, studioShot } from "./studio";
 import { addressedShot, shotLines } from "./storyboard";
 
 const clarifySkill = { id: "shot.clarify", version: 1 };
@@ -22,11 +22,11 @@ type Proposal = {
 };
 export type ShotConversation = {
   revision: number; version: number; messages: { role: "assistant" | "operator"; text: string }[];
-  focus?: Focus; proposal?: Proposal;
+  focus?: Focus; proposal?: Proposal; choices?: string[];
 };
 
 export function converseAboutShot(id: string, revision: number, shotId: string,
-  command: "resume" | "send" | "confirm", version: number, text: string) {
+  command: "resume" | "send" | "confirm" | "discard", version: number, text: string) {
   const db = store();
   try {
     return db.transaction(() => {
@@ -42,7 +42,14 @@ export function converseAboutShot(id: string, revision: number, shotId: string,
       if (command === "resume") return { thread };
       if (thread.version !== version) throw new Error("对话已更新，请重新读取后再继续");
       let updated;
-      if (command === "confirm") {
+      thread.choices = undefined;
+      if (command === "discard") {
+        if (!thread.proposal) throw new Error("当前没有待确认建议");
+        thread.proposal = undefined;
+        thread.focus = undefined;
+        thread.messages.push({ role: "operator", text: "保留原镜头" }, { role: "assistant", text: "已撤回建议，分镜没有变化。" });
+        recordSkill(id, revisionSkill, "已确认", "运营保留原镜头", shotId);
+      } else if (command === "confirm") {
         const proposal = thread.proposal;
         if (!proposal || !proposal.changes.length) throw new Error("请先生成并检查修改建议");
         updated = reviseAgentShot(id, revision, shotId, proposal.instruction, true, proposal.motion, proposal.framing).draft!;
@@ -73,7 +80,10 @@ export function converseAboutShot(id: string, revision: number, shotId: string,
         const matches = (Object.keys(options) as Focus[]).filter(key => input.includes(options[key].name));
         const direct = /^(把)?(画面(?:指令)?|镜头描述|台词|口播|时长)\s*(?:[AB]\s*)?(?:改|换|设|延长|缩短|[:：])|^\d+\s*秒/.test(input);
         if (direct) return propose(input);
-        if (matches.length > 1) return ask("请先选一个要改的方面：光线、构图还是运镜？");
+        if (matches.length > 1) {
+          thread.focus = undefined;
+          return ask("请先选一个要改的方面：光线、构图还是运镜？");
+        }
         const focus = matches[0] ?? thread.focus;
         if (!focus) return ask("你想先改光线、构图还是运镜？也可以直接告诉我台词或时长怎么改。");
         thread.focus = focus;
@@ -88,6 +98,9 @@ export function converseAboutShot(id: string, revision: number, shotId: string,
         return propose(`画面改成${shot!.direction.slice(0, 430)} ${options[focus].name}调整：${direction.slice(0, 140)}。`, undefined, framing);
       }
       function ask(reply: string) {
+        thread.choices = !thread.focus ? ["光线", "构图", "运镜"]
+          : thread.focus === "light" ? ["柔和自然光", "侧光勾勒轮廓，保留商品原色"]
+          : thread.focus === "framing" ? ["商品特写", "主体居中", "保留环境和留白"] : ["缓慢推近", "缓慢拉远", "固定机位"];
         recordSkill(id, clarifySkill, "需补充", `第 ${draft.shots.findIndex(item => item.id === shotId) + 1} 镜 · ${reply}`, shotId);
         return reply;
       }
@@ -102,7 +115,7 @@ export function converseAboutShot(id: string, revision: number, shotId: string,
           { label: "台词 B", before: oldLines.lineB, after: newLines.lineB },
           { label: "时长", before: `${original.seconds} 秒`, after: `${proposed.seconds} 秒` },
           ...(framing ? [{ label: "构图", before: original.framing, after: framing }] : []),
-          ...(motion ? [{ label: "运镜", before: motions[draft.studio?.shots[shotId]?.motion.move ?? "push"], after: motions[motion] }] : []),
+          ...(motion ? [{ label: "运镜", before: motions[studioShot(draft,original).motion.move], after: motions[motion] }] : []),
         ].filter(change => change.before !== change.after);
         thread.proposal = { instruction, motion, framing, changes };
         recordSkill(id, revisionSkill, "成功", changes.length ? `给出修改建议：${changes.map(change => change.label).join("、")}` : "镜头无需更改", shotId);

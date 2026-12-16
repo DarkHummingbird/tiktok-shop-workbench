@@ -1,10 +1,15 @@
+import { readDirector } from "./director-plan";
+import { auditStory, locationOf } from "./story-audit";
+import { matchingReport } from "./vision-report";
+import { cropFields } from "./clip-adjustments";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { commerceDir, previewBatch, store, type Snapshot } from "./store";
-import { playbooks, type NewProduction, type Production, type Shot } from "./storyboard";
+import { MAX_SHOTS, playbooks, type NewProduction, type Production, type Shot } from "./storyboard";
 import { isClipAsset, type Format } from "./compiler";
-import { settledTimeline } from "./timeline-store";
+import { outcomes } from "./continuity";
+import { assertHandoff, settledTimeline } from "./timeline-store";
 import { motions, palettes, voices, type CastLook, type StudioShot } from "./studio";
 import { settledStudioCut } from "./studio-store";
 
@@ -43,6 +48,27 @@ function decimal(value: unknown, min: number, max: number) {
   return value;
 }
 
+function continuityFields(raw: Record<string, unknown>) {
+  const plannedEnd = text(raw.plannedEnd ?? "", 240);
+  function observation(value: unknown) {
+    const item = record(value);
+    return { result: named(item.result, outcomes), state: text(item.state, 240, true),
+      ...(item.person !== undefined && { person: text(item.person, 100) }),
+      ...(item.object !== undefined && { object: text(item.object, 100) }),
+      ...(item.scene !== undefined && { scene: text(item.scene, 100) }) };
+  }
+  const link = raw.handoff ? record(raw.handoff) : undefined;
+  const entries = Object.entries(record(raw.observations ?? {}));
+  if (entries.length > 200) throw new Error("单镜结尾记录过多");
+  return {
+    ...(plannedEnd && { plannedEnd }),
+    ...(entries.length > 0 && { observations: Object.fromEntries(entries.map(([id, item]) => [key(id), observation(item)])) }),
+    ...(link && { handoff: { ...observation(link), shotId: key(link.shotId), versionId: key(link.versionId),
+      mode: named(link.mode, { cut: true, continue: true }),
+      ...(link.mode === "continue" && link.useTail === true && { useTail: true }) } }),
+  };
+}
+
 export function draftSnapshot(draft: NewProduction, timelineSeconds?: number) {
   const duration = timelineSeconds ?? (draft.shots.reduce((total, shot) => total + shot.seconds, 0) || 5);
   return previewBatch({ ...draft, duration, count: 1 })[0];
@@ -63,6 +89,7 @@ export function parseProduction(value: unknown): NewProduction {
     id: key(raw.id), accountId: key(raw.accountId), skuId: key(raw.skuId), format,
     title: text(raw.title, 120, true), renderVersion: 2, inputs, refs: keys(raw.refs), script, shots: [],
   };
+  if (raw.director !== undefined) draft.director = readDirector(raw.director);
   if (raw.creative !== undefined) {
     const item = record(raw.creative);
     const values = list(item.quotes, 3).map(value => text(value, 500));
@@ -72,7 +99,7 @@ export function parseProduction(value: unknown): NewProduction {
   }
   const snapshot = draftSnapshot(draft);
   const validAssets = new Map(snapshot.bindings.filter(asset => asset.role !== "pacing" && asset.role !== "voiceover").map(asset => [asset.id, asset]));
-  draft.shots = list(raw.shots, 8).map(value => {
+  draft.shots = list(raw.shots, MAX_SHOTS).map(value => {
     const shot = record(value);
     const assetId = key(shot.assetId);
     const refs = keys(shot.refs);
@@ -91,8 +118,8 @@ export function parseProduction(value: unknown): NewProduction {
     }
     const override = shot.dialogue === undefined ? undefined : record(shot.dialogue);
     const dialogue = override && { lineA: text(override.lineA, 1400), lineB: text(override.lineB, 600) };
-    return { id: key(shot.id), beat: number(shot.beat, 0, script.length - 1), seconds, framing,
-      assetId, refs, direction: text(shot.direction, 600, true), ...source, ...(voiceId && { voiceId }), ...(dialogue && { dialogue }) };
+    return { id: key(shot.id), beat: number(shot.beat, 0, script.length - 1), seconds, framing, ...cropFields(framing, shot.crop),
+      assetId, refs, direction: text(shot.direction, 600, true), ...continuityFields(shot), ...source, ...(voiceId && { voiceId }), ...(dialogue && { dialogue }) };
   });
   if (raw.studio !== undefined) {
     const studio = record(raw.studio);
@@ -118,7 +145,7 @@ export function parseProduction(value: unknown): NewProduction {
       shotConfigs[shot.id] = {
         frame: { ref, notes: text(frame.notes, 600), cast: frame.cast === true,
           framing: named(frame.framing, { fit: true, blur: true, crop: true }) },
-        motion: { move: named(motion.move, motions), notes: text(motion.notes, 600) },
+        motion: { ...(motion.auto === true && { auto:true }), move: named(motion.move, motions), notes: text(motion.notes, 600) },
         voice: { lineA: text(voice.lineA, 1400), lineB: text(voice.lineB, 600), speed: decimal(voice.speed, 0.6, 1.6),
           tone: named(voice.tone, voices) },
         sync: { offset: decimal(sync.offset, -0.5, 0.5), strength: named(sync.strength, { subtle: true, clear: true }),
@@ -140,6 +167,11 @@ export function readProduction(id: string) {
 export function listProductions() {
   const rows = store().prepare("SELECT id,revision,draft FROM productions ORDER BY rowid DESC").all() as { id: string; revision: number; draft: string }[];
   return rows.map(row => ({ ...JSON.parse(row.draft), revision: row.revision } as Production));
+}
+
+export function pendingScriptReview(projectId: string, revision: number) {
+  return Boolean(store().prepare(`SELECT 1 FROM script_reviews WHERE projectId=? AND revision=?
+    AND json_extract(payload, '$.decidedAt') IS NULL`).get(projectId, revision));
 }
 
 export function saveProduction(raw: unknown, expectedRevision: unknown) {
@@ -181,7 +213,7 @@ export function createVariants(id: string, revision: number, variantIds: string[
       const script = draft.script.map((beat, i) => i === 0
         ? { ...beat, action: `${angle}。 ${beat.action}`.slice(0, 600), lineA: hooks[index] }
         : beat);
-      const shots = draft.shots.map(shot => ({ ...shot, id: crypto.randomUUID(), ...(shot.beat === 0 && {
+      const shots = draft.shots.map(shot => ({ ...shot, observations: undefined, handoff: undefined, id: crypto.randomUUID(), ...(shot.beat === 0 && (!shot.dialogue || shot.dialogue.lineA) && {
         direction: `${angle}。 ${shot.direction}`.slice(0, 600),
         dialogue: shot.dialogue ? { ...shot.dialogue, lineA: hooks[index] } : undefined,
       }) }));
@@ -194,7 +226,8 @@ export function createVariants(id: string, revision: number, variantIds: string[
 }
 
 export function shotPath(draft: Production, shot: Shot) {
-  const hash = createHash("sha256").update(JSON.stringify(draft.renderVersion === 2 ? [2, shot, draft.script[shot.beat]] : [shot, draft.script[shot.beat]])).digest("hex");
+  const visual = { ...shot, observations: undefined };
+  const hash = createHash("sha256").update(JSON.stringify(draft.renderVersion === 2 ? [2, visual, draft.script[shot.beat]] : [visual, draft.script[shot.beat]])).digest("hex");
   return join(commerceDir(), "shots", draft.id, `${hash}.mp4`);
 }
 
@@ -202,20 +235,31 @@ export function productionPreviews(draft: Production) {
   return draft.shots.filter(shot => existsSync(shotPath(draft, shot))).map(shot => shot.id);
 }
 
-export function queueProduction(id: string, revision: number, mode: boolean | "timeline" = false) {
+export function queueProduction(id: string, revision: number, mode: boolean | "timeline" = false, expectedVersions?: unknown) {
   const db = store();
   return db.transaction(() => {
     const draft = readProduction(id);
     if (draft.revision !== revision) throw new Error("草稿有更新，请重新打开");
     if (!draft.shots.length || (!mode && productionPreviews(draft).length !== draft.shots.length)) throw new Error("请先模拟预览全部镜头");
+    for (const shot of draft.shots) assertHandoff(draft, shot);
     const studioCut = mode === true ? settledStudioCut(draft) : undefined;
     const timelineCut = mode === "timeline" ? settledTimeline(draft) : undefined;
     if (new Set(draft.shots.map(shot => shot.beat)).size !== draft.script.length) throw new Error("每段脚本至少需要一个镜头");
+    // A selection can change in another tab without advancing the draft revision.
+    if (timelineCut && expectedVersions !== undefined &&
+      (!Array.isArray(expectedVersions) || expectedVersions.length !== timelineCut.clips.length ||
+        timelineCut.clips.some((clip, index) => clip.id !== expectedVersions[index]))) {
+      throw new Error("选用的镜头版本已变化，请重新打开项目核对后再送审");
+    }
     const selection = timelineCut?.clips.map(clip => clip.id) ?? studioCut?.clips;
     const batchId = `production-${id}-${revision}${selection ? "-" + createHash("sha256").update(JSON.stringify(selection)).digest("hex") : ""}`;
     const previous = db.prepare("SELECT id FROM jobs WHERE batchId=?").get(batchId) as { id: string } | undefined;
     if (previous) return previous.id;
+    if (pendingScriptReview(id, revision)) throw new Error("请先回到脚本，确认采用建议或保留原稿后再送审");
     const snapshot: Snapshot = { ...draftSnapshot(draft, timelineCut?.clips.reduce((sum, clip) => sum + clip.seconds, 0)), production: draft, ...(studioCut && { studioCut }), ...(timelineCut && { timelineCut }) };
+    const problem = auditStory(draft,snapshot.dossier).find(row => row.blocking);
+    if (problem) throw new Error("请在剧情核对中处理后再送审 · " + locationOf(problem));
+    if (timelineCut) snapshot.visionReport = matchingReport(draft, timelineCut.clips, snapshot.dossier);
     const jobId = crypto.randomUUID();
     db.prepare(`INSERT INTO jobs (id,batchId,accountId,status,mode,quoted,actual,snapshot,created,updated)
       VALUES (?,?,?,'queued','mock',0,0,?,?,?)`).run(jobId, batchId, draft.accountId, JSON.stringify(snapshot), new Date().toISOString(), Date.now());

@@ -1,3 +1,5 @@
+import { reserveSpend } from "./spending";
+import { imageEstimate } from "./cost-estimate";
 import type { MediaChoice } from "./media-catalog";
 import { createMediaImage, downloadMedia, imageInput } from "./media-provider";
 import { purifyWhiteBackgroundPixels } from "@/lib/vendor/image-studio/border-whiteness";
@@ -70,6 +72,7 @@ function localImageProvider(directory: string, style: ImageStyle, layout: ImageL
 }
 
 type MakeInput = {
+  accountId?: string;
   requestId: string; skuId: string; sourceId: string; parentId?: string;
   kind: ImageKind; planSlot?: string; modelChoice?: MediaChoice; style: ImageStyle; layout: ImageLayout; brief: string;
 };
@@ -117,6 +120,8 @@ ${plan.negativePrompt}` : "", scenePrompt, ...(parent ? [`编辑依据：${paren
   let kept = false;
   try {
     const layouts: ImageLayout[] = parent ? [input.layout] : [input.layout, input.layout === "standard" ? "close" : "standard"];
+    if (input.modelChoice) reserveSpend("image:" + input.requestId, parent ? "商品图编辑" : "商品图", input, input.modelChoice,
+      imageEstimate(input.modelChoice, layouts.length, parent ? 2 : 1, input.kind === "main" ? 1024 : 900, input.kind === "main" ? 1024 : 1200));
     const rows: Candidate[] = [];
     for (const layout of layouts) {
       const width = input.kind === "main" ? 1024 : 900;

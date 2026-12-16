@@ -3,11 +3,9 @@
  * 统一管理所有已注册的 AI 平台 Provider
  */
 
+import { requireActiveProvider } from '../retired-providers'
 import type { AIProvider, ProviderConfig, ProviderRegistration } from './types'
-import { AtlasCloudProvider } from './atlas-cloud'
-import { FalAIProvider } from './fal-ai'
 import { VolcEngineProvider } from './volcengine'
-import { ReplicateProvider } from './replicate'
 import { AlibabaProvider } from './alibaba'
 import { SiliconFlowProvider } from './siliconflow'
 import { OpenAIProvider } from './openai'
@@ -26,20 +24,6 @@ function registerProvider(registration: ProviderRegistration): void {
 }
 
 // 注册所有内置 Provider
-registerProvider({
-  name: 'atlas-cloud',
-  displayName: 'Atlas Cloud',
-  description: 'Atlas Cloud AI 平台，支持图片和视频生成',
-  factory: (config) => new AtlasCloudProvider(config),
-})
-
-registerProvider({
-  name: 'fal-ai',
-  displayName: 'fal.ai',
-  description: 'fal.ai 推理平台，支持 FLUX、Kling、Wan 等多种模型',
-  factory: (config) => new FalAIProvider(config),
-})
-
 registerProvider({
   name: 'volcengine',
   displayName: '火山引擎',
@@ -62,13 +46,6 @@ registerProvider({
 })
 
 registerProvider({
-  name: 'replicate',
-  displayName: 'Replicate',
-  description: 'Replicate 模型聚合平台，支持 FLUX、Imagen、Kling、Seedance、Veo 等海量模型',
-  factory: (config) => new ReplicateProvider(config),
-})
-
-registerProvider({
   name: 'openai',
   displayName: 'OpenAI',
   description: 'OpenAI 与兼容服务，支持图片编辑及异步视频生成',
@@ -83,22 +60,9 @@ registerProvider({
  * @returns AI Provider 实例
  * @throws 如果指定的 Provider 不存在
  *
- * @example
- * ```ts
- * const provider = createProvider({
- *   name: 'fal-ai',
- *   apiKey: 'your-api-key',
- *   baseUrl: 'https://queue.fal.run',
- * })
- *
- * const result = await provider.generateImage({
- *   modelId: 'fal-ai/flux/dev',
- *   mode: 'text-to-image',
- *   prompt: '一个可爱的猫咪',
- * })
- * ```
  */
 export function createProvider(config: ProviderConfig): AIProvider {
+  requireActiveProvider(config.name, config.baseUrl)
   const registration = providerRegistry.get(config.name)
 
   if (!registration) {
@@ -153,8 +117,6 @@ export type {
 } from './types'
 
 export { BaseProvider, ProviderError } from './base'
-export { AtlasCloudProvider } from './atlas-cloud'
-export { FalAIProvider } from './fal-ai'
 export { VolcEngineProvider } from './volcengine'
 export { AlibabaProvider } from './alibaba'
 export { SiliconFlowProvider } from './siliconflow'

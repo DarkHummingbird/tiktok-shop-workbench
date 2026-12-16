@@ -1,9 +1,29 @@
+import { qwenMultimodal } from "./ai-catalog";
 import type { CostEstimate } from "./cost-estimate";
+
+// Ark Beijing model-list and online inference prices, checked 2026-12-16.
+// No video input: Shop sends a single first frame. Keep the editor's 15 s limit.
+const seedream = ["doubao-seedream-5-0-flash-260915", "doubao-seedream-4-0-260415",
+  "doubao-seedream-5-0-pro-260628", "doubao-seedream-5-5-261028"] as const;
+const seedanceRates = {
+  "doubao-seedance-2-0-mini-260615": [23],
+  "doubao-seedance-2-0-fast-260128": [37],
+  "doubao-seedance-2-0-260128": [46, 51, 26],
+  "doubao-seedance-2-5-flash-261115": [46],
+  "doubao-seedance-2-5-260628": [70, 77, 31],
+} as const;
+const seedance = Object.keys(seedanceRates) as (keyof typeof seedanceRates)[];
+export function seedanceRate(model: string, resolution: VideoResolution) {
+  const rates = seedanceRates[model as keyof typeof seedanceRates];
+  const rate = rates?.[resolution === "4K" ? 2 : resolution === "1080p" ? 1 : 0];
+  if (!rate) throw new Error("该视频型号或清晰度暂无报价");
+  return rate;
+}
 
 export const mediaModels = {
   qwen: {
     name: "阿里云百炼",
-    vision: ["qwen3.8-flash", "qwen-vl-plus"],
+    vision: qwenMultimodal,
     image: ["qwen-image-3.0", "qwen-image-3.0-pro"],
     edit: ["qwen-image-3.0", "qwen-image-3.0-pro"],
     video: ["wan3.0-video", "wan3.0-video-prime", "happywan", "happywan-prime"],
@@ -11,9 +31,7 @@ export const mediaModels = {
   doubao: {
     name: "火山方舟",
     vision: ["doubao-seed-2-1-lite-260915", "doubao-seed-2-1-pro-260915"],
-    image: ["doubao-seedream-5-0-pro-260628"],
-    edit: ["doubao-seedream-5-0-pro-260628"],
-    video: ["doubao-seedance-2-5-260628"],
+    image: seedream, edit: seedream, video: seedance,
   },
   sand: {
     name: "Sand AI",
@@ -37,9 +55,10 @@ export const videoModelCapabilities: Record<MediaProvider, Record<string, VideoM
     happywan: { minSeconds: 2, maxSeconds: 15, resolutions: ["480p", "720p", "1080p"], requiresWorkspace: true },
     "happywan-prime": { minSeconds: 2, maxSeconds: 15, resolutions: ["480p", "720p", "1080p"], requiresWorkspace: true },
   },
-  doubao: {
-    "doubao-seedance-2-5-260628": { minSeconds: 4, maxSeconds: 15, resolutions: ["480p", "720p", "1080p", "4K"] },
-  },
+  doubao: Object.fromEntries(seedance.map(id => [id, {
+    minSeconds: 4, maxSeconds: 15,
+    resolutions: seedanceRates[id].length === 1 ? ["480p", "720p"] : ["480p", "720p", "1080p", "4K"],
+  } satisfies VideoModelCapability])),
   sand: {
     "magi-2": { minSeconds: 4, maxSeconds: 15, resolutions: ["1080p"] },
   },
@@ -67,9 +86,11 @@ export function videoGenerationSpec(choice: MediaChoice, value: unknown, fallbac
 }
 
 export type ShopVideoTask = MediaChoice & {
+  submitted?: Pick<import("./generation-preview").GenerationPreview, "version" | "prompt" | "references" | "requestSeconds" | "digest">;
   id: string; shotId: string; revision: number; remoteId?: string; error?: string; outputToken?: string;
   status: "submitting" | "queued" | "running" | "ready" | "failed" | "unknown" | "obsolete";
   created: number; estimate?: CostEstimate; spec?: VideoGenerationSpec;
+  actual?: { amount?: number; currency: "CNY" | "USD"; basis: string; status: "settled" | "pending" };
 };
 
 export function mediaChoice(value: unknown, use: MediaUse): MediaChoice | undefined {

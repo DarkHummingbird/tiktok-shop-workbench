@@ -4,7 +4,7 @@ import type { Format } from "./compiler";
 export const metricColumns = ["jobId", "views", "clicks", "orders", "gmvUsd", "completionPercent"] as const;
 export const optionalMetricColumns = ["retention3s", "refundUsd", "adSpendUsd", "profitUsd"] as const;
 export type Metric = { jobId: string; views: number; clicks: number; orders: number; gmvUsd: number; completionPercent: number; retention3s?: number; refundUsd?: number; adSpendUsd?: number; profitUsd?: number };
-export type LinkedMetric = Metric & { accountId: string; sku: string; format: Format; title: string; creativeCode?: string; hook?: string; costUsd?: number };
+export type LinkedMetric = Metric & { accountId: string; skuId?: string; sku: string; format: Format; title: string; creativeCode?: string; hook?: string; costUsd?: number };
 
 export function metricOf(row: Record<string, unknown>): Metric {
   if (typeof row.jobId !== "string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(row.jobId)) throw new Error("任务编号无效");
@@ -37,11 +37,15 @@ export function parseMetricsCsv(csv: string) {
     throw new Error(`CSV 表头须包含 ${metricColumns.join(", ")}`);
   }
   if (!lines.length || lines.length > 1000) throw new Error("CSV 需要 1–1000 行数据");
+  const ids = new Set<string>();
   return lines.map((line, index) => {
     const values = cells(line);
     try {
       if (values.length !== keys.length) throw new Error("列数错误");
-      return metricOf(Object.fromEntries(keys.map((key, i) => [key, values[i]])));
+      const metric = metricOf(Object.fromEntries(keys.map((key, i) => [key, values[i]])));
+      if (ids.has(metric.jobId)) throw new Error("同一成片只能出现一次");
+      ids.add(metric.jobId);
+      return metric;
     } catch (error) {
       throw new Error(`第 ${index + 2} 行：${error instanceof Error ? error.message : "数据无效"}`);
     }
@@ -71,7 +75,7 @@ const topics = [
   { name: "尺寸与适配", pattern: /尺码|尺寸|太[大长小短]|size|\bfit\b|small|large/i, hook: "用尺码表或实物对比演示适配条件" },
   { name: "质量与耐用疑问", pattern: /质量|坏|破|耐用|quality|durab|broke|flimsy/i, hook: "拍材质与结构特写，展示实测范围" },
   { name: "使用与安装", pattern: /安装|难用|好用|怎么用|setup|install|easy to use|hard to use/i, hook: "用三步演示说明使用方法" },
-  { name: "口味与配料", pattern: /味道|口味|配料|过敏|taste|flavou?r|allerg|ingredient/i, hook: "展示真实包装标注、开袋实物和食用场景" },
+  { name: "口味与配料", pattern: /味道|口味|配料|过敏|taste|flavou?r|allerg|ingredient/i, hook: "展示真实包装标注、实物和食用场景" },
   { name: "物流与包装", pattern: /包装|物流|快递|运输|packag|delivery|shipping/i, hook: "拍真实开箱及包装清单" },
 ];
 export function analyzeComments(source: string) {

@@ -17,7 +17,7 @@ it("validates each media use and processes vendor fixture responses without maki
     expect(mediaChoice({ provider: "sand", model: "magi-2", mode: "fixture" }, "video")).toMatchObject({ provider: "sand", model: "magi-2" });
     expect(() => mediaChoice({ provider: "sand", model: "magi-2", mode: "fixture" }, "image")).toThrow("当前操作");
     expect(() => requireMediaConsent({ ...image, mode: "live" }, true)).toThrow("未授权");
-    const vision = mediaChoice({ provider: "qwen", model: "qwen-vl-plus", mode: "fixture" }, "vision")!;
+    const vision = mediaChoice({ provider: "qwen", model: "qwen3.8-flash", mode: "fixture" }, "vision")!;
     expect(await inspectMediaImage(vision, "fixture://bound-image", ["形态", "尺寸"]))
       .toEqual([{ label: "形态", value: "模拟候选：画面中部可见商品主体" }, { label: "尺寸", value: "" }]);
     for (const [choice, spec] of [
@@ -69,5 +69,80 @@ it("sends the selected resolution to each official video endpoint using mocked r
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
     await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+it("keeps the three Bailian text and vision choices priced and separate from image and video", async () => {
+  const { aiProviders } = await import("./ai-catalog");
+  const { mediaModels } = await import("./media-catalog");
+  const { builtInTextRate, textEstimate } = await import("./cost-estimate");
+  const ids = ["qwen3.8-flash", "qwen3.8-max", "qwen4-max"];
+  expect(aiProviders.qwen.defaultModel).toBe(ids[0]);
+  expect(aiProviders.qwen.models).toEqual(ids);
+  expect(mediaModels.qwen.vision).toEqual(ids);
+  expect(mediaModels.qwen.image).toEqual(["qwen-image-3.0", "qwen-image-3.0-pro"]);
+  expect(mediaModels.qwen.edit).toEqual(mediaModels.qwen.image);
+  expect(mediaModels.qwen.video).toEqual(["wan3.0-video", "wan3.0-video-prime", "happywan", "happywan-prime"]);
+  for (const [i, model] of ids.entries()) {
+    const [input, output] = [[.8, 2.7], [12, 36], [10, 30]][i];
+    expect(builtInTextRate("qwen", model)).toMatchObject({ currency: "CNY", input, output });
+    const quote = textEstimate("qwen", model, "商品", 1000, undefined, 1)!;
+    expect(quote.upper).toBeCloseTo(((34 + 2048) * input + 1000 * output) / 1e6, 8);
+    const choice = mediaChoice({ provider: "qwen", model, mode: "fixture" }, "vision")!;
+    expect(await inspectMediaImage(choice, "fixture://image", ["颜色"])).toHaveLength(1);
+    expect(() => mediaChoice(choice, "image")).toThrow("当前操作");
+  }
+  expect(() => mediaChoice({ provider: "qwen", model: "qwen-vl-plus", mode: "fixture" }, "vision")).toThrow("当前操作");
+  expect(builtInTextRate("qwen", "qwen-plus")).toBeDefined();
+});
+
+it("uses the selected Ark model and price, blocks removed models before charging and keeps original queries", async () => {
+  const { checkMediaSelection } = await import("./media-provider");
+  const { imageEstimate, videoEstimate } = await import("./cost-estimate");
+  const { aiConnections } = await import("./ai-connections");
+  const { mediaModels } = await import("./media-catalog");
+  const temporary = await mkdtemp(join(tmpdir(), "ark-selection-"));
+  const mock = vi.fn(async (url: string, options: RequestInit) => {
+    if (options.method === "GET") return Response.json({status:"running"});
+    return Response.json(url.endsWith("/images/generations") ? {data:[{url:"mock-img"}]} : {id:"mock-video"});
+  });
+  vi.stubEnv("APP_DATA_DIR", temporary);
+  vi.stubEnv("SHOP_LIVE_MEDIA", "1");
+  vi.stubGlobal("fetch",mock);
+  try {
+    const ids = [...mediaModels.doubao.image,...mediaModels.doubao.video];
+    await saveAIConnection("doubao","dummy-ark-secret","","",undefined,ids);
+    await expect(saveAIConnection("doubao","","","",undefined,["doubao-seedance-2-6-future"])).rejects.toThrow("尚未适配");
+    const saved=(await aiConnections()).find(item=>item.provider==="doubao");
+    expect(saved?.enabledModels).toEqual(ids);
+    expect(JSON.stringify(saved)).not.toContain("dummy-ark-secret");
+    for (const [index,model] of mediaModels.doubao.image.entries()) {
+      const choice = { provider:"doubao",model,mode:"live" } as const;
+      expect(imageEstimate(choice,1,2,1024,1024).upper).toBeCloseTo([.12,.20,.32,.23][index]);
+      expect(await checkMediaSelection(choice,"edit")).toEqual(choice);
+      await createMediaImage(choice,"test",["mock-1","mock-2"],1024,1024);
+      expect(JSON.parse(String(mock.mock.calls.at(-1)?.[1].body))).toMatchObject({model,size:index===1?"2K":"1024x1024"});
+    }
+    for(const [index,model] of mediaModels.doubao.video.entries()) {
+      const choice={provider:"doubao",model,mode:"live"} as const;
+      const spec={seconds:5,resolution:"720p"} as const;
+      const cost=videoEstimate(choice,spec);
+      expect((cost.upper+cost.lower)/2).toBeCloseTo([2.48,4,4.97,4.97,7.56][index],2);
+      if (/mini|fast|flash/.test(model)) expect(()=>videoEstimate(choice,{...spec,resolution:"1080p"})).toThrow("清晰度");
+      await submitMediaVideo(choice,"t","test","mock-1",spec);
+      expect(JSON.parse(String(mock.mock.calls.at(-1)?.[1].body))).toMatchObject({model,duration:5,resolution:"720p"});
+    }
+    await saveAIConnection("doubao","","","",undefined,[]);
+    const choice={provider:"doubao",model:mediaModels.doubao.video[0],mode:"live"} as const;
+    const before=mock.mock.calls.length;
+    await expect(checkMediaSelection({...choice,mode:"fixture"},"video")).rejects.toThrow("未启用");
+    await expect(submitMediaVideo(choice,"new","test","mock-1",{seconds:5,resolution:"720p"})).rejects.toThrow("未启用");
+    expect(mock.mock.calls).toHaveLength(before);
+    expect(await queryMediaVideo(choice,"mock-video",1)).toMatchObject({status:"running"});
+    expect(mock.mock.calls.at(-1)?.[0]).toMatch(/tasks\/mock-video$/);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    await rm(temporary,{recursive:true,force:true});
   }
 });

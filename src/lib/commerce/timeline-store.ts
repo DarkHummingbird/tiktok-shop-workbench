@@ -1,3 +1,5 @@
+import { directorStart } from "./director-plan";
+import { continuityWarning } from "./continuity";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -17,12 +19,23 @@ function readSelection(draftId: string, shotId: string): Selection | undefined {
   return row && { versionId: row.versionId, history: JSON.parse(row.history) };
 }
 
+export function assertHandoff(draft: Production, shot: Shot) {
+  if (!shot.handoff) return;
+  const index = draft.shots.findIndex(item => item.id === shot.id);
+  const previous = draft.shots[index - 1];
+  const warning = continuityWarning(previous, shot, previous && readSelection(draft.id, previous.id)?.versionId);
+  if (warning) throw new Error(`第 ${index + 1} 镜：${warning}`);
+}
+
 export function timelineInputSignature(draft: Production, shot: Shot, source: TimelineVersion["source"]) {
-  const studio = source === "studio" && draft.studio ? [draft.studio.cast, studioShot(draft, shot)] : null;
+  const spec = source === "studio" && draft.studio && studioShot(draft, shot);
+  const studio = spec && draft.studio ? [draft.studio.cast,
+    { ...spec, motion:{ move:spec.motion.move, notes:spec.motion.notes } }] : null;
   // Ignore draft revision and ordering. Only the effective inputs for this shot can stale its clip.
   const inputs = [shot.direction, shot.assetId, shot.refs, shot.seconds, shot.framing,
     shot.sourceStart ?? 0, Boolean(shot.keepAudio), shot.voiceId ?? null,
-    draft.script[shot.beat]?.action, shotLines(shot, draft.script), studio];
+    draft.script[shot.beat]?.action, shotLines(shot, draft.script), studio, ...(shot.crop ? [shot.crop] : []),
+    ...(shot.handoff ? [shot.handoff] : []), ...(source==="studio" ? directorStart(draft,shot) : []), ...(shot.plannedEnd ? [shot.plannedEnd] : [])];
   return createHash("sha256").update(JSON.stringify(inputs)).digest("hex");
 }
 

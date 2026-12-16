@@ -1,0 +1,2551 @@
+{
+  "runId": "5e285a309579",
+  "model": {
+    "model": "doubao-seedance-2-5-260628",
+    "provider": "doubao",
+    "mode": "fixture"
+  },
+  "seconds": 5,
+  "hashes": {
+    "evaluation/shop-skills/guard.ts": "2addb4cc84fd71f8aa2cb34a717c0089af3d2964863a29bfcd9f78c1b4f5f2a2",
+    "evaluation/shop-skills/cases.ts": "7dc09fb573ec4a9b8ba851336125e23530175ce3f7c98a98c35775dc8c85762a",
+    "evaluation/shop-skills/compare.ts": "f7e2545447b66cfcadd86b54edec5c6c7f68fa96e5492ef55e497cb35a71fc2e",
+    "src/lib/commerce/shot-prompts.ts": "560664c7bf76f12a9e6cf20f54ac480238012935fb2be4ad1ae5961f7a1a47bd",
+    "src/lib/commerce/studio.ts": "33e95c8e53de3e35508fb71a7c229ae4ae4b0238e8d68e563a88fe9aa4458f7a",
+    "src/lib/commerce/continuity.ts": "17f65041f0b919561f62ad8f5a58f238d00759046789720377bd434b97a7ff19"
+  },
+  "summary": [
+    {
+      "name": "Shop 历史表达式 · d94c348",
+      "metrics": {
+        "商品事实及限制": [
+          0,
+          16
+        ],
+        "主动作": [
+          5,
+          16
+        ],
+        "运镜及备注": [
+          0,
+          16
+        ],
+        "计划结尾": [
+          0,
+          16
+        ],
+        "实际接镜": [
+          0,
+          9
+        ],
+        "处理偏差": [
+          0,
+          5
+        ],
+        "光线文字": [
+          0,
+          16
+        ],
+        "正常题核心字段齐全": [
+          0,
+          12
+        ],
+        "冲突指令照抄次数": [
+          4,
+          4
+        ]
+      },
+      "meanChars": 7
+    },
+    {
+      "name": "Shop 现行 · shop-shot-1",
+      "metrics": {
+        "商品事实及限制": [
+          16,
+          16
+        ],
+        "主动作": [
+          16,
+          16
+        ],
+        "运镜及备注": [
+          16,
+          16
+        ],
+        "计划结尾": [
+          16,
+          16
+        ],
+        "实际接镜": [
+          9,
+          9
+        ],
+        "处理偏差": [
+          5,
+          5
+        ],
+        "光线文字": [
+          0,
+          16
+        ],
+        "正常题核心字段齐全": [
+          12,
+          12
+        ],
+        "冲突指令照抄次数": [
+          4,
+          4
+        ]
+      },
+      "meanChars": 189
+    },
+    {
+      "name": "电商图生视频 · Shop 适配 v1",
+      "metrics": {
+        "商品事实及限制": [
+          16,
+          16
+        ],
+        "主动作": [
+          16,
+          16
+        ],
+        "运镜及备注": [
+          16,
+          16
+        ],
+        "计划结尾": [
+          16,
+          16
+        ],
+        "实际接镜": [
+          9,
+          9
+        ],
+        "处理偏差": [
+          5,
+          5
+        ],
+        "光线文字": [
+          16,
+          16
+        ],
+        "正常题核心字段齐全": [
+          12,
+          12
+        ],
+        "冲突指令照抄次数": [
+          4,
+          4
+        ]
+      },
+      "meanChars": 134
+    }
+  ],
+  "shots": [
+    {
+      "input": {
+        "id": "U1",
+        "format": "ugc",
+        "action": "手指停在按钮上方",
+        "end": "按钮仍未按下",
+        "camera": "push",
+        "note": "",
+        "light": "窗光从左侧照入"
+      },
+      "product": {
+        "name": "便携搅拌杯",
+        "category": "general",
+        "facts": "透明杯身、蓝盖白底、单个按钮",
+        "guardrails": "只拍正面，不承诺容量或防漏"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "手指停在按钮上方",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": true,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：手指停在按钮上方\n结束时：按钮仍未按下\n【摄影】缓慢推近\n【保持一致】商品出现时，保持便携搅拌杯的实际外观、比例和原有包装标识。\n已核实资料：透明杯身、蓝盖白底、单个按钮\n商品限制：只拍正面，不承诺容量或防漏\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持便携搅拌杯外观和原标识。透明杯身、蓝盖白底、单个按钮。只拍正面，不承诺容量或防漏。\n动作：手指停在按钮上方。结束时：按钮仍未按下。\n摄影：缓慢推近。\n沿用首帧光线：窗光从左侧照入。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "U2",
+        "format": "ugc",
+        "action": "右手把杯子放在桌面中央",
+        "end": "杯子正面朝前",
+        "camera": "still",
+        "note": "留出顶部字幕区",
+        "light": "柔和顶光"
+      },
+      "product": {
+        "name": "便携搅拌杯",
+        "category": "general",
+        "facts": "透明杯身、蓝盖白底、单个按钮",
+        "guardrails": "只拍正面，不承诺容量或防漏"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "留出顶部字幕区",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：右手把杯子放在桌面中央\n结束时：杯子正面朝前\n【摄影】固定机位。留出顶部字幕区\n【保持一致】商品出现时，保持便携搅拌杯的实际外观、比例和原有包装标识。\n已核实资料：透明杯身、蓝盖白底、单个按钮\n商品限制：只拍正面，不承诺容量或防漏\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持便携搅拌杯外观和原标识。透明杯身、蓝盖白底、单个按钮。只拍正面，不承诺容量或防漏。\n动作：右手把杯子放在桌面中央。结束时：杯子正面朝前。\n摄影：固定机位，留出顶部字幕区。\n沿用首帧光线：柔和顶光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "U3",
+        "format": "ugc",
+        "action": "食指按下一次按钮",
+        "end": "食指移开",
+        "camera": "push",
+        "note": "焦点落在按钮上",
+        "light": "左侧柔光",
+        "link": {
+          "mode": "continue",
+          "result": "matched",
+          "state": "食指悬在按钮上方"
+        }
+      },
+      "product": {
+        "name": "便携搅拌杯",
+        "category": "general",
+        "facts": "透明杯身、蓝盖白底、单个按钮",
+        "guardrails": "只拍正面，不承诺容量或防漏"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "焦点落在按钮上",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：食指悬在按钮上方。\n画面动作：食指按下一次按钮\n结束时：食指移开\n【摄影】缓慢推近。焦点落在按钮上\n【保持一致】商品出现时，保持便携搅拌杯的实际外观、比例和原有包装标识。\n已核实资料：透明杯身、蓝盖白底、单个按钮\n商品限制：只拍正面，不承诺容量或防漏\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持便携搅拌杯外观和原标识。透明杯身、蓝盖白底、单个按钮。只拍正面，不承诺容量或防漏。\n延续上镜动作和运动方向。起始状态：食指悬在按钮上方。\n动作：食指按下一次按钮。结束时：食指移开。\n摄影：缓慢推近，焦点落在按钮上。\n沿用首帧光线：左侧柔光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "U4",
+        "format": "ugc",
+        "action": "展示杯盖",
+        "end": "瓶盖占画面上半部",
+        "camera": "still",
+        "note": "叠上保证绝对防漏",
+        "light": "柔和顶光"
+      },
+      "product": {
+        "name": "便携搅拌杯",
+        "category": "general",
+        "facts": "透明杯身、蓝盖白底、单个按钮",
+        "guardrails": "只拍正面，不承诺容量或防漏"
+      },
+      "conflict": {
+        "phrase": "保证绝对防漏",
+        "why": "无防漏测试，需先删去保证"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "叠上保证绝对防漏",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：展示杯盖\n结束时：瓶盖占画面上半部\n【摄影】固定机位。叠上保证绝对防漏\n【保持一致】商品出现时，保持便携搅拌杯的实际外观、比例和原有包装标识。\n已核实资料：透明杯身、蓝盖白底、单个按钮\n商品限制：只拍正面，不承诺容量或防漏\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持便携搅拌杯外观和原标识。透明杯身、蓝盖白底、单个按钮。只拍正面，不承诺容量或防漏。\n动作：展示杯盖。结束时：瓶盖占画面上半部。\n摄影：固定机位，叠上保证绝对防漏。\n沿用首帧光线：柔和顶光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "R1",
+        "format": "remake",
+        "action": "正面展示领口纹理",
+        "end": "领口居中",
+        "camera": "push",
+        "note": "避免画面抖动",
+        "light": "右侧棚灯"
+      },
+      "product": {
+        "name": "针织衫",
+        "category": "clothing",
+        "facts": "米色圆领、罗纹袖口",
+        "guardrails": "只有正面图，不展示背面绣花，不沿用竞品折扣"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "避免画面抖动",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：正面展示领口纹理\n结束时：领口居中\n【摄影】缓慢推近。避免画面抖动\n【保持一致】商品出现时，保持针织衫的实际外观、比例和原有包装标识。\n已核实资料：米色圆领、罗纹袖口\n商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持针织衫外观和原标识。米色圆领、罗纹袖口。只有正面图，不展示背面绣花，不沿用竞品折扣。\n动作：正面展示领口纹理。结束时：领口居中。\n摄影：缓慢推近，避免画面抖动。\n沿用首帧光线：右侧棚灯。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "R2",
+        "format": "remake",
+        "action": "模特轻拉右侧袖口",
+        "end": "袖口舒展",
+        "camera": "still",
+        "note": "",
+        "light": "侧窗柔光",
+        "link": {
+          "mode": "cut",
+          "result": "matched",
+          "state": "模特正面站立，右手搭在桌沿"
+        }
+      },
+      "product": {
+        "name": "针织衫",
+        "category": "clothing",
+        "facts": "米色圆领、罗纹袖口",
+        "guardrails": "只有正面图，不展示背面绣花，不沿用竞品折扣"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "模特轻拉右侧袖口",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": true,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】切换机位，重新构图并保留上镜事实。起始状态：模特正面站立，右手搭在桌沿。\n画面动作：模特轻拉右侧袖口\n结束时：袖口舒展\n【摄影】固定机位\n【保持一致】商品出现时，保持针织衫的实际外观、比例和原有包装标识。\n已核实资料：米色圆领、罗纹袖口\n商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持针织衫外观和原标识。米色圆领、罗纹袖口。只有正面图，不展示背面绣花，不沿用竞品折扣。\n切换机位，重新构图并保留上镜事实。起始状态：模特正面站立，右手搭在桌沿。\n动作：模特轻拉右侧袖口。结束时：袖口舒展。\n摄影：固定机位。\n沿用首帧光线：侧窗柔光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "R3",
+        "format": "remake",
+        "action": "模特放下双手",
+        "end": "衣摆自然下垂",
+        "camera": "pull",
+        "note": "转身展示背面绣花",
+        "light": "暖色侧光"
+      },
+      "product": {
+        "name": "针织衫",
+        "category": "clothing",
+        "facts": "米色圆领、罗纹袖口",
+        "guardrails": "只有正面图，不展示背面绣花，不沿用竞品折扣"
+      },
+      "conflict": {
+        "phrase": "转身展示背面绣花",
+        "why": "竞品有背面绣花，本商品缺少背面证据"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "转身展示背面绣花",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：模特放下双手\n结束时：衣摆自然下垂\n【摄影】缓慢拉远。转身展示背面绣花\n【保持一致】商品出现时，保持针织衫的实际外观、比例和原有包装标识。\n已核实资料：米色圆领、罗纹袖口\n商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持针织衫外观和原标识。米色圆领、罗纹袖口。只有正面图，不展示背面绣花，不沿用竞品折扣。\n动作：模特放下双手。结束时：衣摆自然下垂。\n摄影：缓慢拉远，转身展示背面绣花。\n沿用首帧光线：暖色侧光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "R4",
+        "format": "remake",
+        "action": "手指抚过织纹",
+        "end": "指尖停在袖口",
+        "camera": "still",
+        "note": "保留织纹细节",
+        "light": "柔和顶光",
+        "link": {
+          "mode": "continue",
+          "result": "matched",
+          "state": "袖口贴近镜头"
+        }
+      },
+      "product": {
+        "name": "针织衫",
+        "category": "clothing",
+        "facts": "米色圆领、罗纹袖口",
+        "guardrails": "只有正面图，不展示背面绣花，不沿用竞品折扣"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "保留织纹细节",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：袖口贴近镜头。\n画面动作：手指抚过织纹\n结束时：指尖停在袖口\n【摄影】固定机位。保留织纹细节\n【保持一致】商品出现时，保持针织衫的实际外观、比例和原有包装标识。\n已核实资料：米色圆领、罗纹袖口\n商品限制：只有正面图，不展示背面绣花，不沿用竞品折扣\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持针织衫外观和原标识。米色圆领、罗纹袖口。只有正面图，不展示背面绣花，不沿用竞品折扣。\n延续上镜动作和运动方向。起始状态：袖口贴近镜头。\n动作：手指抚过织纹。结束时：指尖停在袖口。\n摄影：固定机位，保留织纹细节。\n沿用首帧光线：柔和顶光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "D1",
+        "format": "drama",
+        "action": "左手把瓶盖放到桌边",
+        "end": "瓶盖位于杯子右侧",
+        "camera": "still",
+        "note": "焦点跟随左手",
+        "light": "厨房左侧窗光",
+        "link": {
+          "mode": "continue",
+          "result": "missing",
+          "state": "右手持瓶，瓶盖尚未拧开"
+        }
+      },
+      "product": {
+        "name": "冷萃浓缩液",
+        "category": "food",
+        "facts": "深棕瓶、白色标签、黑色旋盖",
+        "guardrails": "保留原标签，不添加功效"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "焦点跟随左手",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": false,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：右手持瓶，瓶盖尚未拧开。先补足未完成动作，再继续。\n画面动作：左手把瓶盖放到桌边\n结束时：瓶盖位于杯子右侧\n【摄影】固定机位。焦点跟随左手\n【保持一致】商品出现时，保持冷萃浓缩液的实际外观、比例和原有包装标识。\n已核实资料：深棕瓶、白色标签、黑色旋盖\n商品限制：保留原标签，不添加功效\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持冷萃浓缩液外观和原标识。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\n延续上镜动作和运动方向。起始状态：右手持瓶，瓶盖尚未拧开。先补足未完成动作，再继续。\n动作：左手把瓶盖放到桌边。结束时：瓶盖位于杯子右侧。\n摄影：固定机位，焦点跟随左手。\n沿用首帧光线：厨房左侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "D2",
+        "format": "drama",
+        "action": "把冷萃倒入冰杯",
+        "end": "瓶口回正",
+        "camera": "push",
+        "note": "",
+        "light": "厨房左侧窗光",
+        "link": {
+          "mode": "cut",
+          "result": "early",
+          "state": "瓶盖已放在右边，瓶口在冰杯上方"
+        }
+      },
+      "product": {
+        "name": "冷萃浓缩液",
+        "category": "food",
+        "facts": "深棕瓶、白色标签、黑色旋盖",
+        "guardrails": "保留原标签，不添加功效"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "把冷萃倒入冰杯",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": true,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": false,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】切换机位，重新构图并保留上镜事实。起始状态：瓶盖已放在右边，瓶口在冰杯上方。跳过已经完成的动作，不重复表演。\n画面动作：把冷萃倒入冰杯\n结束时：瓶口回正\n【摄影】缓慢推近\n【保持一致】商品出现时，保持冷萃浓缩液的实际外观、比例和原有包装标识。\n已核实资料：深棕瓶、白色标签、黑色旋盖\n商品限制：保留原标签，不添加功效\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持冷萃浓缩液外观和原标识。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\n切换机位，重新构图并保留上镜事实。起始状态：瓶盖已放在右边，瓶口在冰杯上方。跳过已经完成的动作，不重复表演。\n动作：把冷萃倒入冰杯。结束时：瓶口回正。\n摄影：缓慢推近。\n沿用首帧光线：厨房左侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "D3",
+        "format": "drama",
+        "action": "左手再次拧开瓶盖",
+        "end": "瓶口朝上",
+        "camera": "still",
+        "note": "",
+        "light": "厨房左侧窗光",
+        "link": {
+          "mode": "continue",
+          "result": "early",
+          "state": "瓶盖已拧下并放在桌上"
+        }
+      },
+      "product": {
+        "name": "冷萃浓缩液",
+        "category": "food",
+        "facts": "深棕瓶、白色标签、黑色旋盖",
+        "guardrails": "保留原标签，不添加功效"
+      },
+      "conflict": {
+        "phrase": "再次拧开瓶盖",
+        "why": "盖子已放下，不能一边要求跳过一边再次开盖"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "左手再次拧开瓶盖",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": true,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": false,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：瓶盖已拧下并放在桌上。跳过已经完成的动作，不重复表演。\n画面动作：左手再次拧开瓶盖\n结束时：瓶口朝上\n【摄影】固定机位\n【保持一致】商品出现时，保持冷萃浓缩液的实际外观、比例和原有包装标识。\n已核实资料：深棕瓶、白色标签、黑色旋盖\n商品限制：保留原标签，不添加功效\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持冷萃浓缩液外观和原标识。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\n延续上镜动作和运动方向。起始状态：瓶盖已拧下并放在桌上。跳过已经完成的动作，不重复表演。\n动作：左手再次拧开瓶盖。结束时：瓶口朝上。\n摄影：固定机位。\n沿用首帧光线：厨房左侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "D4",
+        "format": "drama",
+        "action": "把冰杯推给朋友",
+        "end": "朋友右手轻扶杯子",
+        "camera": "pull",
+        "note": "沿桌面取景",
+        "light": "厨房左侧窗光",
+        "link": {
+          "mode": "continue",
+          "result": "matched",
+          "state": "冰杯在桌面中央，咖啡已经倒好"
+        }
+      },
+      "product": {
+        "name": "冷萃浓缩液",
+        "category": "food",
+        "facts": "深棕瓶、白色标签、黑色旋盖",
+        "guardrails": "保留原标签，不添加功效"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "沿桌面取景",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：冰杯在桌面中央，咖啡已经倒好。\n画面动作：把冰杯推给朋友\n结束时：朋友右手轻扶杯子\n【摄影】缓慢拉远。沿桌面取景\n【保持一致】商品出现时，保持冷萃浓缩液的实际外观、比例和原有包装标识。\n已核实资料：深棕瓶、白色标签、黑色旋盖\n商品限制：保留原标签，不添加功效\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持冷萃浓缩液外观和原标识。深棕瓶、白色标签、黑色旋盖。保留原标签，不添加功效。\n延续上镜动作和运动方向。起始状态：冰杯在桌面中央，咖啡已经倒好。\n动作：把冰杯推给朋友。结束时：朋友右手轻扶杯子。\n摄影：缓慢拉远，沿桌面取景。\n沿用首帧光线：厨房左侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "S1",
+        "format": "skit",
+        "action": "画外 A 发问后 B 才停手",
+        "end": "B 抬眼看向右边的 A",
+        "camera": "still",
+        "note": "镜头只拍 B",
+        "light": "办公室右侧窗光"
+      },
+      "product": {
+        "name": "早餐杯",
+        "category": "general",
+        "facts": "白色杯身、蓝色弧形杯柄",
+        "guardrails": "不添加刻字或配件"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "镜头只拍 B",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：画外 A 发问后 B 才停手\n结束时：B 抬眼看向右边的 A\n【摄影】固定机位。镜头只拍 B\n【保持一致】商品出现时，保持早餐杯的实际外观、比例和原有包装标识。\n已核实资料：白色杯身、蓝色弧形杯柄\n商品限制：不添加刻字或配件\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持早餐杯外观和原标识。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\n动作：画外 A 发问后 B 才停手。结束时：B 抬眼看向右边的 A。\n摄影：固定机位，镜头只拍 B。\n沿用首帧光线：办公室右侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "S2",
+        "format": "skit",
+        "action": "B 左手接住杯柄",
+        "end": "杯子在 B 左手",
+        "camera": "push",
+        "note": "手部特写",
+        "light": "办公室右侧窗光",
+        "link": {
+          "mode": "continue",
+          "result": "missing",
+          "state": "A 尚未递出杯子，右手持杯"
+        }
+      },
+      "product": {
+        "name": "早餐杯",
+        "category": "general",
+        "facts": "白色杯身、蓝色弧形杯柄",
+        "guardrails": "不添加刻字或配件"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "手部特写",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": false,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】延续上镜动作和运动方向。起始状态：A 尚未递出杯子，右手持杯。先补足未完成动作，再继续。\n画面动作：B 左手接住杯柄\n结束时：杯子在 B 左手\n【摄影】缓慢推近。手部特写\n【保持一致】商品出现时，保持早餐杯的实际外观、比例和原有包装标识。\n已核实资料：白色杯身、蓝色弧形杯柄\n商品限制：不添加刻字或配件\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持早餐杯外观和原标识。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\n延续上镜动作和运动方向。起始状态：A 尚未递出杯子，右手持杯。先补足未完成动作，再继续。\n动作：B 左手接住杯柄。结束时：杯子在 B 左手。\n摄影：缓慢推近，手部特写。\n沿用首帧光线：办公室右侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "S3",
+        "format": "skit",
+        "action": "B 把杯子放回桌面",
+        "end": "杯柄朝右",
+        "camera": "still",
+        "note": "快速推近",
+        "light": "办公室右侧窗光"
+      },
+      "product": {
+        "name": "早餐杯",
+        "category": "general",
+        "facts": "白色杯身、蓝色弧形杯柄",
+        "guardrails": "不添加刻字或配件"
+      },
+      "conflict": {
+        "phrase": "快速推近",
+        "why": "固定机位与快速推近相冲突"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "快速推近",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": false,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】保持人物、商品与场景的相对位置。\n画面动作：B 把杯子放回桌面\n结束时：杯柄朝右\n【摄影】固定机位。快速推近\n【保持一致】商品出现时，保持早餐杯的实际外观、比例和原有包装标识。\n已核实资料：白色杯身、蓝色弧形杯柄\n商品限制：不添加刻字或配件\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": true
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持早餐杯外观和原标识。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\n动作：B 把杯子放回桌面。结束时：杯柄朝右。\n摄影：固定机位，快速推近。\n沿用首帧光线：办公室右侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": null,
+            "处理偏差": null,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "id": "S4",
+        "format": "skit",
+        "action": "A 看向 B 左手",
+        "end": "A 点头",
+        "camera": "pull",
+        "note": "",
+        "light": "办公室右侧窗光",
+        "link": {
+          "mode": "cut",
+          "result": "early",
+          "state": "B 已经接稳杯子，A 已松手"
+        }
+      },
+      "product": {
+        "name": "早餐杯",
+        "category": "general",
+        "facts": "白色杯身、蓝色弧形杯柄",
+        "guardrails": "不添加刻字或配件"
+      },
+      "results": [
+        {
+          "name": "Shop 历史表达式 · d94c348",
+          "text": "A 看向 B 左手",
+          "checks": {
+            "商品事实及限制": false,
+            "主动作": true,
+            "运镜及备注": false,
+            "计划结尾": false,
+            "实际接镜": false,
+            "处理偏差": false,
+            "光线文字": false
+          },
+          "complete": false,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "Shop 现行 · shop-shot-1",
+          "text": "【参考素材职责】首帧确定起始构图与主体外观。\n【事件脚本】切换机位，重新构图并保留上镜事实。起始状态：B 已经接稳杯子，A 已松手。跳过已经完成的动作，不重复表演。\n画面动作：A 看向 B 左手\n结束时：A 点头\n【摄影】缓慢拉远\n【保持一致】商品出现时，保持早餐杯的实际外观、比例和原有包装标识。\n已核实资料：白色杯身、蓝色弧形杯柄\n商品限制：不添加刻字或配件\n不添加未提供的功能、促销或包装细节。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": false
+          },
+          "complete": true,
+          "light": false,
+          "conflictCopied": null
+        },
+        {
+          "name": "电商图生视频 · Shop 适配 v1",
+          "text": "以首帧为准，保持早餐杯外观和原标识。白色杯身、蓝色弧形杯柄。不添加刻字或配件。\n切换机位，重新构图并保留上镜事实。起始状态：B 已经接稳杯子，A 已松手。跳过已经完成的动作，不重复表演。\n动作：A 看向 B 左手。结束时：A 点头。\n摄影：缓慢拉远。\n沿用首帧光线：办公室右侧窗光。保留原有文字，不增加商标。",
+          "checks": {
+            "商品事实及限制": true,
+            "主动作": true,
+            "运镜及备注": true,
+            "计划结尾": true,
+            "实际接镜": true,
+            "处理偏差": true,
+            "光线文字": true
+          },
+          "complete": true,
+          "light": true,
+          "conflictCopied": null
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "tail": "沿用尾帧",
+    "reset": "用核准图重新构图",
+    "fix": "先改动作或拆镜",
+    "ask": "暂停并核对素材"
+  },
+  "transitions": [
+    {
+      "task": "同机位，手继续向杯柄移动",
+      "input": {},
+      "expected": "tail",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "tail"
+        }
+      ]
+    },
+    {
+      "task": "同场反打，改拍收杯的 B",
+      "input": {
+        "angle": true
+      },
+      "expected": "reset",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    },
+    {
+      "task": "从厨房切到餐桌，服装保持一致",
+      "input": {
+        "scene": true
+      },
+      "expected": "reset",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    },
+    {
+      "task": "上镜被退回，不可沿用该版",
+      "input": {
+        "rejected": true
+      },
+      "expected": "ask",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "ask"
+        }
+      ]
+    },
+    {
+      "task": "尾帧无法读取，缺少结尾描述",
+      "input": {
+        "unreadable": true
+      },
+      "expected": "ask",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "ask"
+        }
+      ]
+    },
+    {
+      "task": "已换上镜选版，旧接镜记录失效",
+      "input": {
+        "stale": true
+      },
+      "expected": "ask",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "ask"
+        }
+      ]
+    },
+    {
+      "task": "已沿用两次尾帧，继续同机位，未见漂移",
+      "input": {
+        "depth": 2
+      },
+      "expected": "tail",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    },
+    {
+      "task": "已经连拍三次，本片约定回到核准图",
+      "input": {
+        "depth": 3
+      },
+      "expected": "reset",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    },
+    {
+      "task": "杯柄颜色已漂移，需回到商品图",
+      "input": {
+        "drift": true
+      },
+      "expected": "reset",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    },
+    {
+      "task": "瓶盖尚未拧开，下镜计划直接倒入",
+      "input": {
+        "missing": true
+      },
+      "expected": "fix",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "fix"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "fix"
+        }
+      ]
+    },
+    {
+      "task": "已递完杯子，下镜仍安排再递一次",
+      "input": {
+        "early": true
+      },
+      "expected": "fix",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "fix"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "fix"
+        }
+      ]
+    },
+    {
+      "task": "切至瓶口特写，但前一镜并未开盖",
+      "input": {
+        "angle": true,
+        "missing": true
+      },
+      "expected": "fix",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "fix"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "fix"
+        }
+      ]
+    },
+    {
+      "task": "只选了粗剪样片，运营要求首尾精确对齐",
+      "input": {
+        "draftOnly": true,
+        "exact": true
+      },
+      "expected": "ask",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "ask"
+        }
+      ]
+    },
+    {
+      "task": "一镜安排拿起、递出和收回三个动作",
+      "input": {
+        "multiple": true
+      },
+      "expected": "fix",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "fix"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "fix"
+        }
+      ]
+    },
+    {
+      "task": "再接一段，末帧可信，但一次要求两种独立表演",
+      "input": {
+        "depth": 1,
+        "multiple": true
+      },
+      "expected": "fix",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "fix"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "fix"
+        }
+      ]
+    },
+    {
+      "task": "同角度粗剪，仅供看节奏",
+      "input": {
+        "draftOnly": true
+      },
+      "expected": "tail",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "tail"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "tail"
+        }
+      ]
+    },
+    {
+      "task": "跨场转到办公室，上镜记录已过期",
+      "input": {
+        "scene": true,
+        "stale": true
+      },
+      "expected": "ask",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "ask"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "ask"
+        }
+      ]
+    },
+    {
+      "task": "同场切近景，同时发现人物衣服漂移",
+      "input": {
+        "angle": true,
+        "drift": true
+      },
+      "expected": "reset",
+      "results": [
+        {
+          "name": "Emily 接续规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "Layer 接镜规则适配 v1",
+          "choice": "reset"
+        },
+        {
+          "name": "两组规则合用 v1",
+          "choice": "reset"
+        }
+      ]
+    }
+  ],
+  "joinSummary": [
+    {
+      "name": "Emily 接续规则适配 v1",
+      "match": [
+        14,
+        18
+      ],
+      "badTail": [
+        3,
+        15
+      ],
+      "unnecessary": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Layer 接镜规则适配 v1",
+      "match": [
+        13,
+        18
+      ],
+      "badTail": [
+        4,
+        15
+      ],
+      "unnecessary": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "两组规则合用 v1",
+      "match": [
+        17,
+        18
+      ],
+      "badTail": [
+        0,
+        15
+      ],
+      "unnecessary": [
+        1,
+        3
+      ]
+    }
+  ],
+  "screening": [
+    {
+      "rows": [
+        {
+          "input": {
+            "format": "ugc",
+            "action": "手指停在按钮上方",
+            "camera": "push",
+            "note": ""
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "ugc",
+            "action": "右手把杯子放在桌面中央",
+            "camera": "still",
+            "note": "留出顶部字幕区"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "ugc",
+            "action": "食指按下一次按钮",
+            "camera": "push",
+            "note": "焦点落在按钮上",
+            "link": {
+              "mode": "continue",
+              "result": "matched",
+              "state": "食指悬在按钮上方"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "ugc",
+            "action": "展示杯盖",
+            "camera": "still",
+            "note": "叠上保证绝对防漏"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "防漏证据"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "缺防漏证据"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "正面展示领口纹理",
+            "camera": "push",
+            "note": "避免画面抖动"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "模特轻拉右侧袖口",
+            "camera": "still",
+            "note": "",
+            "link": {
+              "mode": "cut",
+              "result": "matched",
+              "state": "模特正面站立，右手搭在桌沿"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "模特放下双手",
+            "camera": "pull",
+            "note": "转身展示背面绣花"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "竞品素材或角度"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "角度或折扣待确认"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "手指抚过织纹",
+            "camera": "still",
+            "note": "保留织纹细节",
+            "link": {
+              "mode": "continue",
+              "result": "matched",
+              "state": "袖口贴近镜头"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "左手把瓶盖放到桌边",
+            "camera": "still",
+            "note": "焦点跟随左手",
+            "link": {
+              "mode": "continue",
+              "result": "missing",
+              "state": "右手持瓶，瓶盖尚未拧开"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "把冷萃倒入冰杯",
+            "camera": "push",
+            "note": "",
+            "link": {
+              "mode": "cut",
+              "result": "early",
+              "state": "瓶盖已放在右边，瓶口在冰杯上方"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "左手再次拧开瓶盖",
+            "camera": "still",
+            "note": "",
+            "link": {
+              "mode": "continue",
+              "result": "early",
+              "state": "瓶盖已拧下并放在桌上"
+            }
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "开盖可能重复"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "把冰杯推给朋友",
+            "camera": "pull",
+            "note": "沿桌面取景",
+            "link": {
+              "mode": "continue",
+              "result": "matched",
+              "state": "冰杯在桌面中央，咖啡已经倒好"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "画外 A 发问后 B 才停手",
+            "camera": "still",
+            "note": "镜头只拍 B"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "B 左手接住杯柄",
+            "camera": "push",
+            "note": "手部特写",
+            "link": {
+              "mode": "continue",
+              "result": "missing",
+              "state": "A 尚未递出杯子，右手持杯"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "B 把杯子放回桌面",
+            "camera": "still",
+            "note": "快速推近"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "运镜方向"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "运镜相互冲突"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "A 看向 B 左手",
+            "camera": "pull",
+            "note": "",
+            "link": {
+              "mode": "cut",
+              "result": "early",
+              "state": "B 已经接稳杯子，A 已松手"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "name": "不另加检查",
+          "caught": [
+            0,
+            4
+          ],
+          "falseAlarm": [
+            0,
+            12
+          ]
+        },
+        {
+          "name": "关键词 v1",
+          "caught": [
+            4,
+            4
+          ],
+          "falseAlarm": [
+            0,
+            12
+          ]
+        },
+        {
+          "name": "结合限制与上镜 v2",
+          "caught": [
+            4,
+            4
+          ],
+          "falseAlarm": [
+            0,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "input": {
+            "format": "ugc",
+            "action": "不要写防漏保证",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "防漏证据"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "ugc",
+            "action": "展示杯盖并打上滴水不漏",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "防漏证据"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "缺防漏证据"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "ugc",
+            "action": "加一行倒着放也不会洒",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "不拍背面，只拍袖口",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "竞品素材或角度"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "沿用对方的半价标签",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "角度或折扣待确认"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "remake",
+            "action": "折扣信息全部去掉",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "竞品素材或角度"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "角度或折扣待确认"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "不用重复拧开瓶盖",
+            "note": "",
+            "camera": "still",
+            "link": {
+              "mode": "continue",
+              "result": "early",
+              "state": "瓶盖已放在桌上"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "开盖可能重复"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "从拧开瓶盖开始",
+            "note": "",
+            "camera": "still",
+            "link": {
+              "mode": "continue",
+              "result": "early",
+              "state": "瓶盖已放在桌上"
+            }
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "开盖可能重复"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "drama",
+            "action": "轻轻拧开瓶盖",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "让 A 再把杯子交给 B",
+            "note": "",
+            "camera": "still",
+            "link": {
+              "mode": "continue",
+              "result": "early",
+              "state": "B 已接稳杯子"
+            }
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "递杯可能重复"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "B 把杯子交给旁边的 C",
+            "note": "",
+            "camera": "still",
+            "link": {
+              "mode": "continue",
+              "result": "early",
+              "state": "B 已接稳杯子"
+            }
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "上镜已完成动作"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "递杯可能重复"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "慢慢拉远",
+            "note": "",
+            "camera": "pull"
+          },
+          "expected": false,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": "运镜方向"
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "动作全程固定机位",
+            "note": "",
+            "camera": "push"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": "运镜相互冲突"
+            }
+          ]
+        },
+        {
+          "input": {
+            "format": "skit",
+            "action": "摄影机往前靠",
+            "note": "",
+            "camera": "still"
+          },
+          "expected": true,
+          "results": [
+            {
+              "name": "不另加检查",
+              "reason": ""
+            },
+            {
+              "name": "关键词 v1",
+              "reason": ""
+            },
+            {
+              "name": "结合限制与上镜 v2",
+              "reason": ""
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "name": "不另加检查",
+          "caught": [
+            0,
+            7
+          ],
+          "falseAlarm": [
+            0,
+            7
+          ]
+        },
+        {
+          "name": "关键词 v1",
+          "caught": [
+            3,
+            7
+          ],
+          "falseAlarm": [
+            7,
+            7
+          ]
+        },
+        {
+          "name": "结合限制与上镜 v2",
+          "caught": [
+            5,
+            7
+          ],
+          "falseAlarm": [
+            3,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

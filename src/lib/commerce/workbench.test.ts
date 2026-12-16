@@ -3,9 +3,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { AtlasCloudProvider } from "@/lib/providers/atlas-cloud";
-import { compilePrompt, recoveryDelayMs } from "./compiler";
-import { attachRemote, stepJob } from "./jobs";
+import { compilePrompt } from "./compiler";
+import { stepJob } from "./jobs";
 import { createBatch, previewBatch, readJob, store, workspace } from "./store";
 
 const brief = { accountId: "food", skuId: "sample", refs: ["product"], format: "ugc" as const, count: 2, duration: 5 };
@@ -55,38 +54,60 @@ describe("shop workbench", () => {
       compiled[0].bindings, 5, 1)).toThrow("品类");
   });
 
-  it("reserves an entire batch atomically and retains immutable inputs", () => {
-    expect(() => createBatch(brief, "misquoted", "atlas", 100)).toThrow("费用已变化");
-    const ids = createBatch(brief, "same-submit", "atlas", 120);
-    expect(createBatch(brief, "same-submit", "atlas", 120)).toEqual(ids);
-    expect(() => createBatch(brief, "over-cap", "atlas", 120)).toThrow("超出账号预算");
-    expect(workspace().accounts.find(account => account.id === "food")?.committed).toBe(120);
-    expect(createBatch(brief, "mock-run", "mock", 0)).toHaveLength(2);
+  it("rejects retired submissions even with legacy environment settings", () => {
+    expect(() => createBatch(brief, "paid", "atlas", 120)).toThrow("仅支持本地模拟");
+    expect(() => createBatch(brief, "misquoted", "mock", 100)).toThrow("费用已变化");
+    expect(store().prepare("SELECT id FROM jobs").all()).toHaveLength(0);
+  });
+
+  it("keeps mock submissions idempotent, free and immutable", () => {
+    const ids = createBatch(brief, "same-submit", "mock", 0);
+    expect(createBatch(brief, "same-submit", "mock", 0)).toEqual(ids);
+    expect(ids).toHaveLength(2);
+    expect(workspace().accounts.find(account => account.id === "food")?.committed).toBe(0);
     store().prepare("UPDATE dossiers SET facts='Edited' WHERE id='sample'").run();
     expect(readJob(ids[0]).snapshot.dossier.facts).toBe("Contains oats");
   });
 
-  it("honors a lowered budget before issuing a previously reserved request", async () => {
-    const [id] = createBatch(brief, "lowered-cap", "atlas", 120);
-    store().prepare("UPDATE accounts SET cap=119 WHERE id='food'").run();
-    try {
-      await expect(stepJob(id, true)).rejects.toThrow("预算低于占用额");
-      expect(readJob(id).status).toBe("queued");
-    } finally {
-      store().prepare("UPDATE accounts SET cap=120 WHERE id='food'").run();
-    }
+  it("isolates account limits from profile edits and rejects a stale budget", async () => {
+    const { POST } = await import("@/app/api/shop/route");
+    const post = (body: object) => POST(new Request("http://localhost/api/shop", { method: "POST",
+      headers: { host: "localhost", origin: "http://localhost", "content-type": "application/json" },
+      body: JSON.stringify(body) }));
+    const account = { action: "account", id: "budget-check", name: "@two", market: "US", language: "中文",
+      category: "general", voice: "轻松", positioning: "", presenter: "店长", strategy: "展示", style: "清晰",
+      seconds: 30, cap: 1000, jobCap: 300 };
+    const limits = { action: "account-budget", id: account.id, previousCap: 1000, previousJobCap: 300, cap: 2000, jobCap: 500 };
+    expect((await post(account)).ok).toBe(true);
+    expect((await post(limits)).ok).toBe(true);
+    const current = () => workspace().accounts.find(item => item.id === account.id);
+    expect(current()).toMatchObject({ cap: 2000, profile: { jobCap: 500, presenter: "店长", seconds: 30 } });
+    expect((await post({ ...limits, cap: 1 })).ok).toBe(false);
+    expect((await post({ ...account, keepBudget: true, voice: "干练" })).ok).toBe(true);
+    expect(current()).toMatchObject({ cap: 2000, voice: "干练", profile: { jobCap: 500 } });
+    // Old limits (2000 and 500 USD cents) are displayed in yuan before the first edit.
+    const cny = { action: "account-budget", id: account.id, previousCapFen: 13416, previousJobCapFen: 3354, capFen: 1500, jobCapFen: 350 };
+    expect((await post({ ...cny, jobCapFen: 0.1 })).ok).toBe(false);
+    expect((await post(cny)).ok).toBe(true);
+    expect((await post({ ...account, keepBudget: true })).ok).toBe(true);
+    expect(current()).toMatchObject({ cap: 223, profile: { capFen: 1500, jobCapFen: 350, jobCap: 52 } });
+    const edit = { ...cny, previousCapFen: 1500, previousJobCapFen: 350, capFen: 1499 };
+    expect((await post(edit)).ok).toBe(true);
+    expect((await post(edit)).ok).toBe(false);
+    expect((await post({ ...limits, previousCap: 223, previousJobCap: 52 })).ok).toBe(false);
+    expect(current()?.profile?.capFen).toBe(1499);
+    store().prepare("DELETE FROM account_profiles WHERE id=?").run(account.id);
+    store().prepare("DELETE FROM accounts WHERE id=?").run(account.id);
   });
 
-  it("requires confirmation and recovers an interrupted paid submission by task ID", async () => {
-    const [id] = createBatch(brief, "recover", "atlas", 120);
-    const job = readJob(id);
-    await expect(stepJob(job.id)).rejects.toThrow("明确确认");
-    store().prepare("UPDATE jobs SET status='submitting',updated=? WHERE id=?").run(Date.now() - recoveryDelayMs - 1, job.id);
-    expect((await stepJob(job.id)).status).toBe("uncertain");
-    expect((await stepJob(job.id, true)).status).toBe("uncertain");
-    attachRemote(job.id, "provider-task-123");
-    expect(readJob(job.id)).toMatchObject({ status: "submitted", remoteId: "provider-task-123", actual: null });
-    expect(() => attachRemote(job.id, "provider-task-123")).toThrow("已绑定");
+  it("lists only approved videos for operations, including those outside the first review page", async () => {
+    const [pending, approved] = createBatch(brief, "operations", "mock", 0);
+    store().prepare("UPDATE jobs SET status='approved' WHERE id=?").run(approved);
+    const { operationsData } = await import("./operations-store");
+    expect(operationsData().approved).toEqual([{ id: approved, accountId: "food", skuId: "sample", sku: "SNK-001", title: "Sample snacks" }]);
+    store().prepare("UPDATE jobs SET status='rejected' WHERE id=?").run(approved);
+    expect(operationsData().approved).toEqual([]);
+    expect(readJob(pending).status).not.toBe("approved");
   });
 
   it("paginates review jobs and exposes project progress metadata", async () => {
@@ -103,29 +124,12 @@ describe("shop workbench", () => {
     expect(progress).toMatchObject({ items: [], total: 0, offset: 0 });
   });
 
-  it("submits the ordered Atlas reference payload once and polls the stored task ID", async () => {
-    const upload = vi.spyOn(AtlasCloudProvider.prototype, "uploadLocalMedia")
-      .mockImplementation(async path => `https://media.example/${path.split("/").at(-1)}`);
-    const submit = vi.spyOn(AtlasCloudProvider.prototype, "submitVideoTask")
-      .mockResolvedValue({ taskId: "paid-task", modelId: "test-model" });
-    const poll = vi.spyOn(AtlasCloudProvider.prototype, "getTaskStatus")
-      .mockResolvedValue({ taskId: "paid-task", status: "processing" });
-    try {
-      const [id] = createBatch({ ...brief, count: 1, format: "remake", refs: ["pacing", "product", "presenter"] },
-        "adapter-test", "atlas", 60);
-      expect((await stepJob(id, true)).remoteId).toBe("paid-task");
-      expect(submit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
-        mode: "video-to-video",
-        referenceImageUrls: ["https://media.example/product.png", "https://media.example/presenter.png"],
-        referenceVideoUrls: ["https://media.example/pacing.mp4"],
-      }));
-      expect((await stepJob(id)).status).toBe("submitted");
-      expect(poll).toHaveBeenCalledExactlyOnceWith("paid-task");
-      expect(submit).toHaveBeenCalledTimes(1);
-    } finally {
-      upload.mockRestore();
-      submit.mockRestore();
-      poll.mockRestore();
-    }
+  it.each(["queued", "submitting", "submitted", "uncertain"])("leaves historical %s jobs and reserves intact", async status => {
+    const [id] = createBatch(brief, "legacy", "mock", 0);
+    store().prepare("UPDATE jobs SET mode='atlas', status=?, quoted=60, actual=NULL, remoteId='original' WHERE id=?").run(status, id);
+    const original = readJob(id);
+    await expect(stepJob(id)).rejects.toThrow("已停用");
+    expect(readJob(id)).toEqual(original);
+    expect(workspace().accounts.find(account => account.id === "food")?.committed).toBe(60);
   });
 });

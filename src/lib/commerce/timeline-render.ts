@@ -1,3 +1,4 @@
+import { cropFields } from "./clip-adjustments";
 import { randomUUID } from "node:crypto";
 import { renameSync } from "node:fs";
 import { rm } from "node:fs/promises";
@@ -10,7 +11,7 @@ import { studioCues } from "./studio";
 import { studioPath, studioStage } from "./studio-store";
 import { assetPath, store } from "./store";
 import { readTimelineVersion, selectTimelineVersion, timelineClipPath, timelineInputSignature } from "./timeline-store";
-import type { ClipCue, TimelineVersion } from "./timeline";
+import { fitStudioCaptions, type ClipCue, type TimelineVersion } from "./timeline";
 
 function shortText(value: unknown, max: number) {
   if (typeof value !== "string" || value.length > max) throw new Error("请检查版本名称与字幕字数");
@@ -54,7 +55,10 @@ export async function createTimelineVersion(draftId: string, revision: number, s
   const captions = makeCaptions(draft, shot, isStudio, video ? offset : 0, seconds, input.caption);
   const version: TimelineVersion = {
     id: versionId, shotId, title, source, sourceName: isStudio ? (studioStep === "motion" ? "当前逐镜视频" : "当前口型预览") : asset!.name,
-    assetId: isStudio ? null : asset!.id, sourceStart: video ? offset : 0, seconds, framing, keepAudio,
+    ...(source === "image" && { purpose: input.intentionalStill === true ? "still" as const : "placeholder" as const }),
+    ...(previous && { purpose: studioStep === "motion" && previous.modelChoice?.mode === "live"
+      ? "generated" as const : "simulation" as const }),
+    assetId: isStudio ? null : asset!.id, sourceStart: video ? offset : 0, seconds, framing, ...cropFields(framing, input.crop), keepAudio,
     voiceId: voice?.id ?? null, voiceName: voice?.name ?? null, captions, created: new Date().toISOString(),
     inputSignature: timelineInputSignature(draft, shot, source),
   };
@@ -62,7 +66,7 @@ export async function createTimelineVersion(draftId: string, revision: number, s
   const temporary = `${output}.${randomUUID()}.mp4`;
   try {
     await renderNormalizedClip({
-      source: sourcePath, video, offset: version.sourceStart, seconds, framing, keepAudio,
+      source: sourcePath, video, offset: version.sourceStart, seconds, framing, crop: version.crop, keepAudio,
       narration: voice && assetPath(voice), output: temporary, audio: true,
     });
     const rendered = await probeMedia(temporary);
@@ -96,11 +100,7 @@ function makeCaptions(draft: ReturnType<typeof readProduction>, shot: ReturnType
     return text ? [{ startSec: 0, endSec: seconds, text }] : [];
   }
   if (studio) {
-    return studioCues({ ...draft, shots: [shot] }).flatMap(cue => {
-      const startSec = Math.max(0, cue.startSec - offset);
-      const endSec = Math.min(seconds, cue.endSec - offset);
-      return endSec > startSec ? [{ ...cue, startSec, endSec }] : [];
-    });
+    return fitStudioCaptions(studioCues({ ...draft, shots: [shot] }), offset, seconds);
   }
   const { lineA, lineB } = shotLines(shot, draft.script);
   const lines = [lineA, lineB].map(clean).filter(Boolean);

@@ -21,8 +21,6 @@ interface NavItem {
   key: string;
   href: string;
   icon: string;
-  /** Director-mode-only entrance: hidden in beginner mode so creation stays a single path (工作台) */
-  proOnly?: boolean;
 }
 
 // Sidebar navigation model: two labeled sections + settings pinned at the bottom.
@@ -32,11 +30,7 @@ const NAV_SECTIONS: { labelKey: string; items: NavItem[] }[] = [
     labelKey: "navSectionCreate",
     items: [
       { key: "navShop", href: "/shop", icon: "film" },
-      { key: "navHome", href: "/start", icon: "home" },
-      { key: "navNew", href: "/project/new", icon: "plus", proOnly: true },
-      { key: "navClone", href: "/project/clone", icon: "film" },
-      { key: "navMediaLab", href: "/media-lab", icon: "scan", proOnly: true },
-      { key: "navBatch", href: "/batch", icon: "layers", proOnly: true },
+      { key: "navArchive", href: "/legacy", icon: "folder" },
     ],
   },
   {
@@ -88,20 +82,17 @@ function NavIcon({ name }: { name: string }) {
   );
 }
 
-/**
- * Global application shell: a persistent desktop sidebar (md+) plus a slim
- * mobile top bar. Mounted once in the root layout so every page shares ONE
- * logo, ONE language toggle and ONE set of module entrances.
- *
- * The sidebar carries two global switches:
- * - UI mode 小白/导演 — beginner mode keeps pages on the happy path, director
- *   mode reveals the pro tooling (director panel, per-shot camera etc.);
- * - collapse — icon-only rail, persisted per device.
- */
+// Shop owns its navigation. Only old project pages use the legacy shell.
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const t = useT("common");
   const pathname = usePathname();
-  const isShop = pathname === "/shop" || pathname?.startsWith("/shop/");
+  if (!pathname || ["/", "/start", "/settings", "/shop"].includes(pathname) || pathname.startsWith("/shop/")) {
+    return <>{children}</>;
+  }
+  return <LegacyShell pathname={pathname}>{children}</LegacyShell>;
+}
+
+function LegacyShell({ children, pathname }: { children: React.ReactNode; pathname: string }) {
+  const t = useT("common");
   const router = useRouter();
   const uiMode = useSettingsStore((s) => s.uiMode);
   const setUiMode = useSettingsStore((s) => s.setUiMode);
@@ -137,19 +128,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     });
   };
 
-  // beginner mode keeps ONE creation entrance (工作台); pro-only entrances stay in director mode
-  const sections = NAV_SECTIONS.map((s) => ({
-    ...s,
-    items: s.items.filter((i) => uiMode === "pro" || !i.proOnly),
-  })).filter((s) => s.items.length > 0);
+  const editingLegacy = pathname.startsWith("/project/");
+  const sections = NAV_SECTIONS;
   const visibleItems = sections.flatMap((s) => s.items);
 
   const active = visibleItems.reduce<string | null>((best, item) => {
     if (!pathname?.startsWith(item.href)) return best;
     return best && best.length >= item.href.length ? best : item.href;
   }, null);
-  const settingsActive = pathname?.startsWith("/settings") ?? false;
-
   const navLink = (item: NavItem) => (
     <Link
       key={item.key}
@@ -169,7 +155,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
       <aside className={`sticky top-0 cf-shell-side hidden h-dvh shrink-0 flex-col transition-[width] md:flex ${collapsed ? "w-14" : "w-56"}`}>
-        <Link href="/start" aria-label="ClipForge" className={`cf-shell-brand border-b border-border py-5 ${collapsed ? "justify-center" : "px-5"}`}>
+        <Link href="/shop" aria-label="ClipForge" className={`cf-shell-brand border-b border-border py-5 ${collapsed ? "justify-center" : "px-5"}`}>
           <img src="/icon.svg" alt="" width={30} height={30} className="rounded-[9px]" />
           {!collapsed && <span >ClipForge</span>}
         </Link>
@@ -187,7 +173,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className={`space-y-1 border-t border-border/50 py-3 ${collapsed ? "px-2" : "px-3"}`}>
           {/* UI mode: beginner ⇄ director (hidden when collapsed — expand to switch) */}
-          {!collapsed && !isShop && (
+          {editingLegacy && !collapsed && (
             <div className="mb-1 flex rounded-lg border border-border/50 p-0.5" title={t("uiModeTip")}>
               {(["simple", "pro"] as const).map((m) => (
                 <button
@@ -211,13 +197,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <TaskCenter collapsed={collapsed} />
           </div>
           <Link
-            href="/settings"
+            href="/shop?view=api-connections"
+            aria-label={t("settings")}
             title={collapsed ? t("settings") : undefined}
-            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${collapsed ? "justify-center px-0" : ""} ${
-              settingsActive
-                ? "bg-primary/15 font-medium text-primary"
-                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-            }`}
+            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted/50 hover:text-foreground ${collapsed ? "justify-center px-0" : ""}`}
           >
             <NavIcon name="gear" />
             {!collapsed && t("settings")}
@@ -241,7 +224,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Content column; mobile gets a slim top bar with a menu */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-50 flex h-12 items-center justify-between border-b border-border/50 bg-sidebar px-4 md:hidden">
-          <Link href="/start" className="flex items-center gap-2">
+          <Link href="/shop" className="flex items-center gap-2">
             <img src="/icon.svg" alt="" width={24} height={24} className="rounded-[7px]" />
             <span className="text-base font-semibold tracking-tight">ClipForge</span>
           </Link>
@@ -267,17 +250,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {t(item.key)}
                   </DropdownMenuItem>
                 ))}
-                {!isShop && <DropdownMenuItem onClick={() => setUiMode(uiMode === "simple" ? "pro" : "simple")}>
+                {editingLegacy && <DropdownMenuItem onClick={() => setUiMode(uiMode === "simple" ? "pro" : "simple")}>
                   {t(uiMode === "simple" ? "switchToDirector" : "switchToBasic")}
                 </DropdownMenuItem>}
-                <DropdownMenuItem onClick={() => router.push("/settings")}>
+                <DropdownMenuItem onClick={() => router.push("/shop?view=api-connections")}>
                   {t("settings")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </header>
-        <div className="min-w-0 flex-1">{children}</div>
+        <div className="min-w-0 flex-1">
+          <div className="border-b border-border px-5 py-3 text-sm text-muted-foreground">
+            旧版 ClipForge · 项目和任务独立保存，费用不计入 Shop 预算。
+            <Link className="ml-3 underline" href="/shop">返回 Shop 工作台</Link>
+          </div>
+          {children}
+        </div>
       </div>
     </div>
   );

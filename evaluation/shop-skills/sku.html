@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Shop 复测 · 同题分镜对照</title>
+<style>
+body{font:16px/1.65 system-ui;color:#1c342d;background:#f5f7f3;margin:32px auto;width:min(94%,1450px)}
+nav{position:sticky;top:0;background:#f5f7f3;padding:12px 0;border-bottom:2px solid #154d40}
+select{font:inherit;padding:6px;margin-right:24px;border:1px solid #829d8c;border-radius:6px}
+p,h1,h3{margin:6px 0}article{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+section{padding:15px;background:white;border:1px solid #d5e0da;border-radius:10px;min-width:0}
+small,summary{color:#426458}summary{cursor:pointer}strong{color:#a13f14}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}
+</style>
+<h1>同题分镜对照 · 剧情规划与运镜</h1>
+<p>Qwen3.5 9B · 本次重新推理 148 次 · 2026-12-15 · 仅比较文字。左侧是上轮原稿，右侧是本轮新稿。两侧用相同的新规则复查，规则核对和本地模型改稿分开统计。</p>
+<nav><label>题目 <select id="scene"></select></label><label>分镜 Skill <select id="skill"></select></label><span id="product"></span></nav>
+<main></main><script>
+const report=/*DATA*/null, rows=report.current.rows, scene=document.querySelector('#scene'), skill=document.querySelector('#skill');
+const formats={ugc:'达人体验',remake:'参考改编',drama:'剧情带货',skit:'双人趣味'};
+for(const name of new Set(rows.map(r=>r.job.case)))scene.add(new Option(name.replace(/[a-z]+/,f=>formats[f]+' ')+' 秒',name));
+for(const version of new Set(rows.map(r=>r.job.version)))skill.add(new Option(report.previous.labels[version],version));
+function el(p,t,text){const n=document.createElement(t);n.textContent=text??'';p.append(n);return n}
+function detail(p,label,text){const d=el(p,'details');el(d,'summary',label);el(d,'pre',text)}
+function show(){
+ const main=document.querySelector('main');main.replaceChildren();
+ const prod=report.current.inputs[scene.value].product;
+ document.querySelector('#product').textContent=[prod.name,prod.facts,prod.guardrails].join(' · ');
+ const pair=[report.previous,report.current].map(g=>g.rows.find(r=>r.job.case===scene.value&&r.job.version===skill.value));
+ for(const r of pair)if(r.flow)r.flow.model=report.rewrites?.find(a=>a.job.messageHash===r.job.messageHash);
+ const head=el(main,'article');
+ pair.forEach((r,k)=>{
+ const s=el(head,'section'),f=r.flow;
+ el(s,'h3',k?'新版节奏规划':'上轮商品脚本');
+ if(r.priorFlow)el(s,'small','上轮记录 · '+r.priorFlow.blocked.length+' 镜制作受阻');
+ if(!f)el(s,'strong','结构未通过，整稿未采用');
+ else{
+ el(s,'p',f.issues.length+' 条剧情提示 · '+f.edits.length+' 处规则建议 · 复查剩余 '+f.remaining.length+' 条 · 另有 '+f.blocked.length+' 镜制作受阻');
+ if(f.model){
+ el(s,f.model.edits.length?'p':'strong','本地模型 · '+f.model.attempts.length+' 轮 · '+(f.model.edits.length?f.model.edits.length+' 处候选通过文字复查':'未通过，保留原稿'));
+ detail(s,'查看逐轮返工与复查意见',JSON.stringify(f.model.attempts,null,2));
+ }
+ f.draft.script.forEach((a,i)=>{el(s,'p',(i+1)+'　'+a.action);review(s,f,'脚本',i)});
+ }
+ detail(s,'模型原始回答',r.response.text||r.response.error);
+ });
+ for(let i=0;i<Math.max(...pair.map(r=>r.flow?.draft.shots.length||0));i++){
+ const art=el(main,'article');
+ for(const r of pair){
+ const s=el(art,'section'),f=r.flow,a=f?.draft.shots[i];if(!a)continue;
+ el(s,'small','镜 '+(i+1)+'　'+a.seconds+' 秒 · 第 '+(a.beat+1)+' 段');
+ el(s,'p',a.direction);
+ if(f.camera)el(s,'small','规则处理后的运镜 · '+({push:'推近',pull:'拉远',still:'固定'})[f.camera[i]]+'　');
+ el(s,'small',[a.dialogue.lineA,a.dialogue.lineB].filter(Boolean).join(' / '));
+ review(s,f,'分镜',i);
+ for(const b of f.blocked.filter(b=>b.shot===i+1))el(s,'strong',b.errors.join(' '));
+ const p=f.prompts[i];if(p)detail(s,'查看规则处理后的首帧和视频指令',p.image+'\n\n'+p.video)
+ }}
+}
+function review(s,f,place,index){
+ const same=a=>a.place===place&&a.index===index;
+ for(const a of f.issues.filter(same))el(s,'strong',(a.blocking?'拦截':'提醒')+' · '+a.reason);
+ for(const a of f.edits.filter(same))el(s,'p','规则建议　'+a.after)
+ for(const a of f.model?.edits.filter(same)??[])el(s,'p','模型改稿　'+a.after).style.background='#e2f4df'
+}
+scene.value='drama90';skill.selectedIndex=1;scene.onchange=skill.onchange=show;show()
+</script></html>

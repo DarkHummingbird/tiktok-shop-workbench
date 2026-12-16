@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Shop · 创作 Skill 实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f3;color:#142f29;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0}
+main{width:min(1380px,94%);margin:28px auto 60px}header,.line,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:30px}h2{font-size:19px}h3{font-size:16px}
+small,.dim{font-size:14px;color:#546a62}b.tag{font:600 13px monospace;letter-spacing:.12em;color:#107454}
+nav{border-bottom:1px solid #c7d5ce;padding:18px 0;margin-bottom:16px}
+button,select,input{background:white;color:#154b3b;padding:8px 13px;border:1px solid #c7d5ce;border-radius:8px;font:inherit;max-width:100%}
+button,select,summary{cursor:pointer}button[aria-pressed=true]{background:#14563e;color:white;border-color:#14563e}button:hover{border-color:#1c7751}
+section,article{background:white;padding:19px 22px;border:1px solid #d7e0da;border-radius:14px;margin-bottom:15px;min-width:0}
+article{margin:0}section>*+*,article>*+*{margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.pill{display:inline-block;color:#17583f;background:#e0f1e6;padding:4px 10px;border-radius:7px;font-size:14px;font-weight:600}
+.amber{color:#84500f;background:#fff1d8}pre{overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.65 ui-monospace,monospace;padding:13px 16px;background:#f6f8f5;border-radius:8px;max-height:410px;overflow:auto}
+details{border-top:1px solid #e3e9e5;padding-top:10px}summary{font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px 12px;border-bottom:1px solid #e3ebe6;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#f2f6f2;color:#496456;white-space:nowrap}td:first-child{min-width:125px}input{width:365px}
+code{font:13px monospace}p{overflow-wrap:anywhere}.right{margin-left:auto}.rule{border-left:4px solid #277153;padding:5px 13px}
+</style>
+<main><header><div><b class="tag">TIKTOK SHOP　/　研发工具</b><h1>创作 Skill 实验室</h1></div><div id="meta"></div></header>
+<nav id="nav"></nav><div id="sheet"></div>
+<p class="dim">离线实验快照 · 正式项目和运营设置保持原样。原文以纯文本展示，页面不执行其中的命令。</p></main>
+<script>
+const d=/*REPORT*/null;
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pre=x=>'<pre>'+esc(typeof x==="string"?x:JSON.stringify(x,null,2))+'</pre>';
+const table=(keys,rows)=>'<table><thead><tr>'+keys.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const tabs=["同题对照","Shop 基线","原文与来源","版本与记录"];
+const ST=d.stages,pack=d.packages,short=v=>v.slice(0,10);
+let tab=0,stage="video",row=0;
+const names=v=>(pack[v].base?"Shop 修订 · ":"")+pack[v].name+" · "+short(v);
+const set=(id,html)=>$(id).innerHTML=html;
+function choose(list,sel,action,title){
+ return '<select aria-label="'+title+'" onchange="'+action+'">'+list.map(([k,v])=>'<option '+(sel===k?'selected ':'')+'value="'+esc(k)+'">'+esc(v)+'</option>').join("")+'</select>'
+}
+const card=(text)=>'<section>'+text+'</section>';
+function versions(stage){return d.sources.filter(x=>x.stage===stage&&pack[x.version].kind==="SKILL.md").map(x=>x.version)}
+function body(v){let src=pack[v];return src.files[src.path]}
+function compare(){
+ const list=versions(stage), first=d.active[stage], next=list.find(v=>pack[v].base===first)||list.find(v=>v!==first);
+ const inputs=d.inputs[stage], t=inputs[row][1], line=stage==="story"?t.product.name+" · "+t.seconds+" 秒":stage==="video"?t.action:t.scene;
+ set("sheet",card('<div class="line">'+Object.entries(ST).map(([k,x])=>'<button data-stage="'+k+'" aria-pressed="'+(stage===k)+'">'+x+'</button>').join("")+
+ '<span class="right pill">'+list.length+' 个版本 × '+inputs.length+' 题</span></div><div class="line">'+choose(inputs.map(([id,x],j)=>[j,id+"　"+(x.scene||x.action||x.product.name)]),row,'row=+this.value;compare()','对照题目')+'<b>'+esc(line)+'</b></div>'+
+ '<p class="rule">'+esc(stage==="video"?t.product.facts+"。"+t.product.guardrails+"。"+(t.link?"上镜："+t.link.state+"。":"")+"运镜备注："+(t.note||"无"):stage==="story"?t.product.guardrails+"。"+t.script.map(b=>b.action).join(" "):"只给定场景事实和选版状态，预期答案留给评分程序。")+'</p>'+
+ '<details><summary>查看双方相同的题目输入</summary>'+pre(t)+'</details>')+
+ '<div class="grid"><article id="left"></article><article id="right"></article></div>'+
+ '<section id="diff"></section>'+card('<h2>如何解读</h2><p>已校验完整正文、题目一致性和附件。在此比较的是规则内容。蓝本、原始 Skill 与本地改稿均未调用真实模型，不能用收件数评创作质量。</p>'));
+ document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>{stage=b.dataset.stage;row=0;compare()});
+ side("left",first);side("right",next)
+}
+function side(id,v){
+ const src=pack[v],rec=d.sources.find(x=>x.version===v).receipts[row];
+ set(id,'<div class="line"><h3>候选 '+(id==="left"?"A":"B")+'</h3><span class="pill">'+(d.active[stage]===v?"实验默认":"对照版本")+'</span></div>'+
+ choose(versions(stage).map(k=>[k,names(k)]),v,"side('"+id+"',this.value)","候选"+(id==="left"?"A":"B"))+
+ '<p>'+esc(src.purpose)+'</p><p class="dim">'+esc(src.origin)+' · '+esc(src.license)+' · '+rec.characters+' 字符 · '+rec.attachments+' 份参考文件</p>'+
+ '<p class="dim">输入 <code>'+short(rec.inputHash)+'</code>　请求 <code>'+short(rec.packetHash)+'</code></p>'+
+ '<details><summary>阅读全文与附件</summary>'+choose(Object.keys(src.files).map(p=>[p,p]),src.path,"this.nextElementSibling.textContent=pack['"+v+"'].files[this.value]","正文或附件")+pre(body(v))+'</details>');
+ $(id).dataset.ver=v;
+ const a=$("left").dataset.ver,b=$("right").dataset.ver;
+ if(!a||!b)return;
+ const related=pack[a].base===b||pack[b].base===a;
+ const original=pack[b].base===a?a:b, newer=original===a?b:a;
+ const add=related&&body(newer).startsWith(body(original));
+ set("diff",a===b?"两个位置选择了相同版本，请换一条对照。":add?'<h2>相对上游新增的规则</h2>'+pre(body(newer).slice(body(original).length).trim()):
+ '<h2>对照重点</h2><p>'+esc({story:"分段能否拍完、卖点有没有依据、长片台词是否重复。",video:"注意商品限制与镜头指令是否互相冲突，换机位后能否延续已完成动作。",join:"区分动作未完成、换角度重构、上镜版本已过期和必须暂停的情况。"}[stage])+'</p>')
+}
+function base(){
+ const prev=d.previous;
+ set("sheet",card('<h2>分镜初排 · '+d.boards.length+' 组 / '+d.boards.reduce((n,b)=>n+b.shots.length,0)+' 镜</h2><p>实跑 Shop 脚本和分镜函数。按段核对台词、动作、素材和时长。请展开单组查看输出。</p>'+
+ d.boards.map(b=>'<details><summary>'+esc(b.id)+'　'+esc(b.input.product.name)+'　'+b.shots.length+' 镜　'+Object.values(b.checks).filter(Boolean).length+'/'+Object.keys(b.checks).length+' 项符合</summary>'+
+ table(["秒","脚本段","镜头内容","台词 A / B"],b.shots.map(s=>[s.seconds,s.beat,s.direction,[s.lineA,s.lineB].filter(Boolean).join(" / ")]))+pre(b.checks)+'</details>').join(""))+
+ card('<h2>提示词和接镜 · 已有本地规则复跑</h2><p>下表只评价之前编写的规则适配代码，未给公开 Skill 原文打分。</p>'+
+ table(["本地实现","正常题核心字段齐全","照抄冲突（越少越好）"],prev.summary.map(r=>[r.name,r.metrics.正常题核心字段齐全.join("/"),r.metrics.冲突指令照抄次数.join("/")]))+
+ table(["接镜策略","与标注一致","错误沿用尾帧"],prev.joinSummary.map(r=>[r.name,r.match.join("/"),r.badTail.join("/")]))) )
+}
+function sources(){
+ const rows=[...d.catalog,...d.modules];
+ set("sheet",card('<h2>'+d.catalog.filter(x=>x.kind==="SKILL.md").length+' 份公开 Skill · 3 份分阶段模板 · '+d.modules.length+' 个项目条目</h2><p>索引项只存来源与摘要。首批候选保留原文，右侧可查看模板的独立校验结果。</p><div class="line"><input aria-label="检索来源" placeholder="搜索名称、用途、仓库或版本" id="search"><small id="num"></small></div><div id="list"></div>')+
+ card('<h2>ShortFilm 模板 · 独立核验</h2>'+d.sources.filter(x=>pack[x.version].kind==="提示词模板").map(x=>'<details><summary>'+esc(pack[x.version].purpose)+' · 变量已绑定</summary>'+pre(body(x.version))+'</details>').join("")));
+ function filter(){const selected=rows.filter(r=>JSON.stringify(r).toLowerCase().includes($("search").value.toLowerCase()));$("num").textContent=selected.length+" 条";set("list",table(["名称","来源","类别","版本","适用范围","许可线索"],selected.map(r=>[r.name,r.origin,r.kind+(r.stage?" · 已归档":""),short(r.version)+" / "+short(r.sha),[r.purpose,...(r.tags||[])].join(" · "),r.license])))}
+ $("search").oninput=filter;filter()
+}
+function history(){
+ set("sheet",card('<h2>实验默认版本 · 仅影响离线请求</h2>'+table(["任务","当前默认","待选版本数"],Object.keys(ST).map(s=>[ST[s],names(d.active[s]),versions(s).length-1]))+
+ '<p class="dim">切换与回退由研发命令执行。此页只读，制作项目不会引用这里的选择。</p>')+
+ card('<h2>变更记录</h2>'+table(["时间","动作","任务","版本","原因"],d.history.map(r=>{let x=r.data;return [new Date(x.at).toLocaleString("zh-CN"),{add:"新增",pin:"设为默认",rollback:"回退"}[x.action],ST[x.stage],names(x.version),x.reason]})))+
+ card('<h2>模拟回包评分 · '+d.grades.length+' 条</h2>'+ (d.grades.length?table(["版本","题目","通过项"],d.grades.map(g=>[short(g.source),g.case,Object.entries(g.checks).filter(x=>x[1]).map(x=>x[0]).join("、")])):'<p>尚无导入记录。请求核验与样片质量分开统计。</p>'))+
+ card('<h2>请求核验 · 共 '+d.sources.reduce((n,s)=>n+s.receipts.length,0)+' 条</h2>'+table(["任务","候选","正文校验值","数量"],d.sources.map(s=>[ST[s.stage],names(s.version),short(pack[s.version].sha),s.receipts.length]))))
+}
+function render(){
+ set("nav",tabs.map((t,n)=>'<button aria-pressed="'+(n===tab)+'" onclick="tab='+n+';render()">'+t+'</button>').join("")+'<span class="right dim">实验 '+d.runId+'</span>');
+ [compare,base,sources,history][tab]()
+}
+set("meta",'<span class="pill">本地验证 · ¥0</span>　<span class="pill amber">未运行真实模型</span>');render()
+</script></html>

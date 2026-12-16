@@ -1,5 +1,7 @@
+import { followCamera, motions } from "./camera";
+import { cuesToSrt } from "./timeline";
 import type { MediaChoice } from "./media-catalog";
-import { shotLines, type Production, type Shot } from "./storyboard";
+import { shotLines, speakerNames, type Production, type Shot } from "./storyboard";
 
 export const studioSteps = {
   cast: { label: "角色定妆", extension: "png", mime: "image/png" },
@@ -10,13 +12,13 @@ export const studioSteps = {
 } as const;
 export type StudioStep = keyof typeof studioSteps;
 export const palettes = { fern: "0x395b4b", teal: "0x265e68", clay: "0x8f5148", slate: "0x484a68" } as const;
-export const motions = { push: "缓慢推近", pull: "缓慢拉远", still: "固定机位" } as const;
+export { motions } from "./camera";
 export const voices = { warm: "低音节拍", bright: "高音节拍", gentle: "柔和节拍" } as const;
 
 export type CastLook = { name: string; notes: string; ref: string; palette: keyof typeof palettes };
 export type StudioShot = {
   frame: { ref: string; notes: string; cast: boolean; framing: Shot["framing"] };
-  motion: { move: keyof typeof motions; notes: string };
+  motion: { auto?: boolean; move: keyof typeof motions; notes: string };
   voice: { lineA: string; lineB: string; tone: keyof typeof voices; speed: number };
   sync: { offset: number; strength: "subtle" | "clear"; anchor: "left" | "right" };
 };
@@ -26,9 +28,7 @@ export type StudioProgress = { cast?: StageOutput; shots: Record<string, Partial
 export type StudioCut = { clips: { id: string; token: string }[]; captions: string };
 
 export function defaultStudio(draft: Production, presenterRefs: string[]): StudioConfig {
-  const { inputs, format } = draft;
-  const names = format === "skit" ? [inputs.actorA, inputs.actorB]
-    : format === "drama" ? [inputs.lead, inputs.opponent] : [inputs.presenter || "出镜人"];
+  const names = speakerNames(draft.format, draft.inputs);
   return {
     cast: names.map((name, index) => ({ name: name.slice(0, 80), notes: "",
       ref: presenterRefs[index] ?? "", palette: index === 0 ? "fern" : "clay" })),
@@ -37,9 +37,12 @@ export function defaultStudio(draft: Production, presenterRefs: string[]): Studi
 }
 
 export function studioShot(draft: Production, shot: Shot): StudioShot {
-  return draft.studio?.shots[shot.id] ?? {
+  const saved = draft.studio?.shots[shot.id];
+  if (saved && !saved.motion.auto) return saved;
+  if (saved) return { ...saved, motion: { ...saved.motion, move: followCamera(shot.direction, saved.motion.notes) } };
+  return {
     frame: { ref: shot.assetId, notes: shot.direction, cast: true, framing: shot.framing },
-    motion: { move: "push", notes: "" },
+    motion: { auto: true, move: followCamera(shot.direction), notes: "" },
     voice: { ...shotLines(shot, draft.script), tone: "warm", speed: 1 },
     sync: { offset: 0, strength: "clear", anchor: "right" },
   };
@@ -71,7 +74,5 @@ export function studioCues(draft: Production) {
 }
 
 export function studioSrt(draft: Production) {
-  const stamp = (s: number) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace(".", ",");
-  return studioCues(draft).map((cue, index) =>
-    `${index + 1}\n${stamp(cue.startSec)} --> ${stamp(cue.endSec)}\n${cue.text}\n`).join("\n");
+  return cuesToSrt(studioCues(draft));
 }

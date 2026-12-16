@@ -19,7 +19,7 @@ vi.mock("@/lib/db", () => ({ getDb: () => ({
     : [1, 2].map(shotId => ({ shotId, filePath: "frame.png" })) }) }),
 }) }));
 
-const target = { provider: "atlas-cloud", model: "wan3.0-video-prime", apiKey: "test-only", baseUrl: ATLAS_BASE_URL };
+const target = { provider: "alibaba", model: "wan3.0-video-prime", apiKey: "test-only", baseUrl: "https://example.invalid/v1" };
 const options = filmVideoRequest(target, { ...DEFAULT_VIDEO_PARAMS, resolution: "1080p" });
 async function call(body: Record<string, unknown>) {
   const req = new NextRequest("http://localhost/api/project/example/storyboard-film", {
@@ -37,11 +37,13 @@ beforeEach(() => {
 });
 
 describe("整片报价确认", () => {
-  it("按真实提交尺寸计价，缺省尺寸也使用实际的竖屏 720p", async () => {
+  it("按提交尺寸生成确认信息，不套用已停用平台的价格", async () => {
     const normal = await call({ ...target, dryRun: true });
     const high = await call({ ...options, dryRun: true });
-    expect(normal.data).toMatchObject({ model: FILM_FALLBACK_MODEL, swappedFrom: target.model, width: 720, height: 1280, estimate: { minUsd: 3.35, maxUsd: 6.7 } });
-    expect(high.data).toMatchObject({ width: 1080, height: 1920, estimate: { maxUsd: 15.08 } });
+    expect(normal.data).toMatchObject({ model: FILM_FALLBACK_MODEL, swappedFrom: target.model, width: 720, height: 1280 });
+    expect(high.data).toMatchObject({ width: 1080, height: 1920 });
+    expect(normal.data.estimate).toBeUndefined();
+    expect(high.data.estimate).toBeUndefined();
     expect(normal.data.previewKey).not.toBe(high.data.previewKey);
     expect(options).not.toHaveProperty("apiKey");
     expect(io.submit).not.toHaveBeenCalled();
@@ -61,28 +63,25 @@ describe("整片报价确认", () => {
     expect(io.submit).not.toHaveBeenCalled();
   });
 
-  it("费用或上限有变化时重新确认，相同预览才向模拟平台提交", async () => {
+  it("未知价格需确认，上限有变化时重新确认，相同预览才向模拟平台提交", async () => {
     const request = { ...options, spendCapUsd: 20 };
     const first = await call({ ...request, dryRun: true });
     const capChange = await call({ ...request, spendCapUsd: 1, acknowledgeOverCap: true, confirmedPreviewKey: first.data.previewKey });
     expect(capChange.status).toBe(409);
-    io.catalog.mockResolvedValue([{ model: FILM_FALLBACK_MODEL, priceBase: "0.25" }]);
-    const stale = await call({ ...request, confirmedPreviewKey: first.data.previewKey });
-    expect(stale.status).toBe(409);
+    const denied = await call({ ...request, confirmedPreviewKey: first.data.previewKey });
+    expect(denied.status).toBe(400);
     expect(io.submit).not.toHaveBeenCalled();
-    await call({ ...request, confirmedPreviewKey: stale.data.preview.previewKey, acknowledgeOverCap: true });
+    await call({ ...request, confirmedPreviewKey: first.data.previewKey, acknowledgeOverCap: true });
     expect(io.submit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ modelId: FILM_FALLBACK_MODEL, width: 1080, height: 1920, duration: 25 }));
   });
 
-  it("官方目录过期或当前没有报价时返回未知价格", async () => {
-    io.catalog.mockImplementationOnce((_, options) => {
-      options.onStatus({ source: "stale", fallback: true });
-      return [{ model: FILM_FALLBACK_MODEL, priceBase: "0.134" }];
-    });
-    const result = await call({ ...target, baseUrl: "https://API.ATLASCLOUD.AI:443/api/v1/", dryRun: true });
-    expect(result.data.platform).toBe("api.atlascloud.ai");
-    expect(result.data.estimate).toBeUndefined();
-    expect(io.catalog).toHaveBeenCalledTimes(1);
+  it.each(["atlas-cloud", "fal-ai", "replicate"])("对旧平台 %s 不读取目录、不上传素材、不提交", async provider => {
+    expect((await call({ ...target, provider, dryRun: true })).status).toBe(410);
+    expect((await call({ ...target, provider, acknowledgeOverCap: true })).status).toBe(410);
+    expect((await call({ ...target, baseUrl: ATLAS_BASE_URL, dryRun: true })).status).toBe(410);
+    expect(io.catalog).not.toHaveBeenCalled();
+    expect(io.remote).not.toHaveBeenCalled();
+    expect(io.submit).not.toHaveBeenCalled();
   });
 
   it("单图视频适配器在免费预览阶段返回逐镜工作流", async () => {

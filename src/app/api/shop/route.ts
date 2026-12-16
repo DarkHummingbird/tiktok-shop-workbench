@@ -1,32 +1,48 @@
-import { mediaChoice } from "@/lib/commerce/media-catalog";
-import { imageInput, inspectMediaImage, requireMediaConsent } from "@/lib/commerce/media-provider";
-import { checkMediaVideo, queueMediaVideo, videoTasks } from "@/lib/commerce/media-video-store";
+import { visionHistory } from "@/lib/commerce/vision-report";
+import { runVisionReview } from "@/lib/commerce/vision-review";
+import { adoptRepair, repairVisionShot } from "@/lib/commerce/vision-repair";
+import { inspectInputs, inspectCut } from "@/lib/commerce/preflight";
+import { generationPreview } from "@/lib/commerce/generation-preview";
+import { readLegacyScripts } from "@/lib/commerce/legacy-scripts";
+import { reserveSpend, finishSpend, spending, projectSpending } from "@/lib/commerce/spending";
+import { budgetLimits, ledgerLimit, maxBudgetFen } from "@/lib/commerce/budget";
+import { textEstimate } from "@/lib/commerce/cost-estimate";
+import { deliveryFilename } from "@/lib/commerce/delivery-label";
+import { intakeEstimate, intakeFields, intakePrompt } from "@/lib/commerce/product-intake";
+import { tmpdir } from "node:os";
+import { visionJson, checkMediaSelection, imageInput, inspectMediaImage, requireMediaConsent } from "@/lib/commerce/media-provider";
+import { attachVideoTask, checkMediaVideo, queueMediaVideo, videoTasks } from "@/lib/commerce/media-video-store";
 import { aiProviders } from "@/lib/commerce/ai-catalog";
 import { aiConnections, listAIModels, removeAIConnection, saveAIConnection } from "@/lib/commerce/ai-connections";
 import { backupStatus, backupStream, restoreBackup, selectRestore } from "@/lib/commerce/backup";
 
 import { setArchived } from "@/lib/commerce/archive";
-import { recentProjectProgress } from "@/lib/commerce/project-progress";
+import { type OpenTask, projectDashboard, projectPage, recentProjectProgress, reviewContext } from "@/lib/commerce/project-progress";
 import { decideScriptReview, runAPIScriptReview, runScriptReview, scriptReviewHistory } from "@/lib/commerce/script-review-store";
 import { imageKinds, imageLayouts, imageStyles } from "@/lib/commerce/product-images";
 import { imageDraftPath, listProductImages, makeProductImages, productImageFinals, productImagePlanFor, purifyProductImage, reviewProductImage, saveProductImage, selectProductImageFinal } from "@/lib/commerce/product-image-store";
+import { confirmDirector, previewDirector } from "@/lib/commerce/director-store";
+import { runAgentText, textTasks } from "@/lib/commerce/agent-text";
+import { confirmStoryRepair, latestStoryRepair, previewStoryRepair } from "@/lib/commerce/story-repair-store";
 import { converseAboutShot } from "@/lib/commerce/shot-conversation";
 import { skillHistory } from "@/lib/commerce/skill-history";
-import { reviseAgentShot, runCreationAgent, type AgentCommand } from "@/lib/commerce/creation-agent";
+import { changePreference, conversationHistory, preferences } from "@/lib/commerce/creative-memory";
+import { generateAgentIdea, reviseAgentShot, runCreationAgent, type AgentCommand } from "@/lib/commerce/creation-agent";
 import { inspectProductImage, analyzeCompetitor, checkProductFidelity } from "@/lib/commerce/visual-analysis";
 import { execFile } from "node:child_process";
 import { access, mkdir, mkdtemp, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
-import { categories, formats, isClipAsset, roles, type Asset, type Format, type Role } from "@/lib/commerce/compiler";
-import { commerceDir, assetPath, createBatch, jobPath, previewBatch, readJob, store, workspace, type Brief } from "@/lib/commerce/store";
-import { attachRemote, stepJob } from "@/lib/commerce/jobs";
+import { categories, formats, isClipAsset, productPhotoBytes, productPhotoCount, roles, type Asset, type Format, type Role } from "@/lib/commerce/compiler";
+import { commerceDir, assetPath, createBatch, jobPath, previewBatch, readJob, store, taskEvents, reviewHistory, workspace, workspaceAccounts, type Brief } from "@/lib/commerce/store";
+import { shopDiagnostics } from "@/lib/commerce/diagnostics";
+import { stepJob } from "@/lib/commerce/jobs";
 import { ffprobeBin } from "@/lib/ffmpeg-path";
 import { fileResponseStream } from "@/lib/file-response-stream";
 import { parseRangeHeader } from "@/lib/http-range";
 
-import { createVariants, listProductions, productionPreviews, queueProduction, readProduction, saveProduction, shotPath } from "@/lib/commerce/production-store";
-import { productionClip, productionClipSeconds, snapshotSubtitles, renderMockShot } from "@/lib/commerce/production-render";
+import { createVariants, listProductions, pendingScriptReview, productionPreviews, queueProduction, readProduction, saveProduction, shotPath } from "@/lib/commerce/production-store";
+import { productionClip, productionClipSeconds, snapshotSubtitles, snapshotVtt, renderMockShot } from "@/lib/commerce/production-render";
 
 import { reviewChecklist } from "@/lib/commerce/review";
 import { timelineCues } from "@/lib/commerce/storyboard";
@@ -38,7 +54,7 @@ import { operationsData, saveMetrics } from "@/lib/commerce/operations-store";
 
 import { studioCues, studioSteps } from "@/lib/commerce/studio";
 import { studioPath, studioProgress } from "@/lib/commerce/studio-store";
-import { renderStudioStep } from "@/lib/commerce/studio-render";
+import { renderStudioStep, timelineEdge } from "@/lib/commerce/studio-render";
 
 import { createTimelineVersion } from "@/lib/commerce/timeline-render";
 import { confirmTimelineVersion, readTimelineVersion, selectTimelineVersion, timelineClipPath, timelineState } from "@/lib/commerce/timeline-store";
@@ -87,17 +103,106 @@ function briefOf(body: Record<string, unknown>): Brief {
   };
 }
 
+function writeDossier(body: Record<string, unknown>, id: string) {
+  const db = store();
+  db.prepare(`INSERT INTO dossiers VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+    sku=excluded.sku,name=excluded.name,audience=excluded.audience,
+    facts=excluded.facts,claims=excluded.claims,evidence=excluded.evidence,guardrails=excluded.guardrails`)
+    .run(id, field(body.sku, "SKU", 80), field(body.name, "商品名称", 120), choice(body.category, categories, "品类"),
+      field(body.audience, "受众", 300, false), field(body.facts, "商品事实", 1400),
+      field(body.claims, "可用卖点", 800, false), field(body.evidence, "依据", 800, false),
+      field(body.guardrails, "限制", 800, false));
+}
+
+function writePersona(id: string, persona: string) {
+  store().prepare("INSERT INTO presenter_profiles VALUES (?,?) ON CONFLICT(id) DO UPDATE SET persona=excluded.persona").run(id, persona);
+}
+
+function insertAsset(asset: Asset) {
+  store().prepare("INSERT INTO assets VALUES (@id,@name,@role,@skuId,@extension,@mime)").run(asset);
+}
+
 async function upload(request: Request) {
   const declared = Number(request.headers.get("content-length"));
-  if (!Number.isSafeInteger(declared) || declared <= 0 || declared > uploadLimit + 8192) throw new Error("素材大小超过 32 MB 或缺少长度");
+  if (!Number.isSafeInteger(declared) || declared <= 0 || declared > uploadLimit + 32768) throw new Error("素材大小超过 32 MB 或缺少长度");
   const form = await request.formData();
-  const file = form.get("file");
-  if (!(file instanceof File) || !file.size || file.size > uploadLimit) throw new Error("请选择 32 MB 以内的素材");
+  const db = store();
+  if (form.get("action") === "recognize-new-product") {
+    const accountId = idField(form.get("accountId"));
+    const attempt = idField(form.get("attempt"));
+    const choice = await checkMediaSelection({
+      provider: form.get("provider"), model: form.get("model"), mode: "live",
+    }, "vision");
+    if (!choice) throw new Error("请选择已启用的识图模型");
+    requireMediaConsent(choice, form.get("confirmed") === "true");
+    const files = form.getAll("file");
+    if (files.length !== 1 || !(files[0] instanceof File) || files[0].size > 10 * 1024 ** 2) {
+      throw new Error("每次识别一张 10 MB 以内的 PNG 或 JPEG 图片");
+    }
+    // Keep unverified uploads out of assets and backups, even while probing.
+    const dir = await mkdtemp(join(tmpdir(), "shop-intake-"));
+    let image: string;
+    try {
+      const path = join(dir, "input");
+      await prepareAsset(files[0], "product", null, "待识别原图", path);
+      image = await imageInput(choice, path);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    reserveSpend("intake:" + attempt, "商品建档识图", { accountId, skuId: "" }, choice, intakeEstimate(choice));
+    return intakeFields(await visionJson(choice, image, intakePrompt));
+  }
+  if (form.get("action") === "dossier") {
+    const files = form.getAll("photos");
+    if (!files.length || files.length > productPhotoCount || files.reduce((n, f) => n + (f instanceof File ? f.size : 0), 0) > productPhotoBytes) {
+      throw new Error(`每次最多上传 ${productPhotoCount} 张商品原图，合计不超过 32 MB`);
+    }
+    const body = Object.fromEntries(form);
+    const id = body.id ? idField(body.id) : crypto.randomUUID();
+    // Stage files before opening the write transaction. A failed photo must not
+    // leave a half-created SKU, or change a previously verified dossier.
+    const staged: Asset[] = [];
+    try {
+      for (const file of files) {
+        try { staged.push(await prepareAsset(file, "product", id)); }
+        catch (error) {
+          const reason = error instanceof Error && !("code" in error) ? error.message : "无法解析，请检查图片";
+          throw new Error(`第 ${staged.length + 1} 张商品图未保存，${reason}`);
+        }
+      }
+      db.transaction(() => {
+        writeDossier(body, id);
+        staged.forEach(insertAsset);
+      }).immediate();
+      return { id };
+    } catch (error) {
+      await Promise.all(staged.map(asset => rm(assetPath(asset), { force: true })));
+      throw error;
+    }
+  }
   const role = choice<Role>(form.get("role"), roles, "素材用途");
   const skuId = form.get("skuId") ? idField(form.get("skuId")) : null;
   if (role === "product" && !skuId) throw new Error("请为商品原图选择 SKU");
-  const db = store();
   if (skuId && !db.prepare("SELECT 1 FROM dossiers WHERE id=?").get(skuId)) throw new Error("SKU 不存在");
+  const persona = role === "presenter" && !skuId ? field(form.get("persona") ?? "", "角色人设", 250, false) : "";
+  const tag = form.get("tag") ? choice(form.get("tag"), assetTags, "素材标签") : undefined;
+  const asset = await prepareAsset(form.get("file"), role, skuId, String(form.get("name") || ""));
+  try {
+    db.transaction(() => {
+      insertAsset(asset);
+      if (tag) db.prepare("INSERT INTO asset_tags VALUES (?,?)").run(asset.id, tag);
+      if (persona) writePersona(asset.id, persona);
+      if (asset.duration !== undefined) db.prepare("INSERT INTO asset_probes VALUES (?,?,?)").run(asset.id, asset.duration, Number(asset.audio));
+    })();
+    return { ...asset, ...(tag && { tag }), ...(persona && { persona }) };
+  } catch (error) {
+    await rm(assetPath(asset), { force: true });
+    throw error;
+  }
+}
+
+async function prepareAsset(file: FormDataEntryValue | null, role: Role, skuId: string | null, name?: string, temporaryPath?: string): Promise<Asset> {
+  if (!(file instanceof File) || !file.size || file.size > uploadLimit) throw new Error("请选择 32 MB 以内的素材");
   const bytes = Buffer.from(await file.arrayBuffer());
   const jpeg = bytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]));
   const png = bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
@@ -109,13 +214,18 @@ async function upload(request: Request) {
     throw new Error(voice ? "配音须为 WAV" : video ? "视频素材须为 MP4" : "图片须为 PNG 或 JPEG");
   }
   const asset: Asset = {
-    id: crypto.randomUUID(), name: field(String(form.get("name") || file.name), "素材名称", 180),
+    id: crypto.randomUUID(), name: field(name || file.name, "素材名称", 180),
     role, skuId, extension: voice ? "wav" : video ? "mp4" : jpeg ? "jpg" : "png",
     mime: voice ? "audio/wav" : video ? "video/mp4" : jpeg ? "image/jpeg" : "image/png",
   };
-  const path = assetPath(asset);
+  const path = temporaryPath ?? assetPath(asset);
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, bytes, { flag: "wx" });
+  try {
+    await writeFile(path, bytes, { flag: "wx" });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") await rm(path, { force: true });
+    throw error;
+  }
   try {
     const { stdout } = await run(ffprobeBin(), [
       "-v", "error", "-protocol_whitelist", "file", "-f", voice ? "wav" : video ? "mov" : jpeg ? "jpeg_pipe" : "png_pipe",
@@ -128,18 +238,17 @@ async function upload(request: Request) {
     const validFrame = stream && stream.width >= 2 && stream.height >= 2 && stream.width <= 8192 && stream.height <= 8192;
     if (voice ? (!audio || !(duration > 0 && duration <= 120)) :
         (!validFrame || (video && !(duration > 0 && duration <= (isClipAsset(role) ? 120 : 15))))) {
-      throw new Error("素材无效。节奏视频限 15 秒，实拍视频和配音限 120 秒");
+      throw new Error(video || voice ? "素材无效。节奏视频限 15 秒，实拍视频和配音限 120 秒" : "图片无效，宽高均须在 2 到 8192 像素之间");
     }
-    db.transaction(() => {
-      db.prepare("INSERT INTO assets VALUES (@id,@name,@role,@skuId,@extension,@mime)").run(asset);
-      if (form.get("tag")) db.prepare("INSERT INTO asset_tags VALUES (?,?)").run(asset.id, choice(form.get("tag"), assetTags, "素材标签"));
-      if (video || voice) db.prepare("INSERT INTO asset_probes VALUES (?,?,?)").run(asset.id, duration, Number(audio));
-    })();
-    return asset;
+    return { ...asset, ...((video || voice) && { duration, audio }) };
   } catch (error) {
     await rm(path, { force: true });
     throw error;
   }
+}
+
+function attachment(name: string) {
+  return `attachment; filename="${name.replace(/[^A-Za-z0-9_.-]/g, "_")}"; filename*=UTF-8''${encodeURIComponent(name)}`;
 }
 
 async function serve(request: Request, path: string, type: string, name?: string) {
@@ -152,14 +261,19 @@ async function serve(request: Request, path: string, type: string, name?: string
     "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store",
   };
   if (range) headers["Content-Range"] = `bytes ${range.start}-${range.end}/${size}`;
-  if (name) headers["Content-Disposition"] = `attachment; filename="${name}"`;
+  if (name) headers["Content-Disposition"] = attachment(name);
   return new Response(fileResponseStream(path, range ?? undefined), { status: range ? 206 : 200, headers });
 }
 
 export async function GET(request: Request) {
   if (!sameLocalRequest(request)) return new Response("Local workbench only", { status: 403 });
   const query = new URL(request.url).searchParams;
+  const requestId = request.headers.get("x-shop-request-id") ?? crypto.randomUUID();
   try {
+    if (query.has("legacyScripts") || query.has("legacyScript")) {
+      return Response.json(readLegacyScripts(query.get("legacyScript")), { headers: { "Cache-Control": "no-store" } });
+    }
+    if (query.has("visionHistory")) return Response.json(visionHistory(idField(query.get("visionHistory"))));
     const mediaProject = query.get("mediaVideoTasks");
     if (mediaProject) return Response.json(videoTasks(idField(mediaProject)));
     if (query.has("mediaSettings")) return Response.json({ liveEnabled: process.env.SHOP_LIVE_MEDIA === "1", connections: await aiConnections() });
@@ -173,6 +287,11 @@ export async function GET(request: Request) {
     if (imageScope) return Response.json(listProductImages(idField(imageScope)));
     const imageVersion = query.get("imageVersion");
     if (imageVersion) return await serve(request, imageDraftPath(idField(imageVersion)), "image/png");
+    if (query.has("projectCosts")) return Response.json(projectSpending(idField(query.get("projectCosts"))));
+    if (query.has("creativeHistory")) return Response.json(conversationHistory(query.get("account") ? idField(query.get("account")) : ""));
+    if (query.has("preferences")) return Response.json(preferences(idField(query.get("preferences"))));
+    if (query.has("storyRepair")) return Response.json(latestStoryRepair(idField(query.get("storyRepair"))),
+      { headers: { "Cache-Control": "no-store" } });
     const scope = query.get("skillRuns");
     if (scope) return Response.json(skillHistory(idField(scope)));
     const shotId = query.get("shot");
@@ -182,7 +301,13 @@ export async function GET(request: Request) {
       const id = idField(draftId);
       const version = readTimelineVersion(id, idField(timelineVersion));
       if (!version) return new Response(null, { status: 404 });
-      return await serve(request, timelineClipPath(id, version.id), "video/mp4");
+      const path = timelineClipPath(id, version.id);
+      const edge = query.get("edge");
+      if (edge === "first" || edge === "last" || edge === "middle") {
+        const png = await timelineEdge(path, edge === "middle" ? version.seconds / 2 : edge, true);
+        return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png", "Cache-Control": "private, max-age=3600" } });
+      }
+      return await serve(request, path, "video/mp4");
     }
     const studioToken = query.get("studio");
     if (studioToken && draftId) {
@@ -209,17 +334,33 @@ export async function GET(request: Request) {
       "Content-Disposition": `attachment; filename="shop-${new Date().toISOString().slice(0, 10)}.shopbackup"`,
       "Cache-Control": "no-store",
     } });
+    if (query.has("diagnostics")) return Response.json(await shopDiagnostics());
+    if (query.has("taskEvents")) return Response.json(taskEvents(idField(query.get("taskEvents"))));
+    if (query.has("reviewHistory")) return Response.json(reviewHistory(idField(query.get("reviewHistory"))));
+    if (query.has("budgets")) return Response.json(workspaceAccounts(), { headers: { "Cache-Control": "no-store" } });
     if (query.has("projectProgress")) {
-      const items = recentProjectProgress();
-      if (!query.has("meta")) return Response.json(items);
-      const limit = Math.max(1, Math.min(100, Number(query.get("limit")) || 100));
-      const offset = Math.max(0, Number(query.get("offset")) || 0);
-      return Response.json({ items: items.slice(offset, offset + limit), total: items.length, offset });
+      const data = workspace();
+      const { accounts, jobs } = data;
+      const tasks: OpenTask[] = [];
+      const items = recentProjectProgress(data, query.has("dashboard") ? tasks : undefined);
+      if (query.has("dashboard")) {
+        const account = query.get("account");
+        return Response.json(projectDashboard(items.filter(item => !account || item.accountId === account),
+          jobs.filter(job => !account || job.accountId === account),
+          tasks.filter(task => !account || task.accountId === account)), { headers: { "Cache-Control": "no-store" } });
+      }
+      return Response.json(query.has("meta") ? projectPage(items, query, accounts) : items);
+    }
+    if (query.has("assetUse")) {
+      const counts: Record<string, number> = Object.create(null);
+      for (const draft of listProductions()) for (const id of new Set(draft.refs)) counts[id] = (counts[id] ?? 0) + 1;
+      return Response.json(counts, { headers: { "Cache-Control": "no-store" } });
     }
     if (query.has("drafts")) return Response.json(listProductions());
     if (draftId) {
       const draft = readProduction(idField(draftId));
-      return Response.json({ draft, previews: productionPreviews(draft), studio: studioProgress(draft), timeline: timelineState(draft) });
+      return Response.json({ draft, pendingReview: pendingScriptReview(draft.id, draft.revision),
+        previews: productionPreviews(draft), studio: studioProgress(draft), timeline: timelineState(draft) });
     }
     const checkId = query.get("deliveryCheck");
     if (checkId) return Response.json(await checkDelivery(readJob(idField(checkId))));
@@ -261,13 +402,12 @@ export async function GET(request: Request) {
       const download = query.has("download");
       if (download && job.status !== "approved") return new Response("请先通过审核", { status: 409 });
       if (!job.snapshot.production || !["review", "approved", "rejected"].includes(job.status)) return new Response(null, { status: 404 });
-      const body = snapshotSubtitles({ ...job.snapshot, production: job.snapshot.production });
-      if (!download) return new Response("WEBVTT\n\n" + body.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2"), {
-        headers: { "Content-Type": "text/vtt; charset=utf-8" },
-      });
-      return new Response(body, { headers: {
-        "Content-Type": "application/x-subrip; charset=utf-8",
-        "Content-Disposition": `attachment; filename="tiktok-mock-${job.id}.srt"`,
+      const snapshot = { ...job.snapshot, production: job.snapshot.production };
+      const vtt = !download || query.get("format") === "vtt";
+      return new Response(vtt ? snapshotVtt(snapshot) : snapshotSubtitles(snapshot), { headers: {
+        "Content-Type": vtt ? "text/vtt; charset=utf-8" : "application/x-subrip; charset=utf-8",
+        "Cache-Control": "no-store",
+        ...(download && { "Content-Disposition": attachment(deliveryFilename(job, vtt ? "vtt" : "srt")) }),
       } });
     }
     const assetId = query.get("asset");
@@ -282,33 +422,39 @@ export async function GET(request: Request) {
       const download = query.has("download");
       if (download && job.status !== "approved") return new Response("请先通过审核", { status: 409 });
       if (!["review", "approved", "rejected"].includes(job.status)) return new Response(null, { status: 404 });
-      return await serve(request, jobPath(job.id), "video/mp4", download ? `tiktok-${job.snapshot.timelineCut ? "timeline" : job.mode}-${job.id}.mp4` : undefined);
+      return await serve(request, jobPath(job.id), "video/mp4", download ? deliveryFilename(job, "mp4") : undefined);
     }
     const data = workspace();
     if (query.has("jobLimit")) {
       const limit = Math.max(1, Math.min(100, Number(query.get("jobLimit")) || 100));
       const offset = Math.max(0, Number(query.get("jobOffset")) || 0);
-      return Response.json({ ...data, jobs: data.jobs.slice(offset, offset + limit), jobTotal: data.jobs.length, jobOffset: offset }, { headers: { "Cache-Control": "no-store" } });
+      const focus = query.get("focusJob");
+      if (focus) data.jobs.sort((a, b) => Number(b.id === focus) - Number(a.id === focus));
+      const jobs = data.jobs.slice(offset, offset + limit);
+      return Response.json({ ...data, jobs, reviewContext: reviewContext(jobs), jobTotal: data.jobs.length, jobOffset: offset }, { headers: { "Cache-Control": "no-store" } });
     }
+    if (query.has("jobAll")) return Response.json({ ...data, reviewContext: reviewContext(data.jobs) }, { headers: { "Cache-Control": "no-store" } });
+    if (query.has("ledger")) return Response.json({ data, lines: spending() }, { headers: { "Cache-Control": "no-store" } });
     if (query.has("costs")) {
       const records = data.jobs.map(({ id, accountId, mode, status, quoted, actual, remoteId, created }) =>
         ({ id, accountId, mode, status, quotedUsdCents: quoted, settledUsdCents: actual, remoteId, created }));
-      return Response.json(records, { headers: { "Content-Disposition": 'attachment; filename="shop-costs.json"' } });
+      return Response.json([...records, ...spending()].filter(row => !query.get("account") || row.accountId === query.get("account")), { headers: { "Content-Disposition": 'attachment; filename="shop-costs.json"' } });
     }
     return Response.json(data, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    return failure(error);
+    return failure(error, requestId);
   }
 }
 
-function failure(error: unknown) {
+function failure(error: unknown, requestId: string) {
   const message = error instanceof Error ? error.message : "操作失败";
   const failedCommand = message.startsWith("Command failed:");
-  return Response.json({ error: failedCommand ? "素材无法解析，请检查文件及 FFmpeg 安装" : message.replace("UNIQUE constraint failed: dossiers.sku", "SKU 编号已存在") }, { status: 400 });
+  return Response.json({ error: failedCommand ? "素材无法解析，请检查文件及 FFmpeg 安装" : message.replace("UNIQUE constraint failed: dossiers.sku", "SKU 编号已存在"), requestId }, { status: 400, headers: { "X-Shop-Request-Id": requestId } });
 }
 
 export async function POST(request: Request) {
   if (!sameLocalRequest(request)) return new Response("Local workbench only", { status: 403 });
+  const requestId = request.headers.get("x-shop-request-id") ?? crypto.randomUUID();
   try {
     const db = store();
     const contentType = request.headers.get("content-type") ?? "";
@@ -324,9 +470,10 @@ export async function POST(request: Request) {
     const body = await request.json() as Record<string, unknown>;
     switch (body.action) {
       case "make-product-images": {
-        const modelChoice = mediaChoice(body.modelChoice, body.parentId ? "edit" : "image");
+        const modelChoice = await checkMediaSelection(body.modelChoice, body.parentId ? "edit" : "image");
         requireMediaConsent(modelChoice, body.confirmed);
         return Response.json(await makeProductImages({
+          accountId: body.accountId ? idField(body.accountId) : undefined,
           requestId: idField(body.requestId), skuId: idField(body.skuId), sourceId: idField(body.sourceId),
           parentId: body.parentId ? idField(body.parentId) : undefined, planSlot: body.planSlot ? idField(body.planSlot) : undefined,
           kind: choice(body.kind, imageKinds, "图片用途"), style: choice(body.style, imageStyles, "风格"),
@@ -346,16 +493,31 @@ export async function POST(request: Request) {
         return Response.json(saveProductImage(idField(body.id)));
       case "save-ai-connection":
         return Response.json(await saveAIConnection(choice(body.provider, aiProviders, "厂商"),
-          field(body.key, "API Key", 512, false), field(body.model, "模型 ID", 160, false), field(body.workspace ?? "", "业务空间 ID", 63, false), body.textRate));
+          field(body.key, "API Key", 512, false), field(body.model, "模型 ID", 160, false), field(body.workspace ?? "", "业务空间 ID", 63, false), body.textRate, body.enabledModels));
       case "remove-ai-connection":
         await removeAIConnection(choice(body.provider, aiProviders, "厂商"));
         return Response.json({ ok: true });
       case "list-ai-models":
         return Response.json(await listAIModels(choice(body.provider, aiProviders, "厂商")));
-      case "run-api-script-review":
-        if (body.confirmed !== true) throw new Error("请先确认本次文字请求");
-        return Response.json(await runAPIScriptReview(idField(body.id),
-          integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "脚本版本"), choice(body.provider, aiProviders, "厂商")));
+      case "agent-text": {
+        const provider=choice(body.provider,aiProviders,"厂商");
+        const task=choice(body.task,textTasks,"文字任务");
+        const id=idField(body.id);
+        const revision=integer(body.revision,1,Number.MAX_SAFE_INTEGER,"版本");
+        return Response.json(await runAgentText(provider,task,{model:body.model,approval:body.approval,confirmed:body.confirmed},()=>{
+          if (task==="intent" || task==="concept") {
+            const {session,proof}=runCreationAgent(id,revision,{type:"resume"});
+            const {accountId,skuId}=session;
+            return {scope:{accountId,skuId},version:[id,revision,proof],run:client=>generateAgentIdea(id,revision,task,client)};
+          }
+          const {accountId,skuId}=readProduction(id);
+          return {scope:{accountId,skuId,projectId:id},version:[id,revision],run:client=>{
+            if (task==="review") return runAPIScriptReview(id,revision,client);
+            if (task==="repair") return previewStoryRepair(id,revision,client);
+            return previewDirector(id,revision,body.options,task,client);
+          }};
+        }));
+      }
       case "run-script-review":
         return Response.json(runScriptReview(idField(body.id), integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "脚本版本")));
       case "decide-script-review": {
@@ -364,6 +526,16 @@ export async function POST(request: Request) {
           integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "脚本版本"), body.selected.map(idField));
         return Response.json({ review, draftResult: { draft, previews: productionPreviews(draft),
           studio: studioProgress(draft), timeline: timelineState(draft) } });
+      }
+      case "creative-preference": {
+        const remove = choice(body.operation, { save: true, remove: true }, "操作") === "remove";
+        return Response.json(changePreference({
+          accountId: idField(body.accountId), skuId: body.skuId === "" ? "" : idField(body.skuId),
+          version: field(body.version, "偏好版本", 64, false),
+          opening: body.opening === null ? null : integer(body.opening, 0, 1, "开场偏好") as 0 | 1,
+          direction: field(body.direction, "拍摄要求", 100, false),
+          enabled: integer(body.enabled, 0, 1, "偏好开关"),
+        }, remove));
       }
       case "creation-agent": {
         const revision = integer(body.revision, 0, Number.MAX_SAFE_INTEGER, "对话版本");
@@ -377,16 +549,27 @@ export async function POST(request: Request) {
               refs: Array.isArray(body.refs) ? body.refs.map(idField) : undefined };
             break;
           }
+          case "preferences":
+            if (typeof body.skip !== "boolean") throw new Error("请选择是否使用偏好");
+            command = { type: "preferences", skip: body.skip }; break;
           case "resume": command = { type: "resume" }; break;
           case "route": command = { type: "route", format: choice(body.format, formats, "玩法") }; break;
           case "answer": command = { type: "answer", text: field(body.text, "补充资料", 300) }; break;
-          case "confirm": command = { type: "confirm", concept: integer(body.concept, 0, 1, "创意方案") }; break;
+          case "amend": {
+            if (!body.inputs || typeof body.inputs !== "object" || Array.isArray(body.inputs) ||
+              !Array.isArray(body.refs) || body.refs.length > 6) throw new Error("请核对资料和参考素材");
+            command = { type: "amend", inputs: body.inputs as Record<string, string>, refs: body.refs.map(idField),
+              pacingId: body.pacingId ? idField(body.pacingId) : undefined };
+            break;
+          }
+          case "confirm": command = { type: "confirm", concept: integer(body.concept, 0, 1, "创意方案"),
+            proof: field(body.proof, "方案核对标识，请重新读取对话", 64) }; break;
           default: throw new Error("未知的创作助手操作");
         }
         return Response.json(runCreationAgent(idField(body.id), revision, command));
       }
       case "shot-conversation": {
-        const command = choice(body.command, { resume: true, send: true, confirm: true }, "对话操作");
+        const command = choice(body.command, { resume: true, send: true, confirm: true, discard: true }, "对话操作");
         const result = converseAboutShot(idField(body.id), integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"),
           idField(body.shotId), command, integer(body.version, 0, Number.MAX_SAFE_INTEGER, "对话版本"),
           command === "send" ? field(body.text, "镜头修改指令", 600) : "");
@@ -412,14 +595,40 @@ export async function POST(request: Request) {
         setArchived(body.kind, idField(body.id), body.archived);
         return Response.json({ ok: true });
       }
+      case "account-budget": {
+        const id = idField(body.id);
+        const inYuan = body.capFen !== undefined || body.jobCapFen !== undefined;
+        const capFen = inYuan ? integer(body.capFen, 0, maxBudgetFen, "预算") : undefined;
+        const jobCapFen = inYuan ? integer(body.jobCapFen, 0, maxBudgetFen, "单条上限") : undefined;
+        const cap = capFen === undefined ? integer(body.cap, 0, 10_000_000, "预算") : ledgerLimit(capFen);
+        const jobCap = jobCapFen === undefined ? integer(body.jobCap, 0, 10_000_000, "单条上限") : ledgerLimit(jobCapFen);
+        db.transaction(() => {
+          const current = workspaceAccounts().find(item => item.id === id);
+          if (!current) throw new Error("账号不存在，请刷新费用");
+          const previous = budgetLimits(current);
+          if (inYuan
+            ? previous.capFen !== body.previousCapFen || previous.jobCapFen !== body.previousJobCapFen
+            : current.profile?.capFen !== undefined || current.cap !== body.previousCap || (current.profile?.jobCap ?? 0) !== body.previousJobCap) {
+            throw new Error("预算已在其他页面修改，请刷新费用后重新核对");
+          }
+          db.prepare("UPDATE accounts SET cap=? WHERE id=?").run(cap, id);
+          const profile = current.profile ?? { positioning: "", presenter: "", style: "", strategy: "", seconds: 15 };
+          db.prepare("INSERT INTO account_profiles VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload")
+            .run(id, JSON.stringify({ ...profile, jobCap, capFen, jobCapFen }));
+        }).immediate();
+        return Response.json({ id });
+      }
       case "account": {
         const id = body.id ? idField(body.id) : crypto.randomUUID();
         db.transaction(() => {
+        // A profile-only edit must preserve the current limits, including edits made in another tab.
+        const current = body.keepBudget === true ? workspaceAccounts().find(item => item.id === id) : undefined;
+        if (body.keepBudget === true && !current) throw new Error("账号不存在，请重新选择");
         db.prepare(`INSERT INTO accounts VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
           name=excluded.name,market=excluded.market,language=excluded.language,voice=excluded.voice,cap=excluded.cap`)
           .run(id, field(body.name, "账号名称", 100), choice(body.category, categories, "品类"),
             field(body.market, "市场", 60), field(body.language, "口播语言", 60), field(body.voice, "口播语气", 200),
-            integer(body.cap, 0, 10_000_000, "预算"));
+            current?.cap ?? integer(body.cap, 0, 10_000_000, "预算"));
         if (body.positioning !== undefined) {
           const profile = Object.fromEntries(["positioning", "presenter", "style", "strategy"].map(key => [key, field(body[key], key, 250, false)]));
           const presenterAssetId = body.presenterAssetId ? idField(body.presenterAssetId) : undefined;
@@ -427,20 +636,24 @@ export async function POST(request: Request) {
             throw new Error("常用达人图片须为共享人物参考");
           }
           db.prepare("INSERT INTO account_profiles VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload")
-            .run(id, JSON.stringify({ ...profile, presenterAssetId, jobCap: integer(body.jobCap ?? 0, 0, 10_000_000, "单条上限"), seconds: integer(body.seconds, 3, 90, "默认时长") }));
+            .run(id, JSON.stringify({ ...profile, presenterAssetId, capFen: current?.profile?.capFen, jobCapFen: current?.profile?.jobCapFen,
+              jobCap: current ? current.profile?.jobCap ?? 0 : integer(body.jobCap ?? 0, 0, 10_000_000, "单条上限"), seconds: integer(body.seconds, 3, 90, "默认时长") }));
         }
         }).immediate();
         return Response.json({ id });
       }
       case "dossier": {
         const id = body.id ? idField(body.id) : crypto.randomUUID();
-        db.prepare(`INSERT INTO dossiers VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
-          sku=excluded.sku,name=excluded.name,audience=excluded.audience,
-          facts=excluded.facts,claims=excluded.claims,evidence=excluded.evidence,guardrails=excluded.guardrails`)
-          .run(id, field(body.sku, "SKU", 80), field(body.name, "商品名称", 120), choice(body.category, categories, "品类"),
-            field(body.audience, "受众", 300, false), field(body.facts, "商品事实", 1400),
-            field(body.claims, "可用卖点", 800, false), field(body.evidence, "依据", 800, false),
-            field(body.guardrails, "限制", 800, false));
+        writeDossier(body, id);
+        return Response.json({ id });
+      }
+      case "presenter-profile": {
+        const id = idField(body.id);
+        const persona = field(body.persona, "角色人设", 250, false);
+        if (!db.prepare("SELECT 1 FROM assets WHERE id=? AND role='presenter' AND skuId IS NULL").get(id)) {
+          throw new Error("请选择共享人物图");
+        }
+        writePersona(id, persona);
         return Response.json({ id });
       }
       case "tag-asset": {
@@ -459,6 +672,16 @@ export async function POST(request: Request) {
         return Response.json(buildCreativeProjects(idField(body.accountId), idField(body.skuId), body.ids.map(idField),
           body.refs.map(idField), field(body.angle, "创意方向", 240, false), body.cuts as number[]));
       }
+      case "confirm-director": {
+        if (body.confirmed!==true) throw new Error("请先查看并确认出稿");
+        const draft = confirmDirector(idField(body.id),integer(body.revision,1,Number.MAX_SAFE_INTEGER,"版本"),idField(body.ticket));
+        return Response.json({ draft, previews: productionPreviews(draft), studio: studioProgress(draft), timeline: timelineState(draft) });
+      }
+      case "story-repair": {
+        if (body.confirmed !== true || typeof body.undo !== "boolean") throw new Error("请先确认画面改稿");
+        const draft = confirmStoryRepair(idField(body.id), integer(body.revision,1,Number.MAX_SAFE_INTEGER,"版本"), body.undo, body.preview);
+        return Response.json({ draft, previews: productionPreviews(draft), studio: studioProgress(draft), timeline: timelineState(draft) });
+      }
       case "save-production": {
         const draft = saveProduction(body.draft, body.revision);
         return Response.json({ draft, previews: productionPreviews(draft), studio: studioProgress(draft), timeline: timelineState(draft) });
@@ -474,12 +697,55 @@ export async function POST(request: Request) {
         await renderMockShot(id, idField(body.shotId), integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"));
         return Response.json({ previews: productionPreviews(readProduction(id)) });
       }
+      case "preview-generation": {
+        const draft = readProduction(idField(body.id));
+        const shot = draft.shots.find(item => item.id === body.shotId);
+        if (!shot || draft.revision !== body.revision) throw new Error("镜头或草稿已变化，请刷新后核对");
+        const step = body.step;
+        if (step !== "frame" && step !== "motion") throw new Error("请选择首帧或逐镜视频");
+        const model = await checkMediaSelection(body.modelChoice, step === "frame" ? "edit" : "video");
+        if (!model) throw new Error("请先选择模型");
+        const preview = generationPreview(draft, shot, step, model, body.videoSpec);
+        const inspection = await inspectInputs(draft, shot, preview);
+        return Response.json({ ...preview, inspection });
+      }
+      case "vision-inspect":
+      case "vision-repair":
+      case "vision-adopt": {
+        if (body.mode !== "fixture") throw new Error("视觉质检仅支持本地模拟");
+        const project = idField(body.id);
+        const revision = integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本");
+        const versions = body.expectedVersions;
+        if (body.action === "vision-inspect") return Response.json(await runVisionReview(project, revision, versions, body.targetShot ? idField(body.targetShot) : undefined));
+        if (body.confirmed !== true) throw new Error("请先确认本镜操作");
+        const target = { project, revision, versions, reportId: idField(body.reportId), shotId: idField(body.shotId) };
+        if (body.action === "vision-repair") {
+          const candidate = await repairVisionShot(target, field(body.instruction, "返工要求", 600),
+            choice(body.effect, { detail: true, move: true, bridge: true }, "示意效果"));
+          return Response.json({ candidate, timeline: timelineState(readProduction(project)) });
+        }
+        adoptRepair(target, idField(body.versionId));
+        return Response.json(timelineState(readProduction(project)));
+      }
+      case "inspect-cut": {
+        return Response.json(await inspectCut(idField(body.id),
+          integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"), body.expectedVersions));
+      }
       case "queue-media-video": {
-        const selected = mediaChoice(body.modelChoice, "video");
+        const selected = await checkMediaSelection(body.modelChoice, "video");
         if (!selected) throw new Error("请选择逐镜视频模型");
         requireMediaConsent(selected, body.confirmed);
         return Response.json(await queueMediaVideo(idField(body.id), idField(body.shotId),
-          integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"), idField(body.requestId), selected, body.videoSpec));
+          integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"), idField(body.requestId), selected, body.videoSpec, field(body.previewDigest, "本镜预览", 64)));
+      }
+      case "attach-media-video": {
+        if (body.confirmed !== true) throw new Error("请先核实原任务");
+        return Response.json(attachVideoTask(idField(body.id), idField(body.taskId), field(body.remoteId, "任务编号", 160)));
+      }
+      case "settle-spend": {
+        if (body.confirmed !== true) throw new Error("请核实厂商账单");
+        finishSpend(field(body.id, "费用编号", 200), integer(body.fen, 0, 100_000_000, "账单金额") / 100, "settled");
+        return Response.json({ ok: true });
       }
       case "check-media-video": {
         const id = idField(body.id);
@@ -490,10 +756,10 @@ export async function POST(request: Request) {
         const id = idField(body.id);
         const step = choice(body.step, studioSteps, "制作阶段");
         if (body.modelChoice && step !== "frame") throw new Error("请选择首帧图片或从分镜卡片提交视频任务");
-        const modelChoice = mediaChoice(body.modelChoice, "edit");
+        const modelChoice = await checkMediaSelection(body.modelChoice, "edit");
         requireMediaConsent(modelChoice, body.confirmed);
         await renderStudioStep(id, integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"),
-          step, step === "cast" ? undefined : idField(body.shotId), modelChoice);
+          step, step === "cast" ? undefined : idField(body.shotId), modelChoice, undefined, body.previewDigest);
         return Response.json(studioProgress(readProduction(id)));
       }
       case "create-timeline-version": {
@@ -515,19 +781,16 @@ export async function POST(request: Request) {
         return Response.json(timelineState(draft));
       }
       case "assemble-production": {
-        const id = queueProduction(idField(body.id), integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"), body.timeline === true ? "timeline" : body.studio === true);
+        const id = queueProduction(idField(body.id), integer(body.revision, 1, Number.MAX_SAFE_INTEGER, "版本"), body.timeline === true ? "timeline" : body.studio === true, body.expectedVersions);
         return Response.json(await stepJob(id));
       }
       case "preview":
         return Response.json(previewBatch(briefOf(body)));
       case "batch":
         return Response.json(createBatch(briefOf(body), idField(body.batchId),
-          choice(body.mode, { mock: true, atlas: true }, "生成模式"), integer(body.confirmedTotal, 0, 10_000_000, "费用")));
+          choice(body.mode, { mock: true }, "生成模式"), integer(body.confirmedTotal, 0, 10_000_000, "费用")));
       case "step":
-        return Response.json(await stepJob(idField(body.id), body.allowPaid === true));
-      case "attach":
-        attachRemote(idField(body.id), idField(body.remoteId));
-        break;
+        return Response.json(await stepJob(idField(body.id)));
       case "save-metric":
         saveMetrics([metricOf(body)]);
         break;
@@ -542,11 +805,15 @@ export async function POST(request: Request) {
         const asset = db.prepare("SELECT * FROM assets WHERE id=? AND role='product'").get(idField(body.id)) as Asset | undefined;
         const dossier = asset?.skuId && db.prepare("SELECT category FROM dossiers WHERE id=?").get(asset.skuId) as { category: keyof typeof categories } | undefined;
         if (!asset || !dossier) throw new Error("请选择绑定 SKU 的商品原图");
-        const modelChoice = mediaChoice(body.modelChoice, "vision");
+        const modelChoice = await checkMediaSelection(body.modelChoice, "vision");
         requireMediaConsent(modelChoice, body.confirmed);
         const result = await inspectProductImage(asset, dossier.category);
         if (!modelChoice) return Response.json(result);
-        const semantic = await inspectMediaImage(modelChoice, await imageInput(modelChoice, assetPath(asset)), result.semantic.map(item => item.label));
+        const input = await imageInput(modelChoice, assetPath(asset));
+        reserveSpend("vision:" + crypto.randomUUID(), "商品图识别", {
+          accountId: body.accountId ? idField(body.accountId) : undefined, skuId: asset.skuId!,
+        }, modelChoice, textEstimate(modelChoice.provider, modelChoice.model, "观察商品原图并提取四项可核对的字段，输出 JSON", 1000, undefined, 1));
+        const semantic = await inspectMediaImage(modelChoice, input, result.semantic.map(item => item.label));
         return Response.json({ ...result, semantic, modelChoice });
       }
       case "analyze-competitor": {
@@ -570,14 +837,25 @@ export async function POST(request: Request) {
         const note = field(body.note, "审核备注", 1000);
         db.transaction(() => {
           const job = readJob(idField(body.id));
+          const expected = integer(body.expectedUpdated, 0, Number.MAX_SAFE_INTEGER, "审核版本，请刷新列表");
+          if (expected !== job.updated) throw new Error("审核结论已变化，请刷新列表并核对最新记录");
+          const target = status === "rejected" && body.shotId ? idField(body.shotId) : undefined;
+          const ordinal = target ? job.snapshot.production?.shots.findIndex(shot => shot.id === target) ?? -1 : -1;
+          if (target && ordinal < 0) throw new Error("该镜头不在送审版本中");
           const checks = Object.keys(reviewChecklist(job.snapshot.dossier.category));
           const required = job.snapshot.production && status === "approved";
           if (required && (!Array.isArray(body.checks) || !checks.every(key => (body.checks as unknown[]).includes(key)))) {
             throw new Error("请逐项确认审核清单");
           }
-          const result = db.prepare("UPDATE jobs SET status=?, note=?, updated=? WHERE id=? AND status IN ('review','approved','rejected')")
-            .run(status, note, Date.now(), job.id);
+          const updated = Math.max(Date.now(), job.updated + 1);
+          const result = db.prepare("UPDATE jobs SET status=?, note=?, updated=? WHERE id=? AND updated=? AND status IN ('review','approved','rejected')")
+            .run(status, note, updated, job.id, expected);
           if (!result.changes) throw new Error("任务尚不可审核");
+          const historyId = crypto.randomUUID();
+          db.prepare("INSERT INTO job_review_history VALUES (?,?,?,?,?,?)")
+            .run(historyId, job.id, job.snapshot.production?.revision ?? null, status, note, updated);
+          if (target) db.prepare("INSERT INTO review_targets VALUES (?,?,?)").run(historyId, target, ordinal + 1);
+          if (status === "rejected") db.prepare("DELETE FROM job_reviews WHERE id=?").run(job.id);
           if (required) db.prepare("INSERT INTO job_reviews VALUES (?,?) ON CONFLICT(id) DO UPDATE SET checks=excluded.checks")
             .run(job.id, JSON.stringify(checks));
         }).immediate();
@@ -586,14 +864,15 @@ export async function POST(request: Request) {
       case "cancel": {
         const result = db.prepare(`UPDATE jobs SET status='failed',actual=0,error='已取消',updated=?
           WHERE id=? AND mode='atlas' AND status='queued'`).run(Date.now(), idField(body.id));
-        if (!result.changes) throw new Error("只能取消尚未提交的 Atlas 任务");
+        if (!result.changes) throw new Error("只能取消尚未提交的历史任务");
         break;
       }
       case "settle": {
+        if (body.confirmed !== true) throw new Error("请先核实历史任务的最终账单");
         const result = db.prepare(`UPDATE jobs SET actual=? WHERE id=? AND mode='atlas'
-          AND status IN ('review','approved','rejected','failed') AND remoteId IS NOT NULL`)
+          AND status <> 'queued' AND actual IS NULL`)
           .run(integer(body.actual, 0, 10_000_000, "实付金额"), idField(body.id));
-        if (!result.changes) throw new Error("须在远程任务结束后录入账单金额");
+        if (!result.changes) throw new Error("记录已核账或尚未提交，请刷新后核对");
         break;
       }
       default:
@@ -601,6 +880,6 @@ export async function POST(request: Request) {
     }
     return Response.json({ ok: true });
   } catch (error) {
-    return failure(error);
+    return failure(error, requestId);
   }
 }

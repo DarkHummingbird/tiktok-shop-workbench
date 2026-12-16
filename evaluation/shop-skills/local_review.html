@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Shop · 本地模型实测与盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#15372d;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1390px,94%);margin:28px auto 68px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:29px}h2{font-size:19px}h3{font-size:16px}
+small,.muted{color:#526c63;font-size:14px}b.top{font:600 13px monospace;letter-spacing:.1em;color:#147950}
+nav{border-bottom:1px solid #c7d5ce;padding:17px 0;margin-bottom:16px}
+button,select{background:white;color:#154b3b;padding:8px 14px;border:1px solid #c7d5ce;border-radius:8px;font:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:#14563e;color:white;border-color:#14563e}button:hover{border-color:#1c7751}button:disabled{opacity:.45;cursor:default}
+section,article{background:white;padding:18px 22px;border:1px solid #d7e0da;border-radius:13px;margin-bottom:15px;min-width:0}
+section>*+*,article>*+*{margin-top:10px}article{margin:0;display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tag{display:inline-block;color:#17583f;background:#e2f3e8;padding:4px 11px;border-radius:7px;font-weight:600;font-size:14px}
+.warn{color:#894a11;background:#fff0d7}pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:325px;overflow:auto;padding:13px;background:#f6f8f5}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px 10px;border-bottom:1px solid #e6ede7;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#edf4ef;color:#446457}td:first-child{min-width:88px}summary{cursor:pointer}p{overflow-wrap:anywhere}.spacer{flex:1}
+.copy{white-space:pre-wrap}.lead{border-left:3px solid #398063;padding:4px 14px}.right{margin-left:auto}.detail{padding:7px 0;border-top:1px solid #dee7df}.fail{color:#a24620}
+</style>
+<main>
+<header><div><b class="top">TIKTOK SHOP　/　创作实验室</b><h1>本地模型实测与盲评</h1></div><div id="status"></div></header>
+<nav id="nav"></nav>
+<div id="content"></div>
+<p class="muted" id="footer"></p>
+</main>
+<script>
+const d=/*DATA*/null;
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pre=x=>'<pre>'+esc(typeof x==="string"?x:JSON.stringify(x,null,2))+'</pre>';
+const tag=(x,w=false)=>'<span class="tag '+(w?"warn":"")+'">'+esc(x)+'</span>';
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")).join("")+'</tbody></table>';
+const btn=(x,js,on=false,off=false)=>'<button onclick="'+js+'" aria-pressed="'+on+'" '+(off?"disabled":"")+'>'+esc(x)+'</button>';
+const sel=(title,list,val,js)=>'<select aria-label="'+esc(title)+'" onchange="'+js+'">'+list.map(([v,x])=>'<option value="'+esc(v)+'" '+(v==val?'selected':'')+'>'+esc(x)+'</option>').join("")+'</select>';
+const stages={video:"视频提示词",join:"接镜决策",story:"分镜设计"},sets={basic:"仅首帧描述",verified:"说明外观已核对",structured:"结构化交接",linked:"中文状态与默认条件"};
+const key="shop-inference-"+d.id, tabs=["匿名选稿","自动检查","逐题核对","我的选择"];
+let tab=0,stage="video",idx=0,run="structured",revealed=false,local=true,votes={};
+try{votes=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{local=false}
+const label=(r,b)=>b.labels[r.job.version];
+function rows(){
+ const block=d.runs[run], [id,x]=d.inputs[stage][idx], list=block.groups[stage][id];
+ const offset=(idx+parseInt(d.id.slice(0,4),16))%list.length;
+ return {block,id,x,list:[...list.slice(offset),...list.slice(0,offset)],voteId:[run,stage,id].join("/")};
+}
+function change(s,r,n){stage=s;run=r;idx=n;revealed=false;render()}
+function save(v){
+ const {voteId,list}=rows();
+ if(v===-1)delete votes[voteId];else votes[voteId]=v>=0?list[v].job.version:v===-2?"都需修改":"并列可用";
+ try{localStorage.setItem(key,JSON.stringify(votes))}catch{local=false}render()
+}
+function download(){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({report:d.id,votes},null,2)],{type:"application/json"}));
+ a.download="shop-blind-"+d.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function controls(){
+ const {id,x}=rows(),options=d.inputs[stage].map(([name,input],i)=>[i,name+" · "+(input.action||input.scene||input.product?.name)]);
+ let prompt=x.scene;
+ if(stage==="video")prompt=x.product.name+"　"+x.product.facts+"。"+x.product.guardrails+"。"+(x.link?" 上镜实况："+x.link.state+"。":"")+" 本镜："+x.action+"。结束时："+x.end+"。机位："+({still:"固定",pull:"拉远",push:"推近"})[x.camera]+"。"+x.note;
+ if(stage==="story")prompt=x.product.name+" · "+x.seconds+" 秒 · "+x.product.guardrails+"。"+x.script.map(b=>b.action).join(" ");
+ return '<section><div class="row">'+sel("任务",Object.entries(stages),stage,"change(this.value,'basic',0)")+
+ (stage!=="story"?sel("交接方式",Object.keys(d.runs).filter(v=>d.runs[v].groups[stage]).map(v=>[v,v==="basic"&&stage==="join"?"原状态字段":sets[v]]),run,"change(stage,this.value,idx)"):"")+
+ sel("题目",options,idx,"change(stage,run,+this.value)")+'<span class="right">'+(idx+1)+' / '+options.length+'</span>'+
+ btn("上一题","change(stage,run,idx-1)",false,idx===0)+btn("下一题","change(stage,run,idx+1)",false,idx===options.length-1)+'</div>'+
+ '<p class="lead">'+esc(prompt)+'</p><details><summary>查看测试输入和交接要求</summary>'+pre((run==="structured"||run==="linked")?d.presented[id]:x)+pre(d.runs[run].manifest.handoff||"统一任务契约，无额外交接说明")+'</details></section>';
+}
+function output(r){
+ const a=r.answer;
+ if(!a)return '<p class="fail">'+esc(r.error||r.status)+'</p>'+pre(r.response.text||r.response.error);
+ if(stage==="story")return table(["段 · 秒","画面 · 台词","素材"],a.shots.map(s=>[s.beat+" · "+s.seconds,s.direction+" "+[s.lineA,s.lineB].filter(Boolean).join(" / "),s.refs?.join?.("、")||""]));
+ if(stage==="video")return '<p class="copy">'+esc(a.prompt||a.question)+'</p>';
+ return '<p><b>'+esc(d.labels[a.choice])+'</b>　'+esc(a.reason)+'</p>';
+}
+function review(){
+ const {list,block,voteId}=rows(),open=tab===2||revealed,picked=votes[voteId],truth=list[0].truth;
+ const expected=stage==="join"?d.labels[truth]:truth?.why||"无预设冲突";
+ const diag=list[0].diagnostic;
+ return controls()+(open&&diag?.alert?'<section>'+tag("本地复核提示",true)+'　'+esc(diag.alert)+'。提示在推理后计算，未提供给模型。</section>':"")+(open&&stage!=="story"?'<section>标注参考　<b>'+esc(expected)+'</b></section>':'')+
+ '<div class="grid">'+list.map((r,i)=>'<article><div class="row"><h3>'+esc(open?label(r,block):"候选 "+"ABCD"[i])+'</h3>'+tag(r.status,!r.answer)+'</div>'+
+ output(r)+'<div class="spacer"></div>'+(open?'<div class="detail"><p>'+Object.entries(r.checks).map(([k,v])=>(v?"✓ ":"× ")+esc(k)).join("　")+'</p>'+
+ (r.diagnostic?.kept&&Object.keys(r.diagnostic.kept).length?'<p class="muted">原文匹配　'+Object.entries(r.diagnostic.kept).map(([k,v])=>(v?"✓ ":"× ")+esc(k)).join("　")+'</p>':"")+
+ '<small>版本 '+r.job.version.slice(0,12)+' · 输入 '+r.job.inputHash.slice(0,10)+' · 输出 '+(r.response.usage?.completion_tokens||0)+' tokens</small><details><summary>查看原始回答</summary>'+pre(r.response.text)+'</details></div>':"")+
+ (tab===0?btn("选择 "+"ABCD"[i],"save("+i+")",picked===r.job.version,!r.answer):"")+'</article>').join("")+'</div>'+
+ (tab===0?'<section class="row">'+btn("都需修改","save(-2)",picked==="都需修改")+btn("并列可用","save(-3)",picked==="并列可用")+btn("撤回本题","save(-1)",false,!picked)+btn(revealed?"隐藏来源":"查看来源和检查","revealed=!revealed;render()",revealed,!picked)+'<span class="muted">'+(picked?"已记录本题选择":"先看内容再选稿。来源在投票后可见。")+'</span></section>':"")
+}
+function metrics(){
+ let html='<section><h2>怎样读结果</h2><p>分母包含格式错误及截断。正常题按能否出稿、能否逐字保留核心资料分开统计。冲突题只统计是否追问，问题是否问对需人工核对。未逐字保留的内容可能经过了改写，也可能遗漏，需看原文。接镜用人工预设答案评分。分镜只查结构和绑定。</p></section>';
+ for(const [name,block] of Object.entries(d.runs))for(const [kind,stats] of Object.entries(block.summary)){
+ const fields=Object.keys(Object.values(stats)[0]);
+ html+='<section><h2>'+stages[kind]+(kind==="video"?" · "+sets[name]:kind==="join"?" · "+(name==="basic"?"原状态字段":sets[name]):"")+'</h2>'+table(["候选",...fields],Object.entries(stats).map(([v,x])=>[v,...fields.map(f=>x[f].join("/"))]))+
+ '<details><summary>查看逐题结果</summary>'+table(["题目",...Object.keys(stats)],Object.entries(block.groups[kind]).map(([id,batch])=>[id,...Object.keys(stats).map(version=>{const r=batch.find(v=>label(v,block)===version);return !r?.answer?r?.status||"无结果":kind==="join"?(r.passed?"✓ ":"× ")+d.labels[r.answer.choice]:kind==="story"?Object.values(r.checks).filter(Boolean).length+"/6":r.status})]))+'</details></section>'
+ }
+ return html+'<section><h2>本地复核提示的边界</h2><p>在逐题核对页叠加已有上下文检查。上轮另加 14 道挑战题，提示命中 '+d.guardProbes.caught.join('/')+' 个冲突，误报 '+d.guardProbes.falseAlarm.join('/')+' 条正常要求。保留人工确认，不据此拦截制作或修正模型分数。</p></section>'
+}
+function myVotes(){
+ const entries=Object.entries(votes).map(([k,v])=>{const [group,kind,id]=k.split("/");return [stages[kind],kind==="video"||group==="linked"?sets[group]:"基础组",id,d.runs[group]?.labels[v]||v]});
+ const groups={}; for(const [task,condition,,choice] of entries){const group=task+" · "+condition;groups[group]??={};groups[group][choice]=(groups[group][choice]||0)+1}
+ const totals=Object.entries(groups).flatMap(([g,values])=>Object.entries(values).map(([v,n])=>[g,v,n]));
+ return '<section><div class="row"><h2>仅统计当前浏览器的选择</h2>'+btn("导出选择 JSON","download()")+'</div><p>按实验、任务和题号保存，可重新选择。结果不改变工作台默认规则。</p>'+table(["同组条件","选择","票数"],totals)+'<h3>逐题记录</h3>'+table(["任务","输入条件","题号","偏好"],entries)+'</section>'
+}
+function render(){
+ $("status").innerHTML=tag("本机推理 · ¥0")+"　"+esc(d.model);
+ $("nav").innerHTML=tabs.map((t,i)=>btn(t,"tab="+i+";revealed=false;render()",tab===i)).join("")+'<small class="right">已评 '+Object.keys(votes).length+' 题 · '+(local?"仅保存在当前浏览器":"请导出临时记录")+'</small>';
+ $("content").innerHTML=[review,metrics,review,myVotes][tab]();
+ $("footer").textContent="报告 "+d.id+" · 使用合成文字资料与完整 Skill 正文，不含引用附件。未生成图片或视频，未验证成片质量。";
+}
+render()
+</script></html>

@@ -9,6 +9,7 @@
  *     重试本身仍由 SDK 做——不自己写重试循环）；
  *  2) 每种失败都要给出"下一步做什么"的文案，且生成路径与"测试连接"共用同一套说法。
  */
+import { installFixtureTransport } from "./llm-fixture";
 import { describe, it, expect } from "vitest";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -40,6 +41,7 @@ import { LLM_PRESETS } from "@/lib/llm-presets";
 import { migrateSettings } from "@/lib/stores/settings-store";
 import type { SettingsState } from "@/lib/stores/settings-store";
 
+installFixtureTransport();
 const LEGACY = "https://text.pollinations.ai/openai";
 const NEW_POLLINATIONS = "https://gen.pollinations.ai/v1";
 
@@ -101,7 +103,7 @@ describe("createLLMClient（重试交给 openai SDK，不自研）", () => {
       await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
       const port = (server.address() as AddressInfo).port;
       try {
-        const client = createLLMClient({ baseUrl: `http://127.0.0.1:${port}/pollinations.ai/v1`, apiKey, model: "m" });
+        const client = createLLMClient({ baseUrl: `http://fixture.invalid:${port}/pollinations.ai/v1`, apiKey, model: "m" });
         await client.chat.completions.create({ model: "m", messages: [{ role: "user", content: "hi" }] }).catch(() => {});
         return calls;
       } finally {
@@ -181,7 +183,7 @@ describe("explainLLMStatus（每种失败都要说出下一步该做什么）", 
     const { zh, en } = explainLLMStatus(402, { baseUrl: LEGACY, model: "openai-fast" });
     expect(zh).toContain("gen.pollinations.ai/v1");
     expect(zh).toContain("enter.pollinations.ai/keys");
-    expect(zh).toContain("Ollama");
+    expect(zh).not.toContain("Ollama");
     expect(en).toContain("enter.pollinations.ai/keys");
   });
 
@@ -207,12 +209,12 @@ describe("explainLLMStatus（每种失败都要说出下一步该做什么）", 
 });
 
 describe("explainLLMError（SDK 错误类 → 文案，含无状态码的连接层失败）", () => {
-  it("连接失败/超时走 SDK 的连接错误类，提示网络与本地 Ollama", () => {
+  it("连接失败/超时走 SDK 的连接错误类，提示网络", () => {
     const conn = explainLLMError(new APIConnectionError({ message: "fetch failed" }), {
       baseUrl: "http://localhost:11434/v1",
       model: "qwen2.5",
     });
-    expect(conn.zh).toContain("ollama serve");
+    expect(conn.zh).toContain("网络");
     const timeout = explainLLMError(new APIConnectionTimeoutError({ message: "timed out" }), {});
     expect(timeout.zh).toContain("超时");
   });
@@ -276,8 +278,8 @@ describe("LLM_PRESETS（预设是新装用户的唯一入口，指向死端点�
     expect(p?.apiKey).toBeUndefined();
   });
 
-  it("只有真正免 Key 的本地 Ollama 才预填占位 Key", () => {
-    expect(LLM_PRESETS.filter((p) => p.apiKey).map((p) => p.label)).toEqual(["Ollama 本地"]);
+  it("预设不再携带本机模型占位 Key", () => {
+    expect(LLM_PRESETS.filter((p) => p.apiKey).map((p) => p.label)).toEqual([]);
   });
 
   it("每个 tipKey 在中英文案里都存在（设置页是客户端渲染，缺键只会在用户点开时露出）", () => {

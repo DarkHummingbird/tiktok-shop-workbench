@@ -3,9 +3,9 @@ import { pipeline } from "node:stream/promises";
 import { Readable, Transform } from "node:stream";
 import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 import { createWriteStream } from "node:fs";
-import { requestedVideoSeconds } from "./cost-estimate";
+import { requestedVideoSeconds, seedreamSize } from "./cost-estimate";
 import { readAIConnection } from "./ai-connections";
-import { videoGenerationSpec, type MediaChoice, type VideoGenerationSpec } from "./media-catalog";
+import { mediaChoice, videoGenerationSpec, type MediaChoice, type MediaUse, type VideoGenerationSpec } from "./media-catalog";
 
 type Reply = {
   error?: unknown; code?: unknown; status?: string; id?: string;
@@ -16,7 +16,9 @@ type Reply = {
   choices?: { message?: { content?: string } }[];
   data?: { url?: string }[];
   content?: { video_url?: string };
+  usage?: { duration?: number; output_video_duration?: number; SR?: number | string; completion_tokens?: number; served_model?: string };
 };
+export type MediaVideoUsage = Reply["usage"];
 type Fixture = () => Reply;
 
 export function requireMediaConsent(choice: MediaChoice | undefined, confirmed: unknown) {
@@ -25,11 +27,22 @@ export function requireMediaConsent(choice: MediaChoice | undefined, confirmed: 
   }
 }
 
+// Guard new submissions before reservations. Do not block GETs for in-flight tasks.
+export async function checkMediaSelection(value: unknown, use: MediaUse) {
+  const choice = mediaChoice(value, use);
+  if (!choice) return;
+  const config = await readAIConnection(choice.provider);
+  if (use === "vision" && choice.mode === "live" && !config?.key) throw new Error("请在 API 与模型中保存该平台的 Key");
+  if (config?.enabledModels && !config.enabledModels.includes(choice.model)) throw new Error("该模型未启用，请刷新后重新选择");
+  return choice;
+}
+
 async function request(choice: MediaChoice, path: string, fixture: Fixture, body?: object, asyncTask = false): Promise<Reply> {
   if (choice.mode === "fixture") return fixture();
   if (process.env.SHOP_LIVE_MEDIA !== "1") throw new Error("真实媒体接口已停用");
   const config = await readAIConnection(choice.provider);
   if (!config?.key) throw new Error("请在 API 与模型中保存该平台的 Key");
+  if (body && config.enabledModels && !config.enabledModels.includes(choice.model)) throw new Error("该模型未启用，请刷新后重新选择");
   if (choice.provider === "qwen" && choice.model.startsWith("happywan") && !config.workspace) {
     throw new Error("HappyWan 仅支持业务空间专属域名，请先保存百炼业务空间 ID");
   }
@@ -45,7 +58,7 @@ async function request(choice: MediaChoice, path: string, fixture: Fixture, body
       signal: AbortSignal.timeout(body ? 110_000 : 12_000), redirect: "error", cache: "no-store",
     });
   } catch {
-    throw new Error("厂商请求未返回，请检查网络。视频提交结果可能未知。");
+    throw new Error("厂商请求未返回，提交结果未知。请先核对厂商记录。");
   }
   if (!response.ok) throw new Error(`厂商返回 HTTP ${response.status}，请核对 Key、模型权限和额度。`);
   const result = await response.json();
@@ -67,16 +80,25 @@ export async function imageInput(choice: MediaChoice, path: string): Promise<str
 export async function inspectMediaImage(choice: MediaChoice, image: string, labels: string[]) {
   const prompt = "逐项观察图片，只输出 JSON 对象，键如下。看不清或不能确认就填空字符串。不要编造配料、认证、材质或商品承诺。字段：" + labels.join("、");
   const simulated = JSON.stringify(Object.fromEntries(labels.map((label, i) => [label, i === 0 ? "模拟候选：画面中部可见商品主体" : ""])));
+  const candidate = await visionJson(choice, image, prompt, simulated);
+  return labels.map(label => ({ label, value: typeof candidate?.[label] === "string" ? candidate[label].slice(0, 180) : "" }));
+}
+
+export async function visionJson(choice: MediaChoice, image: string, prompt: string, simulated = "{}"): Promise<Record<string, unknown>> {
   const qwen = choice.provider === "qwen";
   const reply = await request(choice, qwen ? "/services/aigc/multimodal-generation/generation" : "/chat/completions",
     () => qwen ? { output: { choices: [{ message: { content: [{ text: simulated }] } }] } }
       : { choices: [{ message: { content: simulated } }] },
-    qwen ? { model: choice.model, input: { messages: [{ role: "user", content: [{ image }, { text: prompt }] }] } }
+    qwen ? { model: choice.model, input: { messages: [{ role: "user", content: [{ image }, { text: prompt }] }] },
+      parameters: { enable_thinking: false, max_tokens: 1000 } }
       : { model: choice.model, messages: [{ role: "user", content: [{ type: "image_url", image_url: { url: image } }, { type: "text", text: prompt }] }], max_tokens: 1000, thinking: { type: "disabled" } });
   const text = qwen ? reply.output?.choices?.[0]?.message?.content?.[0]?.text : reply.choices?.[0]?.message?.content;
   if (typeof text !== "string") throw new Error("识别模型未返回文字");
-  const candidate = JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/gi, ""));
-  return labels.map(label => ({ label, value: typeof candidate?.[label] === "string" ? candidate[label].slice(0, 180) : "" }));
+  try {
+    const candidate = JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/gi, ""));
+    if (candidate && typeof candidate === "object" && !Array.isArray(candidate)) return candidate;
+  } catch { /* Do not echo arbitrary model text into error messages. */ }
+  throw new Error("识图结果格式异常，请手动填写或重新识别。");
 }
 
 export async function createMediaImage(choice: MediaChoice, prompt: string, refs: string[], width: number, height: number) {
@@ -87,7 +109,7 @@ export async function createMediaImage(choice: MediaChoice, prompt: string, refs
     qwen ? { model: choice.model, input: { messages: [{ role: "user", content: [...refs.map(image => ({ image })), { text: prompt }] }] },
       parameters: { n: 1, size: `${width}*${height}`, watermark: false } }
       : { model: choice.model, prompt, ...(refs.length && { image: refs.length === 1 ? refs[0] : refs }),
-        size: "2K", response_format: "url", watermark: false });
+        size: seedreamSize(choice.model, width, height), response_format: "url", watermark: false });
   const url = qwen ? reply.output?.choices?.[0]?.message?.content?.[0]?.image : reply.data?.[0]?.url;
   if (typeof url !== "string") throw new Error("供应商未返回图片");
   return url;
@@ -123,7 +145,7 @@ export async function queryMediaVideo(choice: MediaChoice, remoteId: string, ela
   if (status === "succeeded") {
     const url = qwen ? result.output?.video_url : result.content?.video_url;
     if (typeof url !== "string") throw new Error("任务已完成，但厂商未返回视频地址");
-    return { status: "ready" as const, url };
+    return { status: "ready" as const, url, usage: result.usage };
   }
   if (["failed", "canceled", "cancelled", "expired", "unknown"].includes(status)) return { status: "failed" as const };
   if (["pending", "queued", "running", "processing"].includes(status)) return { status: "running" as const };

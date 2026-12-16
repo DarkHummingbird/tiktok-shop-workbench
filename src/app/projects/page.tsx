@@ -139,10 +139,10 @@ export default function ProjectsPage() {
             <h1 className="text-2xl font-bold tracking-tight">{t("pageTitle")}</h1>
             <p className="mt-1 text-sm text-muted-foreground">{t("pageSubtitle")}</p>
           </div>
-          <Link href="/project/new">
+          <Link href="/shop?view=start-video">
             <Button size="sm" className="brand-gradient text-white">
               <LuPlus className="h-4 w-4" />
-              <span className="ml-1.5">{t("newProject")}</span>
+              <span className="ml-1.5">在 Shop 新建视频</span>
             </Button>
           </Link>
         </div>
@@ -251,7 +251,6 @@ export default function ProjectsPage() {
               </div>
               <div className="mt-2 flex gap-2">
                 <Link href="/start"><Button size="sm">{t("goStart")}</Button></Link>
-                <Link href="/project/new"><Button size="sm" variant="outline">{t("goNew")}</Button></Link>
               </div>
             </CardContent>
           </Card>

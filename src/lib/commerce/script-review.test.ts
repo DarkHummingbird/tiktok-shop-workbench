@@ -1,10 +1,10 @@
 // @vitest-environment node
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { decideScriptReview, runScriptReview, scriptReviewHistory } from "./script-review-store";
-import { readProduction, saveProduction } from "./production-store";
+import { pendingScriptReview, queueProduction, readProduction, saveProduction, shotPath } from "./production-store";
 import { seedStoryboard } from "./storyboard";
 import { store, workspace } from "./store";
 
@@ -62,4 +62,20 @@ it("keeps a stale review readable and requires confirmation only for the current
   expect(kept.draft.revision).toBe(edited.revision);
   expect(kept.draft.script).toEqual(edited.script);
   expect(scriptReviewHistory(draft.id).map(item => item.id)).toEqual([current.id, old.id]);
+});
+
+it("prevents a new submission from an existing storyboard while its current script review is pending", () => {
+  const original = createDraft();
+  const draft = saveProduction({ ...original, shots: seedStoryboard(original, workspace().assets) }, original.revision);
+  for (const shot of draft.shots) {
+    const path = shotPath(draft, shot);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, "mock");
+  }
+  const report = runScriptReview(draft.id, draft.revision);
+  expect(pendingScriptReview(draft.id, draft.revision)).toBe(true);
+  expect(() => queueProduction(draft.id, draft.revision)).toThrow("请先回到脚本");
+  decideScriptReview(draft.id, report.id, draft.revision, []);
+  expect(pendingScriptReview(draft.id, draft.revision)).toBe(false);
+  expect(queueProduction(draft.id, draft.revision)).toBeTruthy();
 });

@@ -1,3 +1,4 @@
+import { clipFraming } from "./clip-adjustments";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
@@ -9,10 +10,10 @@ import { withComposeSlot } from "@/lib/video-composer/composer";
 import { assetPath, type Snapshot } from "./store";
 import { draftSnapshot, readProduction, shotPath } from "./production-store";
 import { isClipAsset } from "./compiler";
-import { timelineClipPath } from "./timeline-store";
-import { cuesToSrt } from "./timeline";
+import { assertHandoff, timelineClipPath } from "./timeline-store";
+import { cuesToSrt, cuesToVtt } from "./timeline";
 import { studioPath } from "./studio-store";
-import { timelineSrt, type Production, type Shot } from "./storyboard";
+import { timelineCues, timelineSrt, type Production, type Shot } from "./storyboard";
 
 const execute = promisify(execFile);
 
@@ -21,6 +22,7 @@ export async function renderMockShot(id: string, shotId: string, revision: numbe
   if (draft.revision !== revision) throw new Error("草稿已更新，请重新加载");
   const shot = draft.shots.find(shot => shot.id === shotId);
   if (!shot) throw new Error("镜头不存在");
+  assertHandoff(draft, shot);
   const output = shotPath(draft, shot);
   if (existsSync(output)) return;
   const { bindings } = draftSnapshot(draft);
@@ -29,24 +31,30 @@ export async function renderMockShot(id: string, shotId: string, revision: numbe
   if (!asset) throw new Error("找不到镜头预览图");
   await renderNormalizedClip({
     source: assetPath(asset), video: isClipAsset(asset.role), offset: shot.sourceStart ?? 0,
-    seconds: shot.seconds, framing: shot.framing, keepAudio: Boolean(shot.keepAudio && asset.audio),
+    seconds: shot.seconds, framing: shot.framing, crop: shot.crop, keepAudio: Boolean(shot.keepAudio && asset.audio),
     narration: voice && assetPath(voice), output, audio: draft.renderVersion === 2,
   });
 }
 
 type NormalizedClip = {
-  source: string; video: boolean; offset: number; seconds: number; framing: Shot["framing"];
+  source: string; video: boolean; offset: number; seconds: number; framing: Shot["framing"]; crop?: Shot["crop"];
   keepAudio: boolean; narration?: string; output: string; audio: boolean;
 };
 
 export async function renderNormalizedClip(clip: NormalizedClip) {
   const input = clip.video
     ? ["-protocol_whitelist", "file", "-f", "mov", "-ss", String(clip.offset), "-i", clip.source]
-    : ["-loop", "1", "-framerate", "24", "-i", clip.source];
+    : ["-framerate", "24", "-i", clip.source];
   const temporary = `${clip.output}.${crypto.randomUUID()}.mp4`;
   try {
     await mkdir(dirname(clip.output), { recursive: true });
-    let filter = buildVideoFramingFilter(1080, 1920, { mode: clip.framing, positionX: 0.5, positionY: 0.5 });
+    let filter = buildVideoFramingFilter(1080, 1920, clipFraming(clip.framing, clip.crop));
+    if (!clip.video) {
+      // Expand indexed PNGs before scaling. Repeating the input can cause frame-to-frame
+      // palette noise, so clone one fully composed frame for the duration of the still.
+      if (/\.png$/i.test(clip.source)) filter = filter.replace("[0:v:0]", "[0:v:0]format=rgba,");
+      filter += ";[vout]trim=end_frame=1,tpad=stop_mode=clone:stop=-1[still]";
+    }
     const sourceAudio = clip.video && clip.keepAudio ? "0:a:0" : "1:a:0";
     if (clip.narration) filter += `;[${sourceAudio}]volume=0.3[background];[background][2:a:0]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,apad[mix]`;
     const audioArgs = clip.audio
@@ -56,7 +64,7 @@ export async function renderNormalizedClip(clip: NormalizedClip) {
       "-nostdin", "-v", "error", ...input, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
       ...(clip.narration ? ["-f", "wav", "-i", clip.narration] : []), "-t", String(clip.seconds),
       "-filter_complex_threads", "1", "-filter_complex", filter,
-      "-map", "[vout]", ...audioArgs, "-r", "24", "-c:v", "libx264", "-threads", "2", "-preset", "ultrafast",
+      "-map", clip.video ? "[vout]" : "[still]", ...audioArgs, "-r", "24", "-c:v", "libx264", "-threads", "2", "-preset", "ultrafast",
       "-pix_fmt", "yuv420p", "-metadata", clip.video ? "title=Local footage" : "title=MOCK shot",
       "-movflags", "+faststart", temporary,
     ], { timeout: 90_000 }));
@@ -69,6 +77,15 @@ export async function renderNormalizedClip(clip: NormalizedClip) {
 export function snapshotSubtitles(snapshot: Snapshot & { production: Production }) {
   if (snapshot.timelineCut) return cuesToSrt(snapshot.timelineCut.captions);
   return snapshot.studioCut?.captions ?? productionSubtitles(snapshot.production);
+}
+
+export function snapshotVtt(snapshot: Snapshot & { production: Production }) {
+  if (snapshot.timelineCut) return cuesToVtt(snapshot.timelineCut.captions);
+  // Older studio snapshots store the exact subtitle track as SRT.
+  if (snapshot.studioCut) return "WEBVTT\n\n" + snapshot.studioCut.captions.replace(
+    /^(\d{2}:\d{2}:\d{2}),(\d{3}) --> (\d{2}:\d{2}:\d{2}),(\d{3})$/gm, "$1.$2 --> $3.$4");
+  const { format, inputs, script, shots } = snapshot.production;
+  return cuesToVtt(timelineCues(format, inputs, script, shots));
 }
 
 export function productionSubtitles(draft: Production) {

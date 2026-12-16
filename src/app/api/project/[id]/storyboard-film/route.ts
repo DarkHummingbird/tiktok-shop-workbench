@@ -17,11 +17,9 @@ import {
   referenceQuotaCheck,
   resolveFilmModel,
   estimateFilmSpend,
-  parseUnitUsd,
   FILM_MAX_SECONDS,
 } from "@/lib/storyboard-film";
-import { fetchAtlasCatalog } from "@/lib/providers/atlas-catalog";
-import { ATLAS_BASE_URL } from "@/lib/atlas-onekey";
+import { retiredProvider } from "@/lib/retired-providers";
 import { toRemoteUsableImage } from "@/lib/remote-image";
 import { probeMedia } from "@/lib/media-probe";
 import { recordAiTask, updateAiTask } from "@/lib/ai-tasks";
@@ -144,8 +142,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       return apiError(req, "当前 OpenAI 兼容视频接口只支持单图输入。请在素材页逐镜生成，再合成成片。",
         "This OpenAI-compatible video adapter accepts a single input image. Generate individual shots on the Assets page and compose them there.", 400);
     }
-    const platform = providerName || "atlas-cloud";
-    const configuredEndpoint = baseUrl?.trim() || (platform === "atlas-cloud" ? ATLAS_BASE_URL : "");
+    if (retiredProvider(providerName, baseUrl))
+      return apiError(req, "该平台已停用，请重新选择平台。", "This platform has been retired.", 410);
+    const platform = providerName || "";
+    const configuredEndpoint = baseUrl?.trim() || "";
     const url = URL.canParse(configuredEndpoint) ? new URL(configuredEndpoint) : undefined;
     if (url) url.pathname = url.pathname.replace(/\/+$/, "");
     const endpoint = url?.href || configuredEndpoint;
@@ -157,15 +157,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const cap = Number.isFinite(rawCap) && rawCap > 0 ? rawCap : 0;
     const checkCap = cap > 0 && acknowledgeOverCap !== true;
     if (dryRun || confirmedPreviewKey !== undefined || checkCap) {
-      // 只有官方线路有已核验的逐秒费率和分辨率倍率，中转价格需向服务商核实。
-      const official = platform === "atlas-cloud" && endpoint === ATLAS_BASE_URL;
-      let catalogIsCurrent = true;
-      const entries = official ? await fetchAtlasCatalog(ATLAS_BASE_URL, {
-        onStatus: (status) => { catalogIsCurrent = !status.fallback; },
-      }) : [];
-      const entry = entries.find((item) => item.model === choice.model);
-      const unitUsd = catalogIsCurrent ? parseUnitUsd(entry?.priceBase) : undefined;
-      const estimate = estimateFilmSpend(unitUsd, fit.seconds, size);
+      // The legacy editor has no verified rate for remaining endpoints.
+      // Preserve the spending-limit confirmation when the price is unknown.
+      const estimate = estimateFilmSpend(undefined, fit.seconds, size);
       const plannedRefs = shots.length + (characterSheetUrl ? 1 : 0);
       const preview = {
         dryRun: true,

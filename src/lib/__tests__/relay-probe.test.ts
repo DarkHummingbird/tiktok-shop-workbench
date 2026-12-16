@@ -263,7 +263,7 @@ describe("POST /api/project/[id]/storyboard-film custom relay passthrough (issue
       method: "POST",
       body: JSON.stringify({
         scriptId: "s1",
-        provider: "atlas-cloud",
+        provider: "alibaba",
         baseUrl: "https://relay.example.com/api/v1",
         model: "my-custom-seedance-alias",
         dryRun: true,

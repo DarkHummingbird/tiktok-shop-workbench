@@ -1,0 +1,136 @@
+{
+  "mode": "mock",
+  "report": "sku-142be12dd6b82654.json",
+  "results": [
+    {
+      "id": "current-drama30-952",
+      "key": "27d225276a0b85358cfc0d9ea72d32a8cfd10f010da02cb61557ec9176d6284e",
+      "checks": 5,
+      "job": "2499d044-04b3-423d-ac9d-601644fad1a3",
+      "shots": 6,
+      "versions": 6,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "duration": "30.000000"
+        },
+        {
+          "codec_name": "aac",
+          "duration": "30.016000"
+        },
+        {
+          "codec_name": "mov_text",
+          "duration": "25.960000"
+        }
+      ],
+      "srt": "1\n00:00:00,120 --> 00:00:03,110\n主人 · 再给我一点时间，马上就好。\n\n2\n00:00:06,120 --> 00:00:07,960\n主人 · 糟了，得抓紧了。\n\n3\n00:00:14,120 --> 00:00:17,110\n主人 · 深棕瓶、白色标签、黑色旋盖\n\n4\n00:00:24,120 --> 00:00:25,960\n主人 · 好了，来看看吧。\n",
+      "sha256": "dfc1f59eb26479b9f3c22be7393635c647a058fafc8c37b82c7838ee4fdeebb6"
+    },
+    {
+      "id": "current-drama90-bbd",
+      "key": "1e12d188e30b5acb62caeb4eb9cdf40c5465e246ad948cf0b20f972e57005294",
+      "checks": 5,
+      "job": "4b4314b3-2dec-4247-8196-6fed0bb115b1",
+      "shots": 12,
+      "versions": 12,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "duration": "90.000000"
+        },
+        {
+          "codec_name": "aac",
+          "duration": "90.002667"
+        },
+        {
+          "codec_name": "mov_text",
+          "duration": "73.960000"
+        }
+      ],
+      "srt": "1\n00:00:00,120 --> 00:00:03,110\n主人 · 再给我一点时间，马上就好。\n\n2\n00:00:18,120 --> 00:00:19,960\n主人 · 糟了，得抓紧了。\n\n3\n00:00:42,120 --> 00:00:45,110\n主人 · 深棕瓶、白色标签、黑色旋盖\n\n4\n00:01:12,120 --> 00:01:13,960\n主人 · 好了，来看看吧。\n",
+      "sha256": "adc5ab4194230022b3f093f6173191c0cf226caa221a414a66e916c14f9aadba"
+    },
+    {
+      "id": "current-remake30-952",
+      "key": "911df9a21ac5e1d27fc7ac111f2b6429810700890878727f68b1a5d1eea7106e",
+      "checks": 5,
+      "job": "f868d4a9-ba68-4e01-b819-dd0408da56e1",
+      "shots": 6,
+      "versions": 6,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "duration": "30.000000"
+        },
+        {
+          "codec_name": "aac",
+          "duration": "30.010667"
+        },
+        {
+          "codec_name": "mov_text",
+          "duration": "23.650000"
+        }
+      ],
+      "srt": "1\n00:00:00,120 --> 00:00:02,190\n出镜人 · 先看看这款针织衫。\n\n2\n00:00:09,120 --> 00:00:11,190\n出镜人 · 米色圆领、罗纹袖口\n\n3\n00:00:21,120 --> 00:00:23,650\n出镜人 · 可以在商品页查看详情。\n",
+      "sha256": "e06e134438de522f6b09c43e050ecb789de3f122b34f683739e1c2768aa4862b"
+    },
+    {
+      "id": "current-skit30-952",
+      "key": "36b0ef84a8c3b7552e73d945880d5042344d773db0025fc961fb444e1e67585e",
+      "checks": 5,
+      "job": "73d0a8c2-ddbb-408a-b1fe-97338ba14ab7",
+      "shots": 6,
+      "versions": 6,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "duration": "30.000000"
+        },
+        {
+          "codec_name": "aac",
+          "duration": "30.013333"
+        },
+        {
+          "codec_name": "mov_text",
+          "duration": "23.960000"
+        }
+      ],
+      "srt": "1\n00:00:00,120 --> 00:00:01,960\n阿乐 · 谁拿了我的杯子？\n\n2\n00:00:11,120 --> 00:00:13,420\n小乔 · 你右手上那只是谁的？\n\n3\n00:00:19,120 --> 00:00:21,650\n阿乐 · 白色杯身、蓝色弧形杯柄\n\n4\n00:00:22,120 --> 00:00:23,960\n小乔 · 给我看看怎么用。\n",
+      "sha256": "c66f0e099731cc1e22aef95b8056bc291efa8787e3ccafbc790d5aa8b0fea210"
+    },
+    {
+      "id": "current-ugc30-952",
+      "key": "132a961c62bedfff1de0a7a30b6af7b2efa620eaee1db13972639b6fe20a6b41",
+      "checks": 5,
+      "job": "0cf9417e-416f-4ce0-85d1-1ec5f5ee5cc7",
+      "shots": 6,
+      "versions": 6,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "duration": "30.000000"
+        },
+        {
+          "codec_name": "aac",
+          "duration": "30.010667"
+        },
+        {
+          "codec_name": "mov_text",
+          "duration": "23.270000"
+        }
+      ],
+      "srt": "1\n00:00:00,120 --> 00:00:03,800\n厨房店员 · 这里有个实际用法，我演示给你看。\n\n2\n00:00:08,120 --> 00:00:11,340\n厨房店员 · 透明杯身、蓝盖白底、单个按钮\n\n3\n00:00:22,120 --> 00:00:23,270\n厨房店员 · 查看商品页\n",
+      "sha256": "d8b0a91c0c41265a881d2fc88f355dfc7f306dd6e609b65ca513597fc79494d2"
+    }
+  ]
+}

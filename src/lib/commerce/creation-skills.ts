@@ -1,5 +1,5 @@
 import type { Dossier, Format } from "./compiler";
-import { playbooks, shotLines, type Production } from "./storyboard";
+import { applyDirections, playbooks, shotLines, type Production } from "./storyboard";
 
 const routes: [Format, RegExp][] = [
   ["remake", /参考|仿拍|改编|竞品|同款节奏|remake/i],
@@ -13,18 +13,18 @@ const questions: Record<string, string> = {
   problem: "你希望解决观众的哪个具体问题？",
   demo: "镜头里能实际演示哪个使用动作？",
   cta: "片尾想请观众做什么？例如去商品页看尺寸。",
-  opening: "参考片开头几秒怎么抓住注意力？",
-  middle: "参考片中段怎么展示商品？有几个切换点？",
-  ending: "参考片末尾的构图和引导是什么？",
+  opening: "在右侧播放参考片，看看开头怎么抓住注意力。请带上时间，例如「0–3 秒，商品特写」。",
+  middle: "中段怎么展示商品？例如「3–9 秒，切到使用动作」。",
+  ending: "最后几秒如何收尾？例如「9–12 秒，定格商品」。",
   rewrite: "哪些内容要换成你自己的卖点或场景？",
-  lead: "主角是谁，想达成什么目标？",
+  lead: "主角是谁，想达成什么目标？请用逗号分开，例如「小夏，想喝冰咖啡」。",
   opponent: "什么人或什么事挡住了主角？",
   setting: "故事发生在哪里？有哪些要保持一致的道具？",
   resolution: "商品怎样参与解决这个问题？说一个能拍出来的动作。",
   actorA: "角色 A 是谁？",
   actorB: "角色 B 是谁，和 A 是什么关系？",
-  setup: "两个人因为什么产生误会？",
-  punchline: "最后哪句话或哪个动作揭开反转？",
+  setup: "角色 A 说了什么引发误会？直接写台词，例如「这是我的水杯吧？」",
+  punchline: "角色 B 怎么回应才有反转？直接写台词，不用再写角色名。",
 };
 
 export const creationSkills = {
@@ -35,8 +35,9 @@ export const creationSkills = {
       return matches.length === 1 ? matches[0][0] : undefined;
     },
   },
+  amend: { id: "brief.amend", version: 1 },
   clarify: {
-    id: "brief.clarify", version: 1,
+    id: "brief.clarify", version: 3,
     extract(format: Format, brief: string) {
       const parts = brief.split(/[；;\n]/);
       return Object.fromEntries(playbooks[format].fields.flatMap(([key, label]) => {
@@ -79,7 +80,7 @@ export const creationSkills = {
         if (!content) throw new Error("请提供替换后的台词");
         return { ...shot, dialogue: { ...shotLines(shot, draft.script), [line[1]?.toUpperCase() === "B" ? "lineB" : "lineA"]: content } };
       }
-      if (direction) return { ...shot, direction: direction[1].trim() };
+      if (direction) return applyDirections([shot], { [shot.id]: direction[1] })[0];
       throw new Error("请说清要改画面、台词还是时长。例如「把画面改成手部特写」「把台词 B 改成让我试试」「时长改成 4 秒」。");
     },
   },

@@ -51,4 +51,6 @@ export function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: "/api/:path*" };
+// Shop is same-origin only and checks the request itself. Proxy cloning truncates
+// large backup streams and multipart assets before they reach those size checks.
+export const config = { matcher: "/api/((?!shop/?$).*)" };

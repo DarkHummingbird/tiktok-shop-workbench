@@ -1,6 +1,15 @@
+import { productRules } from "./product-rules";
 import { categories, formats, isClipAsset, type Account, type Asset, type Dossier, type Format } from "./compiler";
 import { analyzeComments } from "./operations";
 import { seedScript, seedStoryboard, type NewProduction } from "./storyboard";
+
+// An explicit empty selection means that the operator unchecked the default.
+export function plannerSelection(available: Asset[], skuId: string, selection?: string[]) {
+  const products = available.filter(item => item.skuId === skuId && item.role === "product");
+  const requested = selection ?? (products.length === 1 ? [products[0].id] : []);
+  const chosen = available.filter(item => requested.includes(item.id) && (!item.skuId || item.skuId === skuId));
+  return { products, chosen, refs: chosen.map(item => item.id) };
+}
 
 export const assetTags = {
   front: "正面／包装正面",
@@ -25,7 +34,7 @@ export type CreativeEvidence = {
 
 const profiles = {
   clothing: { problem: "确认版型和上身效果", demo: "用正面、侧面和细节展示真实版型", detail: "面料、缝线或尺码标签", topic: "试穿与搭配" },
-  food: { problem: "看清配料和实际份量", demo: "拍包装、开袋内容物和食用场景", detail: "实物分量或包装标签", topic: "开袋与食用" },
+  food: { problem: "看清配料和实际份量", demo: "展示真实包装、标签和实物", detail: "实物分量或包装标签", topic: "包装与食用" },
   general: { problem: "确认尺寸和实际使用步骤", demo: "用实物演示安装或使用，保留尺寸参照", detail: "关键部件或尺寸对照", topic: "功能演示" },
 };
 
@@ -43,7 +52,7 @@ export function creativeDrafts(input: {
   const { account, dossier, assets, comments, cuts } = input;
   const pacing = assets.find(item => item.role === "pacing");
   const topic = analyzeComments(comments).topics[0];
-  const category = profiles[dossier.category];
+  const category = { ...profiles[dossier.category], demo: productRules(dossier).demo };
   const angle = input.angle || topic?.hook || account.profile?.strategy || category.problem;
   const evidence: CreativeEvidence = {
     angle, commentTopic: topic?.name ?? "", quotes: topic?.examples.map(line => line.slice(0, 500)) ?? [],
@@ -73,8 +82,8 @@ export function creativeDrafts(input: {
       .map(beat => ({ ...beat, action: beat.action.slice(0,600), lineA: beat.lineA.slice(0,1400), lineB: beat.lineB.slice(0,600) }));
     const wanted = ({ ugc: ["host", "use", "front"], drama: ["location", "host", "use", "front"],
       skit: ["host", "host", "detail"], remake: ["front", "use", "detail"] } satisfies Record<Format, AssetTag[]>)[format];
-    const shots = seedStoryboard({ format, inputs, script }, allowed, account.profile?.seconds).map((shot,index) => {
-      const match = allowed.find(asset => asset.tag === wanted[index] && asset.role !== "pacing" && asset.role !== "voiceover"
+    const shots = seedStoryboard({ format, inputs, script }, allowed, account.profile?.seconds).map(shot => {
+      const match = allowed.find(asset => asset.tag === wanted[shot.beat] && asset.role !== "pacing" && asset.role !== "voiceover"
         && (!isClipAsset(asset.role) || (asset.duration ?? 0) >= shot.seconds));
       return match ? { ...shot, assetId: match.id, refs: [...new Set([match.id, ...shot.refs])],
         direction: `${shot.direction} · 素材建议：${assetTags[match.tag!]}`.slice(0,600) } : shot;
@@ -87,5 +96,5 @@ export function creativeDrafts(input: {
 export function categoryBrief(dossier: Dossier) {
   const profile = profiles[dossier.category];
   return { category: categories[dossier.category].label, proof: dossier.evidence || "待补商品事实依据",
-    shots: [profile.problem, profile.detail, profile.demo] };
+    shots: [profile.problem, profile.detail, productRules(dossier).demo] };
 }

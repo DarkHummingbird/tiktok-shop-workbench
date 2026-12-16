@@ -10,7 +10,8 @@ import {
   type ImageGenParams,
   type VideoGenParams,
 } from "@/lib/gen-params";
-import { ATLAS_BASE_URL, ATLAS_LLM_BASE_URL, ATLAS_ONEKEY_MODELS, fillAtlasModelDefaults } from "@/lib/atlas-onekey";
+import { retiredProvider } from "../retired-providers";
+import { ATLAS_LLM_BASE_URL } from "@/lib/atlas-onekey";
 import type { MotionIntensity, MotionRealismTier } from "@/lib/motion-prompt";
 import {
   isProductionProfileId,
@@ -34,7 +35,7 @@ export interface LLMSetting {
   visionModel?: string; // 视觉分析模型
 }
 
-// TTS 配音配置（多平台：OpenAI 兼容 / Atlas / MiniMax / fal.ai）
+// TTS 配音配置
 export interface TTSSetting {
   enabled: boolean;
   /** 平台，缺省 "openai"（旧配置无此字段时按 openai 处理） */
@@ -115,8 +116,6 @@ export interface SettingsState {
   setTheme: (theme: "dark" | "light") => void;
   setUiMode: (mode: "simple" | "pro") => void;
   applyProductionProfile: (profile: ProductionProfileId) => void;
-  /** 一个 Atlas Key 一键接入：脚本+看图+生图+生视频+配音全配好（不覆盖用户已选模型/已开的配音） */
-  applyAtlasOneKey: (apiKey: string) => void;
 }
 
 /** Pollinations 的新端点（旧的 text.pollinations.ai 免 Key 接口已停用） */
@@ -173,13 +172,31 @@ export function migrateSettings(state: SettingsState): SettingsState {
   return state;
 }
 
+export function restoreActiveSettings(saved: Partial<SettingsState>, initial: SettingsState): SettingsState {
+  const next = { ...initial, ...saved };
+  const providers = { ...initial.providers };
+  for (const [id, config] of Object.entries(next.providers ?? {})) {
+    if (config && !retiredProvider(id, config.baseUrl)) providers[id] = config;
+  }
+  next.providers = providers;
+  if (retiredProvider(next.llm?.provider, next.llm?.baseUrl)) next.llm = initial.llm;
+  if (retiredProvider(next.tts?.provider, next.tts?.baseUrl)) next.tts = initial.tts;
+  const previous = next.tts?.beforeKitten;
+  if (previous && retiredProvider(previous.provider, previous.baseUrl))
+    next.tts = { ...next.tts, beforeKitten: undefined };
+  const removed = new Set((next.customModels ?? []).filter(m => retiredProvider(m.provider)).map(m => m.id));
+  next.customModels = (next.customModels ?? []).filter(m => !removed.has(m.id));
+  for (const key of ["defaultImageModel", "defaultVideoModel"] as const) {
+    const value = next[key];
+    if (value && (removed.has(value) || retiredProvider(value.split(/[:/]/)[0]))) next[key] = "";
+  }
+  return next;
+}
+
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       providers: {
-        "atlas-cloud": { enabled: false, apiKey: "" },
-        "fal-ai": { enabled: false, apiKey: "" },
-        replicate: { enabled: false, apiKey: "" },
         volcengine: { enabled: false, apiKey: "" },
         alibaba: { enabled: false, apiKey: "" },
         siliconflow: { enabled: false, apiKey: "" },
@@ -250,35 +267,6 @@ export const useSettingsStore = create<SettingsState>()(
       setUiMode: (mode) => set({ uiMode: mode }),
       applyProductionProfile: (profile) =>
         set((state) => productionProfilePatch(profile, state)),
-      // 一个 Atlas Key 一键接入全套：LLM 脚本 + Vision 看图 + 生图 + 生视频 + Atlas 配音
-      applyAtlasOneKey: (apiKey) =>
-        set((state) => {
-          const key = apiKey.trim();
-          const def = fillAtlasModelDefaults({
-            image: state.defaultImageModel,
-            video: state.defaultVideoModel,
-          });
-          return {
-            llm: {
-              provider: "Atlas Cloud",
-              // chat gateway, not ATLAS_BASE_URL — the media base 404s every chat call (issue #24)
-              baseUrl: ATLAS_LLM_BASE_URL,
-              apiKey: key,
-              model: ATLAS_ONEKEY_MODELS.llm,
-              visionModel: ATLAS_ONEKEY_MODELS.vision,
-            },
-            providers: {
-              ...state.providers,
-              "atlas-cloud": { ...state.providers["atlas-cloud"], enabled: true, apiKey: key },
-            },
-            defaultImageModel: def.image,
-            defaultVideoModel: def.video,
-            // 配音：之前没开过才默认接 Atlas TTS（复用同一个 Key），已配则保持不动
-            tts: state.tts.enabled
-              ? state.tts
-              : { ...state.tts, enabled: true, provider: "atlas", baseUrl: ATLAS_BASE_URL, model: "", voice: "" },
-          };
-        }),
     }),
     {
       storage: createPersistentStorage<SettingsState>(),
@@ -292,6 +280,8 @@ export const useSettingsStore = create<SettingsState>()(
       // v5：Atlas 一键接入曾把「素材网关」/api/v1 写进 LLM 地址，导致写脚本必 404（issue #24），
       // 迁到 OpenAI 兼容的聊天网关 /v1。
       version: 5,
+      // Run on every hydration, including same-version imports and backups.
+      merge: (persisted, initial) => restoreActiveSettings(persisted as Partial<SettingsState>, initial),
       migrate: (persisted) => migrateSettings(persisted as SettingsState),
     }
   )

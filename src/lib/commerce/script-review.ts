@@ -47,13 +47,18 @@ function judgeShots(draft: Production) {
 }
 
 export function scriptJudgePrompt(draft: Production) {
-  return buildJudgePrompt(judgeShots(draft), {
+  return "请在 verdicts 中逐项返回 pace、voice、idea、structure、visual，无问题也保留空 issues 数组。只输出 JSON。\n"+buildJudgePrompt(judgeShots(draft), {
     styleLabel: playbooks[draft.format].stages.join(" / "),
     styleType: draft.format === "drama" ? "drama" : draft.format === "skit" ? "reversal" : undefined,
   });
 }
 
 export function parseShopScriptReview(draft: Production, content: string) {
+  const raw=JSON.parse(content);
+  if (!Array.isArray(raw?.verdicts) || !JUDGE_IDS.every(id=>raw.verdicts.some(
+    (v:{judge?:unknown;issues?:unknown})=>v?.judge===id && Array.isArray(v.issues)))) {
+    throw new Error("未返回完整的五项脚本评审，未写入报告，请核对本次费用");
+  }
   const report = parseJudgeResponse(content, judgeShots(draft));
   const changes = report.rewrites.flatMap(rewrite => {
     const { beat, field } = reviewSlot(rewrite.shotId);

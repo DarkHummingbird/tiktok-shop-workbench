@@ -6,16 +6,18 @@ import { StatusChip } from "./status-chip";
 
 type Segment = {
   i: number; durationSec: number; cast: string[]; product: boolean; productDisabled: boolean;
-  hook?: string; scene: string; action: string; dialogue: string;
+  hook?: string; scene: string; action: string; dialogue: string; dialogueB?: string;
 };
 type ShotState = { img: 'idle' | 'run' | 'done' | 'fail'; vid: 'idle' | 'run' | 'done' | 'fail'; imgUrl?: string; vidUrl?: string; err?: string };
 
-export function AtlasShotCards({ script, shots, productAssets, busy, assetsReady, setSegDuration, setSegProduct, editSeg, genOneShot, selectShotVersion, costPreview }: {
+export function AtlasShotCards({ script, shots, productAssets, busy, assetsReady, setSegDuration, setSegProduct, editSeg, genOneShot, selectShotVersion, costPreview, activeIndex, canGenerate }: {
+  activeIndex?: number;
+  canGenerate?: (index: number) => boolean;
   script: { segments: Segment[]; characters: { key: string; name: string }[] };
   shots: ShotState[]; productAssets: { url: string }[]; busy: "all" | "assets" | null; assetsReady: boolean;
   setSegDuration: (index: number, seconds: number) => void;
   setSegProduct: (index: number, useProduct: boolean) => void;
-  editSeg: (index: number, field: "scene" | "action" | "dialogue", value: string) => void;
+  editSeg: (index: number, field: "scene" | "action" | "dialogue" | "dialogueB", value: string) => void;
   costPreview?: (index: number) => ReactNode;
   selectShotVersion: (index: number) => void;
   genOneShot: (index: number) => void;
@@ -26,6 +28,7 @@ export function AtlasShotCards({ script, shots, productAssets, busy, assetsReady
   return (
             <div className="space-y-2">
               {(script.segments || []).map((seg, i) => {
+                if (activeIndex !== undefined && activeIndex !== i) return null;
                 const st = shots[i];
                 return (
                   <div key={i} className="rounded-xl border border-white/10 bg-black/20 p-3">
@@ -46,12 +49,28 @@ export function AtlasShotCards({ script, shots, productAssets, busy, assetsReady
                       {st && <StatusChip icon={<Video className="w-3 h-3" />} label={locale === 'zh' ? '图片' : 'Image'} s={st.img} />}
                       {st && <StatusChip icon={<Film className="w-3 h-3" />} label={locale === 'zh' ? '视频' : 'Video'} s={st.vid} />}
                     </div>
-                    <input aria-label={`场景 ${seg.i} 构图`} disabled={busy !== null} maxLength={600} value={seg.scene} onChange={(e) => editSeg(i, 'scene', e.target.value)} className="w-full mb-1.5 bg-white/5 border border-white/10 rounded px-2 py-1 text-xs text-white/80 focus:outline-none focus:border-[#7036F0]" placeholder={locale === 'zh' ? '镜头 / 构图' : 'Shot / framing'} />
-                    <textarea aria-label={`场景 ${seg.i} 动作`} disabled={busy !== null} maxLength={600} value={seg.action} onChange={(e) => editSeg(i, 'action', e.target.value)} rows={2} className="w-full mb-1.5 bg-white/5 border border-white/10 rounded px-2 py-1 text-xs text-white/80 resize-y focus:outline-none focus:border-[#7036F0]" placeholder={locale === 'zh' ? '剧情 / 动作' : 'Plot / action'} />
-                    <input aria-label={`场景 ${seg.i} 台词`} disabled={busy !== null} maxLength={1400} value={seg.dialogue || ''} onChange={(e) => editSeg(i, 'dialogue', e.target.value)} className="w-full bg-white/5 border border-white/10 rounded px-2 py-1 text-xs text-white/70 focus:outline-none focus:border-[#7036F0]" placeholder={locale === 'zh' ? '台词(可选)' : 'Dialogue (optional)'} />
+                    <div className="grid grid-cols-2 gap-3 my-2">
+                      <label className="grid gap-1 text-sm">首帧画面
+                        <textarea aria-label={`场景 ${seg.i} 构图`} disabled={busy !== null} maxLength={600} rows={2} value={seg.scene}
+                          onChange={e => editSeg(i, 'scene', e.target.value)} placeholder="参考分镜填写画面构图" />
+                      </label>
+                      <label className="grid gap-1 text-sm">动作与运镜（可选）
+                        <textarea aria-label={`场景 ${seg.i} 动作`} disabled={busy !== null} maxLength={600} rows={2} value={seg.action}
+                          onChange={e => editSeg(i, 'action', e.target.value)} placeholder="补充动作或镜头移动要求" />
+                      </label>
+                      <label className={seg.dialogueB === undefined ? "col-span-2 grid gap-1 text-sm" : "grid gap-1 text-sm"}>
+                        {seg.dialogueB === undefined ? "本镜配音台词" : "配音台词 A"}
+                        <input aria-label={`场景 ${seg.i} 台词`} disabled={busy !== null} maxLength={1400} value={seg.dialogue}
+                          onChange={e => editSeg(i, 'dialogue', e.target.value)} />
+                      </label>
+                      {seg.dialogueB !== undefined && <label className="grid gap-1 text-sm">配音台词 B
+                        <input aria-label={`场景 ${seg.i} 台词 B`} disabled={busy !== null} maxLength={600} value={seg.dialogueB}
+                          onChange={e => editSeg(i, 'dialogueB', e.target.value)} />
+                      </label>}
+                    </div>
                     {costPreview?.(i)}
                     <div className="mt-2 flex items-center gap-2 flex-wrap">
-                      <button type="button" onClick={() => genOneShot(i)} disabled={!assetsReady || busy === 'all' || busy === 'assets' || st?.img === 'run' || st?.vid === 'run'} title={!assetsReady ? '请先准备素材' : ''} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg disabled:opacity-40 transition" style={st?.vid === 'done' ? { border: '1px solid rgba(255,255,255,0.15)', color: '#fff' } : { background: ACCENT, color: '#fff' }}>
+                      <button type="button" onClick={() => genOneShot(i)} disabled={canGenerate?.(i) === false || !assetsReady || busy === 'all' || busy === 'assets' || st?.img === 'run' || st?.vid === 'run'} title={!assetsReady ? '请先准备素材' : ''} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg disabled:opacity-40 transition" style={{ background: ACCENT, color: '#fff' }}>
                         {(st?.img === 'run' || st?.vid === 'run') ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Video className="w-3.5 h-3.5" />}
                         {st?.vid === 'done' ? (locale === 'zh' ? '重新生成' : 'Regenerate') : (st?.img === 'fail' || st?.vid === 'fail') ? (locale === 'zh' ? '重试本镜' : 'Retry') : (locale === 'zh' ? '生成本镜' : 'Generate')}
                       </button>

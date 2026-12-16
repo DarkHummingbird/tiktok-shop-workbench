@@ -202,7 +202,7 @@ export function optionalParamRetryFetch(
 
 /**
  * Build an OpenAI-compatible client with this project's shared reliability settings.
- * Free/keyless endpoints (Pollinations, Ollama) accept any non-empty key; the SDK requires one.
+ * Free/keyless endpoints accept any non-empty key; the SDK requires one.
  */
 export function createLLMClient(config: LLMClientConfig): OpenAI {
   // 402 is only worth retrying on the anonymous shared pool, where it means "the pool ran dry this
@@ -257,14 +257,14 @@ export function explainLLMStatus(status: number | undefined, target: LLMTarget =
   if (status === 402) {
     if (isLegacyPollinations(baseUrl)) {
       return {
-        zh: "Pollinations 的免 Key 免费文本接口已停用（现在只会返回 402/502）：请到设置里重新点一次 Pollinations 预设，把地址换成 https://gen.pollinations.ai/v1，并到 https://enter.pollinations.ai/keys 免费注册领 Key 填入；也可改用「Ollama 本地」完全离线免费，或填自己的厂商 Key",
-        en: "Pollinations' keyless free text API is retired (it now only returns 402/502): re-apply the Pollinations preset in Settings to switch the endpoint to https://gen.pollinations.ai/v1 and paste a free key from https://enter.pollinations.ai/keys — or switch to local Ollama, or use your own provider key",
+        zh: "Pollinations 的免 Key 免费文本接口已停用（现在只会返回 402/502）：请到设置里重新点一次 Pollinations 预设，把地址换成 https://gen.pollinations.ai/v1，并到 https://enter.pollinations.ai/keys 免费注册领 Key 填入，或在 Shop 的「API 与模型」中选择厂商",
+        en: "Pollinations' keyless free text API is retired (it now only returns 402/502): re-apply the Pollinations preset in Settings to switch the endpoint to https://gen.pollinations.ai/v1 and paste a free key from https://enter.pollinations.ai/keys or choose your provider in Shop",
       };
     }
     if (isPollinations(baseUrl)) {
       return {
-        zh: "Pollinations 额度不足（免费额度按天发放，用完即停）：请到 https://enter.pollinations.ai/keys 查看或领取额度，或改用「Ollama 本地」/ 自己的厂商 Key",
-        en: "Pollinations credit exhausted (free pollen is granted daily and stops when spent): check https://enter.pollinations.ai/keys, or switch to local Ollama / your own provider key",
+        zh: "Pollinations 额度不足（免费额度按天发放，用完即停）：请到 https://enter.pollinations.ai/keys 查看或领取额度，或改用自己的厂商 Key",
+        en: "Pollinations credit exhausted (free pollen is granted daily and stops when spent): check https://enter.pollinations.ai/keys, or switch to your own provider key",
       };
     }
     return {
@@ -286,8 +286,8 @@ export function explainLLMStatus(status: number | undefined, target: LLMTarget =
   }
   if (status === 429) {
     return {
-      zh: "触发限流（免费/公共端点很常见）：已自动重试仍失败，请等十几秒再试，或改用自己的 Key / 本地 Ollama",
-      en: "Rate limited (common on free/shared endpoints): automatic retries were exhausted — wait a few seconds, or use your own key / local Ollama",
+      zh: "触发限流（免费/公共端点很常见）：已自动重试仍失败，请等十几秒再试，或改用自己的 Key",
+      en: "Rate limited (common on free/shared endpoints): automatic retries were exhausted — wait a few seconds, or use your own key",
     };
   }
   if (status === 400 || status === 422) {
@@ -341,8 +341,8 @@ export function explainLLMError(err: unknown, target: LLMTarget = {}): { zh: str
   }
   if (err instanceof APIConnectionError) {
     return withCtx({
-      zh: "连不上这个 API 地址：请检查网络/代理是否可访问该域名；本地 Ollama 需先启动服务（ollama serve）",
-      en: "Cannot reach the API endpoint: check network/proxy access to this host; a local Ollama needs `ollama serve` running",
+      zh: "连不上这个 API 地址：请检查网络/代理是否可访问该域名",
+      en: "Cannot reach the API endpoint: check network/proxy access to this host",
     });
   }
   return withCtx(explainLLMStatus(status, { ...target, detail: full }));

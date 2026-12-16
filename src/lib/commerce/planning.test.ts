@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { creativeDrafts, referenceBeats } from "./planning";
+import { creativeDrafts, plannerSelection, referenceBeats } from "./planning";
 import { campaignSuggestions, parseMetricsCsv, type LinkedMetric } from "./operations";
 import type { Asset, Account, Dossier } from "./compiler";
 
@@ -14,6 +14,24 @@ const assets: Asset[] = [
   { id: "scene", skuId: null, role: "scene", tag: "location", name: "场景", extension: "png", mime: "image/png" },
   { id: "reference", skuId: null, role: "pacing", name: "竞品参考", extension: "mp4", mime: "video/mp4", duration: 8 },
 ];
+
+it("rejects duplicate job rows instead of overwriting one within an import", () => {
+  const header = "jobId,views,clicks,orders,gmvUsd,completionPercent";
+  expect(() => parseMetricsCsv([header, "job1,80,5,1,10,25", "job1,90,7,1,10,26"].join("\n"))).toThrow("同一成片只能出现一次");
+});
+
+it("selects a sole product image after upload but respects clearing and explicit approved versions", () => {
+  const other = { ...assets[0], id: "other", skuId: "other-sku" };
+  const main = { ...assets[0], id: "main", imageKind: "main" as const };
+  const library = [...assets, other, main];
+  expect(plannerSelection([...assets, other], "sku").refs).toEqual(["product"]);
+  expect(plannerSelection(assets, "sku", []).refs).toEqual([]);
+  expect(plannerSelection(library, "sku").refs).toEqual([]);
+  const { chosen } = plannerSelection(library, "sku", ["main", "scene", "other", "missing"]);
+  const drafts = creativeDrafts({ account, dossier, assets: chosen, angle: "", comments: "", cuts: [] });
+  expect(drafts).toHaveLength(3);
+  for (const draft of drafts) expect(draft.refs.sort()).toEqual(["main", "scene"]);
+});
 
 it("creates independent structures with sourced product evidence and bound shot recommendations", () => {
   const drafts = creativeDrafts({ account, dossier, assets, angle: "", comments: "安装困难\n包装结实", cuts: [2, 6] });

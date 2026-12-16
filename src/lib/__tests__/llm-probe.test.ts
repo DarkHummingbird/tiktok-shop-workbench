@@ -8,6 +8,7 @@
  *  2) 本机 Ollama 的模型名带 :tag（`ollama pull qwen2.5:7b-instruct`），预设写的是裸名 `qwen2.5`，
  *     用户只能看到一个 404，无从知道自己装的模型到底叫什么。
  */
+import { installFixtureTransport } from "./llm-fixture";
 import { describe, it, expect, afterEach } from "vitest";
 import { createServer, type Server, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -21,6 +22,7 @@ import { migrateSettings, type SettingsState } from "@/lib/stores/settings-store
 import { settings } from "@/lib/i18n/messages/settings";
 
 /** Pollinations 实测报文（issue #19 追问截图里的原文）。 */
+installFixtureTransport();
 const CAP_ERROR_BODY = JSON.stringify({
   success: false,
   error: {
@@ -43,7 +45,7 @@ async function serve(handler: (req: IncomingMessage, res: ServerResponse, body: 
   });
   servers.push(server);
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
-  return `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
+  return `http://fixture.invalid:${(server.address() as AddressInfo).port}/v1`;
 }
 
 const json = (res: ServerResponse, status: number, body: unknown) => {
@@ -318,10 +320,12 @@ describe("文案：400 要能区分「模型名写错」和「模型写不下」
   });
 });
 
-describe("Ollama 预设与迁移（Windows 上 localhost 会先解析到 ::1，而 Ollama 只监听 127.0.0.1）", () => {
-  it("预设用 127.0.0.1，不用 localhost", () => {
-    const p = LLM_PRESETS.find((x) => x.label === "Ollama 本地");
-    expect(p?.baseUrl).toBe("http://127.0.0.1:11434/v1");
+describe("旧配置只保留读取，禁止通过原版文字接口调用本机服务", () => {
+  it.each(["http://localhost:11434/v1","http://127.0.0.1:1234/v1","http://[::1]:8080/v1"])("拒绝本机入口 %s", async baseUrl => {
+    expect(LLM_PRESETS.some(p=>isOllama(p.baseUrl))).toBe(false);
+    expect(()=>createLLMClient({baseUrl,apiKey:"test",model:"m"})).toThrow("已停用");
+    await expect(probeLLMEndpoint({baseUrl,apiKey:"test",model:"m"})).rejects.toThrow("已停用");
+    expect(await listModels(baseUrl,"test")).toEqual([]);
   });
 
   it("老配置里的 localhost:11434 升级后自动改写，其它端口/域名不动", () => {
@@ -339,41 +343,27 @@ describe("Ollama 预设与迁移（Windows 上 localhost 会先解析到 ::1，�
   });
 });
 
-/**
- * issue #24 —— Atlas 一键接入把「素材网关」(/api/v1) 写进了 LLM 地址，写脚本必挂在
- * `404 null`，而报错文案只会说「模型可能没上线」，用户于是去改一个本来就正确的模型名。
- * 两个网关同域不同路径，靠肉眼看不出差别，因此这里把「聊天必须走 /v1」钉成断言。
- */
-describe("Atlas 双网关：聊天走 /v1，素材走 /api/v1（issue #24）", () => {
-  it("素材网关被填进 LLM 地址时改写成聊天网关，含末尾斜杠与大小写", () => {
-    expect(normalizeChatBase(ATLAS_BASE_URL)).toBe(ATLAS_LLM_BASE_URL);
-    expect(normalizeChatBase("https://api.atlascloud.ai/api/v1/")).toBe(ATLAS_LLM_BASE_URL);
-    expect(normalizeChatBase("https://API.AtlasCloud.ai/api/v1")).toBe("https://API.AtlasCloud.ai/v1");
+describe("旧平台连接隔离", () => {
+  it.each([ATLAS_BASE_URL, ATLAS_LLM_BASE_URL, "https://API.AtlasCloud.ai/api/v1/", "https://queue.fal.run", "https://api.replicate.com"])("拒绝旧地址 %s", baseUrl => {
+    expect(() => normalizeChatBase(baseUrl)).toThrow("已停用");
+    expect(() => createLLMClient({ baseUrl, apiKey: "k", model: "sample" })).toThrow("已停用");
   });
 
-  it("已经正确的地址、别家的 /api/v1、自建代理都不许被动到", () => {
-    expect(normalizeChatBase(ATLAS_LLM_BASE_URL)).toBe(ATLAS_LLM_BASE_URL);
+  it("保留其他厂商和自建代理地址", () => {
     expect(normalizeChatBase("https://openrouter.ai/api/v1")).toBe("https://openrouter.ai/api/v1");
     expect(normalizeChatBase("https://dashscope.aliyuncs.com/api/v1")).toBe("https://dashscope.aliyuncs.com/api/v1");
     expect(normalizeChatBase("https://my-proxy.example.com/api/v1")).toBe("https://my-proxy.example.com/api/v1");
-    // 同域但更深的路径不是网关根，别乱改
-    expect(normalizeChatBase("https://api.atlascloud.ai/api/v1/model")).toBe("https://api.atlascloud.ai/api/v1/model");
   });
 
-  it("真正发请求的客户端拿到的是聊天网关", () => {
-    const client = createLLMClient({ baseUrl: ATLAS_BASE_URL, apiKey: "k", model: "deepseek-ai/deepseek-v4-pro" });
-    expect(client.baseURL).toBe(ATLAS_LLM_BASE_URL);
-  });
-
-  it("已经踩坑的旧安装升级后自愈；别家配置不受影响", () => {
+  it("历史版本转换仍然兼容旧备份，实际加载另行过滤", () => {
     const build = (baseUrl: string): SettingsState => ({ llm: { provider: "", baseUrl, apiKey: "", model: "" } }) as SettingsState;
     expect(migrateSettings(build(ATLAS_BASE_URL)).llm.baseUrl).toBe(ATLAS_LLM_BASE_URL);
     expect(migrateSettings(build(ATLAS_LLM_BASE_URL)).llm.baseUrl).toBe(ATLAS_LLM_BASE_URL);
     expect(migrateSettings(build("https://openrouter.ai/api/v1")).llm.baseUrl).toBe("https://openrouter.ai/api/v1");
   });
 
-  it("一键接入与设置页预设填的是同一个地址（两条路各写各的，就是这次故障的成因）", () => {
+  it("不再展示旧预设", () => {
     const preset = LLM_PRESETS.find((p) => /atlascloud/i.test(p.baseUrl));
-    expect(preset?.baseUrl).toBe(ATLAS_LLM_BASE_URL);
+    expect(preset).toBeUndefined();
   });
 });

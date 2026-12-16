@@ -2,7 +2,7 @@
 
 import { CostPreview } from "./cost-preview";
 import { textEstimate } from "@/lib/commerce/cost-estimate";
-import { confirmMedia, MediaModelSelect } from "./media-model-select";
+import { useConfirmMedia, MediaModelSelect } from "./media-model-select";
 import type { MediaChoice } from "@/lib/commerce/media-catalog";
 import { useState } from "react";
 import type { Asset } from "@/lib/commerce/compiler";
@@ -41,6 +41,7 @@ function ColorSamples({ items }: { items: { hex: string; percent: number }[] }) 
 }
 
 export function ProductImageReview({ assets, request, apply }: { assets: Asset[]; request: ConfiguredAction; apply: (text: string) => void }) {
+  const confirmMedia = useConfirmMedia();
   const [model, setModel] = useState<MediaChoice>();
   const [id, setId] = useState("");
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -54,13 +55,13 @@ export function ProductImageReview({ assets, request, apply }: { assets: Asset[]
         {assets.map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}
       </select></label>
       <MediaModelSelect use="vision" label="商品图识别模型" value={model} change={setModel} disabled={busy} request={request} />
-      <button type="button" disabled={busy || !assetId} onClick={() => {
-        if (!confirmMedia({ choice: model, estimate })) return;
+      <button type="button" disabled={busy || !assetId} onClick={() => void (async () => {
+        if (!await confirmMedia({ choice: model, estimate })) return;
         setNotes({});
         void run({ action: "recognize-product-image", id: assetId, modelChoice: model, confirmed: true }).then(result => {
           if (result) setNotes(Object.fromEntries(result.semantic.map(item => [item.label, item.value])));
         });
-      }}>{busy ? "读取中…" : "识别这张商品图"}</button>
+      })()}>{busy ? "读取中…" : "识别这张商品图"}</button>
       <CostPreview label="本次识别费用" estimate={estimate} simulation={model?.mode !== "live"} />
       {error && <p role="alert">{error}</p>}
       {data?.assetId === assetId && data && <>

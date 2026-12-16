@@ -77,20 +77,8 @@ export const start: NamespaceMessages = {
     profileModelWarning: "当前方案还缺少生图或视频模型，开始时可能无法完成 AI 画面。",
     profileConfigure: "去补齐配置",
     // 未配 Key 提示
-    keyboxText: "还没配 Key？脚本/画面需要先接一个 AI 平台。推荐 Atlas Cloud——一个 Key 搞定脚本+图+视频+配音。",
+    keyboxText: "在 Shop 的「API 与模型」中管理连接。",
     keyboxCta: "去配置",
-    // Atlas 一键接入（落地页内联，免跳设置）
-    atlasBadge: "一个 Key",
-    atlasTitle: "连接脚本模型",
-    atlasDesc: "使用 Atlas Cloud Key，或前往设置选择其他模型。",
-    atlasGetKey: "获取 API Key",
-    atlasKeyPlaceholder: "粘贴 Atlas Cloud API Key",
-    atlasConnectStart: "连接并制作",
-    atlasConnecting: "连接中…",
-    atlasUseOther: "配置其他模型",
-    atlasKeyInvalid: "Key 无效或无权限，请检查后重试",
-    atlasConnectFailed: "连接失败，请检查网络后重试",
-    atlasDismiss: "稍后再说",
     // 主按钮 + 安心文案
     ctaStart: "开始制作",
     busyDefault: "生成中…",
@@ -259,20 +247,8 @@ export const start: NamespaceMessages = {
     profileModelWarning: "This strategy still needs an image or video model before it can finish AI visuals.",
     profileConfigure: "Complete setup",
     // 未配 Key 提示
-    keyboxText: "No key yet? Scripts and visuals need an AI platform first. We recommend Atlas Cloud — one key covers script + image + video + voiceover.",
+    keyboxText: "Manage connections in Shop settings.",
     keyboxCta: "Configure",
-    // Atlas 一键接入（落地页内联，免跳设置）
-    atlasBadge: "One key",
-    atlasTitle: "Connect a script model",
-    atlasDesc: "Use an Atlas Cloud key, or choose another model in Settings.",
-    atlasGetKey: "Get an API key",
-    atlasKeyPlaceholder: "Paste your Atlas Cloud API key",
-    atlasConnectStart: "Connect and start",
-    atlasConnecting: "Connecting…",
-    atlasUseOther: "Configure another model",
-    atlasKeyInvalid: "Key invalid or unauthorized — check and retry",
-    atlasConnectFailed: "Connection failed — check your network and retry",
-    atlasDismiss: "Maybe later",
     // 主按钮 + 安心文案
     ctaStart: "Start production",
     busyDefault: "Generating…",

@@ -22,7 +22,6 @@ import {
   type ProductItem,
 } from "@/lib/stores/product-library-store";
 import { getExampleProducts } from "@/lib/examples";
-import { useSettingsStore } from "@/lib/stores/settings-store";
 import { useT, useLocale } from "@/lib/i18n";
 
 // Category options (label uses an i18n key; resolved at runtime via t())
@@ -53,7 +52,6 @@ const categoryLabelKeyMap: Record<string, string> = Object.fromEntries(
 export default function ProductsPage() {
   const t = useT("products");
   // "make video" destination depends on the workspace mode (single beginner path vs. full form)
-  const uiMode = useSettingsStore((s) => s.uiMode);
   const locale = useLocale();
   const { products, addProduct, updateProduct, removeProduct } =
     useProductLibraryStore();
@@ -351,13 +349,12 @@ export default function ProductsPage() {
           )}
         </div>
 
-        {/* post-confirm shortcut: the freshly stocked library feeds straight into batch rendering */}
         {importedNotice && !isFormOpen && (
           <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
             <p className="text-sm text-emerald-400">✓ {t("importSaved")}</p>
             <div className="flex shrink-0 items-center gap-2">
-              <Link href="/batch">
-                <Button size="sm" variant="outline" className="text-xs">{t("importGoBatch")}</Button>
+              <Link href="/shop?view=library">
+                <Button size="sm" variant="outline" className="text-xs">去 Shop 核对商品</Button>
               </Link>
               <button
                 type="button"
@@ -754,11 +751,10 @@ export default function ProductsPage() {
                             {t("videoCount", { n: product.videoCount })}
                           </span>
                         </div>
-                        {/* Make video: beginner mode routes to the one-tap studio, director mode to the full advanced form — both pre-fill via productId */}
-                        <Link href={`${uiMode === "pro" ? "/project/new" : "/start"}?productId=${product.id}`} className="block mt-3">
+                        <Link href={`/shop?view=library&legacyProduct=${encodeURIComponent(product.id)}`} className="block mt-3">
                           <Button size="sm" className="w-full brand-gradient text-white border-0">
                             <LuVideo className="w-3.5 h-3.5 mr-1.5" />
-                            {t("makeVideo")}
+                            在 Shop 核对商品
                           </Button>
                         </Link>
                       </div>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Shop 创作实验室 · Skill 对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:#162e27;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1220px,94%);margin:34px auto 80px}
+header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}
+small,.quiet{color:#51655e;font-size:14px}
+b.eyebrow{font:600 13px monospace;letter-spacing:.11em;color:#137259}
+h1{font-size:30px;margin:4px 0} h2{font-size:20px;margin:0 0 10px}
+nav{border-bottom:1px solid #cbd8d1;margin:20px 0;padding-bottom:13px}
+button,select{border:1px solid #cbd8d1;background:white;color:#194c3e;padding:9px 14px;font:inherit;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#19815c}button:disabled{opacity:.5;cursor:default}
+button.active,button[aria-pressed=true]{background:#12533f;border-color:#12533f;color:white}
+section,article{padding:20px 24px;background:white;border:1px solid #dbe2dc;border-radius:13px;margin:14px 0}
+p{margin:5px 0}.tag{padding:4px 10px;background:#def0e5;color:#16583f;border-radius:6px;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{display:flex;flex-direction:column;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0 18px;flex:1}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e7ece7}
+th{background:#eff5f0;white-space:nowrap;color:#2c5546}
+.bad{background:#fff2de;color:#8c4615}.fine{color:#186649}
+details{border-top:1px solid #dae3dc;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+#score{margin-left:auto}
+#status{max-width:460px;text-align:right}
+</style>
+<main>
+<header><div><b class="eyebrow">TIKTOK SHOP　/　创作实验</b><h1>哪套规则更适合带货镜头？</h1>
+<small id="meta"></small></div><div id="status"></div></header>
+<nav id="tabs"></nav>
+<div id="sheet"></div>
+<p class="quiet">本地规则实验 · 合成题目 · 未调用视频或视觉模型。公开 Skill 仅按注明的规则适配。字段完整度无法预测实际成片质量。</p>
+</main>
+<script>
+const d=/*RESULT*/null;
+if(!d) throw Error("请打开 reports 里的成品文件");
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const ratio=v=>v.join("/");
+const key="shop-assess-"+d.runId;
+const labels=["匿名选稿","逐镜提示词","前后镜头衔接","冲突检查","我的选择"];
+let tab=0,i=0,votes={},local=true;
+try{votes=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{local=false}
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const fmt={ugc:"达人体验",remake:"参考广告改编",drama:"剧情短片",skit:"双人趣味广告"};
+const order=n=>[1,2,2,1,2,1,1,2,2,1,2,1,1,2,1,2][n%16]===1?[1,2]:[2,1];
+function button(text,action,active=false){return '<button aria-pressed="'+active+'" onclick="'+action+'">'+esc(text)+'</button>'}
+function vote(idx){
+ const s=d.shots[i];
+ if(idx===-1)delete votes[s.input.id];
+ else votes[s.input.id]={choice:idx,label:idx===0?"都需修改":idx===3?"均可":s.results[idx].name};
+ try{localStorage.setItem(key,JSON.stringify(votes))}catch{local=false}
+ render();
+}
+function download(){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({runId:d.runId,votes},null,2)],{type:"application/json"}));
+ a.download="shop-votes-"+d.runId+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function pick(){
+ const {input:t,product:p,results:r}=d.shots[i],v=votes[t.id]?.choice;
+ return '<section><div class="line"><span class="tag">'+(i+1)+' / '+d.shots.length+'</span><select aria-label="选择题目" onchange="i=+this.value;render()">'+d.shots.map((s,n)=>'<option value="'+n+'" '+(i===n?'selected':'')+'>'+esc(s.input.id+' · '+fmt[s.input.format]+' · '+s.input.action)+'</option>').join('')+'</select>'+
+ '<button '+(i===0?'disabled':'')+' onclick="i--;render()">上一题</button><button '+(i===d.shots.length-1?'disabled':'')+' onclick="i++;render()">下一题</button></div>'+
+ '<p><b>'+esc(p.name)+'</b>　'+esc(p.facts+'。'+p.guardrails)+'</p>'+
+ '<p>拍摄要求　'+esc(t.action+'，结束时'+t.end+'。'+({still:"固定机位",push:"缓慢推近",pull:"缓慢拉远"})[t.camera]+'。'+t.light+'。'+t.note)+'</p>'+
+ (t.link?'<p>上镜实况　'+esc(t.link.state)+' · '+(t.link.mode==="cut"?"换角度":"连续动作")+'</p>':'')+'</section>'+
+ '<div class="pair">'+order(i).map((idx,k)=>'<article><h2>候选 '+(k?'B':'A')+'</h2><pre>'+esc(r[idx].text)+'</pre>'+button('选 '+(k?'B':'A'),'vote('+idx+')',v===idx)+'</article>').join('')+'</div>'+
+ '<section><div class="line">'+button('均可','vote(3)',v===3)+button('都需修改','vote(0)',v===0)+button('撤回本题','vote(-1)')+'<span class="quiet">'+(v!=null?'已记录，继续下一题或前往「我的选择」查看来源。':'选能直接交给制作的一条。注意商品限制、运镜冲突和重复动作。')+'</span></div></section>';
+}
+function promptReport(){
+ const keys=Object.keys(d.summary[0].metrics);
+ return '<section><h2>提示词对照 · 16 个单镜</h2><p>同一组商品资料、动作、首帧光线和接镜记录。4 题故意设置冲突，其余 12 题检查核心字段。照抄冲突次数越低越好。</p>'+
+ table(["检查项",...d.summary.map(s=>s.name)],[...keys.map(k=>[k,...d.summary.map(s=>ratio(s.metrics[k]))]),["平均字符数",...d.summary.map(s=>s.meanChars)]])+
+ '<p class="quiet">首帧已承载光线，视频正文重复光线仅作观察。历史表达式仅复现旧版发给视频模型的正文。匿名选稿只比较后两列。</p></section><section><h2>逐题原文</h2>'+
+ d.shots.map(s=>'<details><summary>'+esc(s.input.id+' · '+s.input.action)+(s.conflict?'　<span class="bad">存在冲突</span>':'')+'</summary><p>'+esc(s.conflict?.why||"")+'</p>'+s.results.map(r=>'<b>'+esc(r.name)+'</b><pre>'+esc(r.text)+'</pre>').join('')+'</details>').join('')+'</section>';
+}
+function joins(){
+ return '<section><h2>前后镜头 · 18 个决策</h2><p>按人工标注的场景条件做选择。三组都先拒绝无效素材或已失效的绑定。后两项越低越好。</p>'+
+ table(["规则","符合预期","不该续却沿用尾帧","可续却中断"],d.joinSummary.map(r=>[r.name,ratio(r.match),ratio(r.badTail),ratio(r.unnecessary)]))+
+ '<p>组合规则在已连用两次尾帧时会提前换图。若画面稳定且必须连续，应交给运营决定。</p></section><section><h2>每个场景的决策</h2>'+
+ table(["场景","预期",...d.joinSummary.map(r=>r.name)],d.transitions.map(t=>[t.task,d.decisions[t.expected],...t.results.map(r=>(r.choice===t.expected?"":"偏差 · ")+d.decisions[r.choice])]))+'</section>';
+}
+function guard(){
+ return d.screening.map((group,g)=>'<section><h2>'+(g?"追加挑战题 · 14 题":"初始镜头 · 16 题")+'</h2>'+
+ table(["策略","识别出冲突","误拦正常要求"],group.totals.map(r=>[r.name,ratio(r.caught),ratio(r.falseAlarm)]))+
+ '<p>识别出冲突越多越好，误拦越少越好。两版只在实验中运行。</p>'+
+ table(["动作 / 备注","应提醒","关键词 v1","上下文 v2"],group.rows.map(r=>[[r.input.action,r.input.note].filter(Boolean).join(" · "),r.expected?"是":"否",...r.results.slice(1).map(q=>(!!q.reason===r.expected?"":"偏差 · ")+(q.reason||"未提醒"))]))+'</section>').join('');
+}
+function choices(){
+ const rows=d.shots.flatMap((s,n)=>votes[s.input.id]?[[s.input.id,s.input.action,...order(n).map(idx=>s.results[idx].name),votes[s.input.id].label]]:[]);
+ const counts=[1,2,3,0].map(idx=>[idx===0?"都需修改":idx===3?"均可":d.summary[idx].name,Object.values(votes).filter(x=>x.choice===idx).length]);
+ return '<section><h2>运营偏好 · 仅限已投票题目</h2>'+table(["选项","票数"],counts)+'<p>同一题可以重选，系统只保留最后一次选择。投票不会改变正式项目。</p>'+button("导出记录 JSON","download()")+'</section><section>'+table(["题号","动作","候选 A","候选 B","我的选择"],rows)+'</section>';
+}
+function render(){
+ $("meta").textContent="实验 "+d.runId+"　·　"+d.model.model+" 格式　·　单镜 "+d.seconds+" 秒　·　费用 ¥0";
+ $("status").textContent="已评 "+Object.keys(votes).length+" / "+d.shots.length+"　·　"+(local?"投票保存在当前浏览器":"本页临时记录，请导出保存");
+ $("tabs").innerHTML=labels.map((v,n)=>button(v,"tab="+n+";render()",tab===n)).join("");
+ $("sheet").innerHTML=[pick,promptReport,joins,guard,choices][tab]();
+}
+render();
+</script>
+</html>

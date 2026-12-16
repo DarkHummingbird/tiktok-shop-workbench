@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>Shop 创作实验 · 同题复测</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 system-ui;margin:0;color:#19352e;background:#f4f6f4}
+main{max-width:1340px;margin:auto;padding:32px 42px}header,section,article{background:white;border:1px solid #dce6e1;border-radius:15px;padding:22px 26px;margin-bottom:18px}
+header{background:#123e32;color:#fff}h1,h2,h3,p{margin:0 0 9px}h2{font-size:19px}header small{letter-spacing:1px;color:#a7d9c2}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.grid article{margin:0;padding:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:6px;text-align:left;border-bottom:1px solid #edf1ef}
+strong{color:#126645}.warn{color:#a2411e}small{color:#486256}select,button{padding:8px 12px;font:inherit;border:1px solid #cbdad2;background:#fff;color:inherit;border-radius:9px}
+button,summary,select{cursor:pointer}nav{display:flex;align-items:center;gap:12px;margin:15px 0}
+pre{font:14px/1.7 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;max-height:540px;overflow:auto;margin:6px 0}
+details{margin-top:10px}summary{color:#136949}b{display:block;font-size:16px;margin-bottom:8px}article{min-width:0}
+</style>
+<main>
+<header><small>SHOP / 本地文字实验 · 2026-12-15</small>
+<h1>同一批镜头，换一种分工</h1>
+<p>Qwen3.5-9B · 46 道合成题 · 8 个候选 · 124 次新推理 · ¥0</p>
+模型独立给出文字，工作台负责生成前检查、锁定分镜字段和接镜建议。未生成真实媒体。</header>
+<section><h2>按任务比较</h2><div class="grid" id="tables"></div>
+<p><small>顺序为上轮、这次模型直接回答、这次加上工作台规则。分镜本轮只让模型填画面，合并前不适用整表评分。接镜规则依据显式状态，18 个场景各跑两个候选。四道冲突题各跑四个候选。重复次数不等于独立场景数。</small></p>
+<details><summary>怎样读这些数字</summary>
+<p>沿用上轮分镜基础组、提示词结构化组、接镜中文交接组。正常题原文齐全要求动作、结尾、外观、限制及已有接镜实况逐字出现。改写也会扣分。分镜只检查结构，不检查画面语义。接镜按预设决策评分，暂不评价理由质量。</p>
+<p>规则会在真实制作前拦截。实验为比较效果，对拦截题也独立调用离线模型。接镜第三列为规则建议，不代表自动改变选版。两轮都只使用 Skill 主文件，不含多轮工具调用。题目已知，结果用于回归，不代表新商品通过率。</p>
+</details></section>
+<section><h2>逐题核对</h2>
+<nav><select aria-label="任务" id="stage"><option value="video">单镜提示词</option><option value="join">接镜</option><option value="story">分镜</option></select>
+<select id="case" aria-label="题目"></select><select id="candidate" aria-label="候选"></select>
+<button id="next">下一题</button><button id="example">查看正常题失败样例</button></nav>
+<div id="question"></div><div class="grid" id="answers"></div>
+<details><summary>输入与版本指纹</summary><pre id="source"></pre></details>
+</section>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),node=(type,text)=>{let n=document.createElement(type);n.textContent=text;return n};
+const names={video:'单镜提示词',story:'分镜结构',join:'接镜决策'};
+for(const stage of ['video','story','join']){
+ const tab=data.tables[stage],box=node('article',''),table=node('table',''),head=table.insertRow();
+ for(const label of ['指标','上轮','模型','组合'])head.append(node('th',label));
+ for(const k of Object.keys(tab.before)){
+ const row=table.insertRow();row.insertCell().textContent=k;
+ for(const col of ['before','raw','after'])row.insertCell().textContent=tab[col]?.[k].join('/')||'—';
+ }
+ box.append(node('b',names[stage]),table);el('tables').append(box);
+}
+const stage=el('stage'),pick=el('case'),candidate=el('candidate');
+function refresh(){
+ const rows=data.rows.filter(r=>r.job.stage===stage.value);
+ pick.replaceChildren(...[...new Set(rows.map(r=>r.job.case))].map(k=>new Option(k,k)));
+ candidate.replaceChildren(...[...new Set(rows.map(r=>r.job.version))].map(k=>new Option(data.labels[k],k)));
+ draw();
+}
+function draw(){
+ const r=data.rows.find(r=>r.job.case===pick.value&&r.job.version===candidate.value&&r.job.stage===stage.value);
+ const input=Object.fromEntries(data.inputs[stage.value])[pick.value];
+ el('source').textContent=JSON.stringify({input,job:r.job},null,2);
+ el('question').textContent=stage.value==='video'? [input.product.name,input.product.guardrails,input.link?.state,input.action,input.end,input.camera,input.note].filter(Boolean).join(' · '):stage.value==='join'?input.scene:input.product.name+' · '+input.seconds+' 秒';
+ const out=el('answers');out.replaceChildren();
+ for(const [col,label] of [['before','上轮模型'],['raw','本轮模型'],['after','工作台与模型']]){
+ const result=r[col],box=node('article','');
+ box.append(node('b',label));
+ const mark=node('strong',result?(result.passed?'检查通过':'需复核'):'仅提供画面描述');
+ if(result&&!result.passed)mark.className='warn';
+ box.append(mark);
+ const text=col==='after'?(r.control.error||JSON.stringify(result.answer,null,2)||r.response.text):col==='before'?r.before.response.text:r.response.text;
+ box.append(node('pre',text||'无有效输出'));
+ if(result)box.append(node('small',result.error||Object.entries(result.checks).map(([k,v])=>(v?'✓ ':'× ')+k).join(' · ')));
+ out.append(box);
+ }
+}
+stage.onchange=refresh;pick.onchange=draw;candidate.onchange=draw;
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%pick.options.length;draw()};
+el('example').onclick=()=>{const r=data.rows.find(r=>r.job.stage==='video'&&!r.truth&&r.after.status!=='出稿');if(r){stage.value='video';refresh();pick.value=r.job.case;candidate.value=r.job.version;draw()}};
+refresh();pick.value='D3';draw()
+</script></html>

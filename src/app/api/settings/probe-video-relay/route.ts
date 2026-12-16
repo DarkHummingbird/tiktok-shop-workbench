@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiError, errText } from "@/lib/api-error";
+import { retiredProvider } from "@/lib/retired-providers";
 import { assertPublicUrl } from "@/lib/ssrf-guard";
 import { probeVideoRelayEndpoint, redactSecrets } from "@/lib/providers/relay-probe";
 
@@ -47,6 +48,9 @@ export async function POST(req: NextRequest) {
       return apiError(req, "缺少中转地址 baseUrl", "Missing relay baseUrl", 400);
     }
 
+    if (retiredProvider(undefined, baseUrl)) {
+      return apiError(req, "该平台已停用", "This platform has been retired.", 410);
+    }
     let parsed: URL;
     try {
       parsed = new URL(baseUrl);

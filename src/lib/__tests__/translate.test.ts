@@ -62,7 +62,7 @@ describe("localized video scripts", () => {
     const fetch = vi.fn(async () => Response.json({ choices: [{ message: { content: JSON.stringify([line]) } }] }));
     vi.stubGlobal("fetch", fetch);
     try {
-      const [shot] = await translateShots([source], code, { model: "translation", apiKey: "", baseUrl: "http://localhost:11434/v1" });
+      const [shot] = await translateShots([source], code, { model: "translation", apiKey: "", baseUrl: "https://fixture.invalid/v1" });
       expect(fetch).toHaveBeenCalledOnce();
       expect(buildTranslatePrompt([source.voiceover], code)).toContain(language);
       expect(shot).toMatchObject({ description: source.description, voiceover: line, dubLanguage: code });

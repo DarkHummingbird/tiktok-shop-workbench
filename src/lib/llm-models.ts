@@ -1,3 +1,4 @@
+import { requireActiveProvider } from "./retired-providers";
 /**
  * Model discovery for OpenAI-compatible endpoints.
  *
@@ -20,19 +21,14 @@ export function normalizeBase(baseUrl: string): string {
   return String(baseUrl).replace(/\/+$/, "");
 }
 
-/**
- * Rewrite Atlas Cloud's media base onto its chat base.
- *
- * Atlas serves two gateways on one host: media/predictions under `/api/v1` and the
- * OpenAI-compatible chat API under `/v1`. A chat request sent to `/api/v1` answers 404 with an
- * empty body, so the app reported "endpoint or model not found" for a model that is very much on
- * sale (issue #24) — and `/api/v1/models` lists media models keyed by `model`, not `id`, so even
- * the "here are the real model names" hint came back empty. The media base is what the Atlas key
- * console shows, so it keeps landing in the LLM field; repair it at the door rather than at every
- * call site. Host-scoped, so a self-hosted proxy that happens to serve `/api/v1` is left alone.
- */
 export function normalizeChatBase(baseUrl: string): string {
-  return normalizeBase(baseUrl).replace(/^(https?:\/\/api\.atlascloud\.ai)\/api\/v1$/i, "$1/v1");
+  requireActiveProvider(undefined, baseUrl);
+  const host = new URL(baseUrl).hostname.toLowerCase().replace(/\.$/, "");
+  if (/^(?:127\.|0\.0\.0\.0$|\[(?:::1|::|::ffff:7f[0-9a-f]{2}:[0-9a-f]+)\]$)/.test(host)
+      || host==="localhost" || host.endsWith(".localhost") || host==="ollama") {
+    throw new Error("本机文字模型接口已停用，请在 Shop 的「API 与模型」选择厂商");
+  }
+  return normalizeBase(baseUrl);
 }
 
 /** True for a local Ollama endpoint — its model ids carry a `:tag` that must be typed in full. */

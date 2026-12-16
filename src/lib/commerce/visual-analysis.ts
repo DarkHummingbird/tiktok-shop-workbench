@@ -13,19 +13,20 @@ const exec = promisify(execFile);
 const side = 48;
 const pixelBytes = side * side * 3;
 
-function extract(path: string, time: number, filter: string, output: string[]) {
+function extract(path: string, time: number | "last", filter: string, output: string[]) {
   return withComposeSlot(async () => (await exec(ffmpegBin(), [
-    "-nostdin", "-v", "error", "-threads", "1", "-filter_threads", "1", "-ss",
-    time.toFixed(4), "-i", path, "-frames:v", "1", "-an", "-vf", filter,
+    "-nostdin", "-v", "error", "-threads", "1", "-filter_threads", "1",
+    ...(time === "last" ? ["-sseof", "-0.5"] : ["-ss", time.toFixed(4)]),
+    "-protocol_whitelist", "file", "-i", path, "-frames:v", "1", "-an", "-vf", time === "last" ? filter + ",reverse" : filter,
     ...output, "pipe:1",
   ], { encoding: "buffer", maxBuffer: 1024 * 1024, timeout: 15000 })).stdout);
 }
-async function pixels(path: string, time = 0) {
+export async function pixels(path: string, time: number | "last" = 0) {
   const frame = await extract(path, time, `scale=${side}:${side}:flags=area`, ["-f", "rawvideo", "-pix_fmt", "rgb24"]);
   if (frame.length !== pixelBytes) throw new Error("无法读取指定位置的画面");
   return frame;
 }
-async function thumbnail(path: string, time: number) {
+export async function thumbnail(path: string, time: number) {
   const jpg = await extract(path, time, "scale=240:240:force_original_aspect_ratio=decrease:force_divisible_by=2", ["-f", "image2pipe", "-c:v", "mjpeg"]);
   if (!jpg.length) throw new Error("无法读取预览帧");
   return `data:image/jpeg;base64,${jpg.toString("base64")}`;
@@ -54,9 +55,9 @@ export function frameSimilarity(a: Uint8Array, b: Uint8Array) {
   return Math.round(100 * (1 - difference / (255 * a.length)));
 }
 
-const recognitionFields = {
+export const recognitionFields = {
   clothing: ["品类与版型", "面料与纹理", "颜色与标识", "尺码标签"],
-  food: ["包装与规格", "配料表与过敏原", "开袋实物", "标签文案"],
+  food: ["包装与规格", "配料表与过敏原", "包装形式与实物", "标签文案"],
   general: ["商品形态与部件", "材质与表面", "尺寸与比例", "品牌或标签"],
 };
 

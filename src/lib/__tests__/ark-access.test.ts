@@ -47,7 +47,17 @@ it.each([200, 404, 500, 401, 403])("does not claim generation access from an Ark
 it("keeps an authenticated non-Ark provider probe successful", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 200 })));
   const response = await POST(new NextRequest("http://localhost/api/ai/test-provider", {
-    method: "POST", body: JSON.stringify({ name: "replicate", apiKey: "test-key" }),
+    method: "POST", body: JSON.stringify({ name: "siliconflow", apiKey: "test-key" }),
   }));
   expect((await response.json()).status).toBe("ok");
+});
+
+it.each(["atlas-cloud", "fal-ai", "replicate"])("rejects archived %s probes before any network access", async name => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+  const response = await POST(new NextRequest("http://localhost/api/ai/test-provider", {
+    method: "POST", body: JSON.stringify({ name, apiKey: "test-key" }),
+  }));
+  expect(response.status).toBe(410);
+  expect(fetchMock).not.toHaveBeenCalled();
 });
