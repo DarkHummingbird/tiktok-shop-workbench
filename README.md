@@ -2,7 +2,7 @@
 
 给个人卖家和小团队用的本地商品图与短视频工作台。把商品原图、能核实的卖点和拍摄限制存好，再为不同账号写脚本、排分镜、制作和审核视频。**同一件商品可以反复用，第二镜不满意也可以只换第二镜。**
 
-[安装启动](#安装启动) · [跟做第一条样片](#跟做第一条样片) · [接入模型](#接入模型) · [运营手册](docs/shop-workbench/05-operator-guide.md) · [版本记录](docs/shop-workbench/version-history.md)
+[在线预览与样片](https://darkhummingbird.github.io/tiktok-shop-workbench/) · [安装启动](#安装启动) · [跟做第一条样片](#跟做第一条样片) · [接入模型](#接入模型) · [运营手册](docs/shop-workbench/05-operator-guide.md) · [版本记录](docs/shop-workbench/version-history.md)
 
 ![分镜与镜头编辑器。左侧选镜，中间预览商品，右侧修改时长、构图、画面素材和台词](docs/shop-workbench/assets/readme/board.png)
 

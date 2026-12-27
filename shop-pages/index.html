@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Shop AI 工作台 · 开源商品图与带货视频制作</title>
+<meta name="description" content="给个人卖家和小团队的本地多账号创作工具。用一张商品图，试做从脚本、分镜、逐镜选版到审核交付的完整流程。">
+<meta name="theme-color" content="#fafbf6">
+<meta property="og:image" content="https://darkhummingbird.github.io/tiktok-shop-workbench/board.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4 20 12 7 20Z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.3 11.3 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1 .8 2.1v3.4c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header><div class="wrap row">
+<a class="brand" href="./"><img src="icon.svg" width="36" height="36" alt="">TikTok Shop AI 工作台</a>
+<nav><a href="#preview">产品预览</a><a href="#formats">四种玩法</a><a href="#install">安装使用</a></nav>
+<a class="github" href="https://github.com/DarkHummingbird/tiktok-shop-workbench"><svg><use href="#git"/></svg> GitHub <svg><use href="#out"/></svg></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap split">
+<div class="intro">
+<div class="eyebrow"><i></i>开源项目 &nbsp; / &nbsp; 本地运行</div>
+<h1>从一张商品图<br>到一条<span>带货视频<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17Q137 -2 295 11Q165 6 7 20" /></svg></span></h1>
+<p>给个人卖家和小团队的多账号创作工作台。<br>整理商品资料，写脚本、排分镜，逐镜选版后审核导出。</p>
+<div class="actions"><a class="button primary" href="#install">开始使用 <svg><use href="#arr"/></svg></a><button class="button" data-demo><svg><use href="#play"/></svg>播放 15 秒样片</button></div>
+<small>首次试做无需 API Key，使用本地模拟即可完成。</small>
+</div>
+<div class="art">
+<div class="fan">
+<div class="side fruit"><img alt="" src="input-blender.jpg"></div>
+<div class="side coffee"><img alt="" src="input-coffee.jpg"></div>
+<button class="poster" data-demo aria-label="播放盒装抽纸的 15 秒模拟样片">
+<img alt="" src="01-tissue.png" fetchpriority="high">
+<span class="rec"><b></b> 9:16</span><span class="time">00:15</span>
+<span class="round"><svg><use href="#play"/></svg></span>
+</button>
+<svg class="glint" viewBox="0 0 60 60" aria-hidden="true"><path d="M29 0 Q31 27 56 28 Q31 30 29 56 Q27 30 2 28 Q27 26 29 0M52 0Q52 9 60 10Q52 11 52 20Q51 11 43 10Q51 9 52 0"/></svg>
+<div class="track" aria-hidden="true"><svg><use href="#play"/></svg><div id="wave"></div><span>00:15</span></div>
+</div></div>
+</div></section>
+<section class="wrap section" id="preview">
+<div class="heading"><div><div class="kicker">01 &nbsp; / &nbsp; WORKSPACE</div><h2>工作台实景</h2></div>
+<div class="switches" role="group" aria-label="查看不同制作步骤">
+<button data-view="product" aria-pressed="false">商品建档</button>
+<button data-view="start" aria-pressed="false">创作方式</button>
+<button data-view="board" aria-pressed="true">分镜制作</button>
+<button data-view="delivery" aria-pressed="false">审核交付</button>
+</div></div>
+<p id="caption" aria-live="polite">左侧选镜，中间预览，右侧改画面、时长或台词。只想换第二镜？保留其余镜头就好。</p>
+<button id="screen" aria-label="放大当前工作台截图"><img src="board.png" alt="分镜与镜头编辑器"><span><svg><use href="#zoom"/></svg> 放大查看</span></button>
+</section>
+<section id="formats"><div class="wrap section">
+<div class="kicker">02 &nbsp; / &nbsp; PLAYBOOKS</div><h2>同一盒抽纸，四种拍法</h2>
+<p>选一种玩法，看看脚本会从哪里开始。这些示例可以带到本地工作台试做。</p>
+<div class="recipes">
+<div class="choices" role="group" aria-label="选择脚本示例">
+<button aria-pressed="true"><span>01</span>达人商品体验<svg><use href="#arr"/></svg></button>
+<button aria-pressed="false"><span>02</span>参考广告改编<svg><use href="#arr"/></svg></button>
+<button aria-pressed="false"><span>03</span>剧情带货短片<svg><use href="#arr"/></svg></button>
+<button aria-pressed="false"><span>04</span>双人趣味广告<svg><use href="#arr"/></svg></button>
+</div>
+<article aria-live="polite"><div class="label">脚本示例</div><h3></h3><p></p><button class="copy">复制创作要求</button></article>
+</div>
+</div></section>
+<section class="wrap section" id="install">
+<div class="kicker">03 &nbsp; / &nbsp; QUICK START</div><h2>在你的电脑上开始</h2>
+<p>这里是项目展示页。完整工作台在本机运行，电脑需要安装 Git、Node.js 22.12+ 或 24.x、Corepack 和 FFmpeg（含 ffprobe）。</p>
+<div class="cmd"><div>终端 <button class="copy">复制命令</button></div><pre><code>git clone https://github.com/DarkHummingbird/tiktok-shop-workbench.git
+cd tiktok-shop-workbench
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev --hostname 127.0.0.1 --port 3468</code></pre></div>
+<p>看到 Ready 后保持终端打开，访问 <a href="http://127.0.0.1:3468/shop">127.0.0.1:3468/shop</a>。新建一个百货账号，上传抽纸原图，按手册完成第一条视频。需要真实生成时，再配置模型和人民币预算。</p>
+<div class="actions"><a class="button primary" href="https://github.com/DarkHummingbird/tiktok-shop-workbench/blob/main/docs/shop-workbench/first-run/第一次试做.md">图文试做手册 <svg><use href="#out"/></svg></a><a class="button" href="01-tissue.png" download>下载练习原图</a><a class="text" href="https://github.com/DarkHummingbird/tiktok-shop-workbench#安装启动">安装与排错 ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap row"><span>基于 ClipForge 开发 · AGPL-3.0</span><a href="https://github.com/DarkHummingbird/tiktok-shop-workbench/blob/main/NOTICE">开源声明</a><a href="https://github.com/DarkHummingbird/tiktok-shop-workbench/tree/main/docs/shop-workbench">项目文档</a></div></footer>
+<dialog id="player" aria-label="模拟样片"><form method="dialog"><strong>桌边抽纸 · 模拟样片</strong><button aria-label="关闭样片"><svg><use href="#close"/></svg></button></form>
+<video controls playsinline preload="none" poster="01-tissue.png" src="desk-demo.mp4"><track kind="subtitles" srclang="zh" label="中文" src="desk-demo.vtt" default></video>
+<p>3 镜 · 15 秒。示意人物和节拍声用于核对节奏。</p><div class="downloads"><a href="desk-demo.mp4" download>下载 MP4</a><a href="desk-demo.srt" download>下载字幕</a></div></dialog>
+<dialog id="lightbox" aria-label="工作台大图"><form method="dialog"><strong>工作台截图</strong><button aria-label="关闭大图"><svg><use href="#close"/></svg></button></form><img alt="工作台截图"></dialog>
+</body>
+</html>
