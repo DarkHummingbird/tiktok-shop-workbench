@@ -5,6 +5,7 @@ export { Fragment } from 'react/jsx-runtime'
 
 const adapt = render => (type, props, key) => {
   if (typeof type === 'string') {
+    if (props.poster) props = { ...props, poster: mediaURL(props.poster) }
     if (props.src) props = { ...props, src: mediaURL(props.src) }
     if (type === 'input' && ['file', 'password'].includes(props.type)) {
       props = { ...props, disabled: true, title: '仅限本地工作台', placeholder: '在线预览不接收密钥' }

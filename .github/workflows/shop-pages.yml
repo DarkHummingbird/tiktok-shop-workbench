@@ -9,6 +9,7 @@ on:
       - 'src/app/shop/**'
       - 'src/app/globals.css'
       - 'src/lib/commerce/**'
+      - 'src/lib/vendor/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'docs/videos/input-blender.jpg'

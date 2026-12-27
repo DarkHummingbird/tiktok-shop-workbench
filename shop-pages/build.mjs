@@ -27,7 +27,7 @@ await build({
         const selectors = code.slice(code.indexOf('export function projectDashboard'), code.indexOf('export function reviewContext'))
         return 'import { deliveryLabel } from "./delivery-label";\n' + selectors
       }
-      if (!id.includes('/src/app/shop/') || !/\.tsx?$/.test(id)) return
+      if (!/\/src\/(app\/shop|lib\/vendor)\/.*\.tsx?$/.test(id)) return
       let imports = ''
       if (id.endsWith('.tsx')) imports += '/** @jsxImportSource demo-ui */\n'
       if (/\bfetch\(/.test(code)) imports += 'import { previewFetch as fetch } from "demo-data";\n'
